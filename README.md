@@ -96,7 +96,7 @@ py -3.13 scripts/gerar_pdfs.py --somente-caderno
 py -3.13 scripts/conferir_pdfs.py
 ```
 
-O caderno atualizado possui 58 páginas e contém o mesmo exemplo inicial de prompt do construtor. O formulário HTML personaliza as escolhas durante o uso; o PDF permanece um material estático de consulta e anotações. Os PDFs de oficina e guia possuem 37 páginas cada, incluindo histórico, quadro de tecnologias e diagrama. Para atualizar apenas esses dois materiais, preservando o caderno:
+O caderno atualizado possui 59 páginas e contém o mesmo exemplo inicial de prompt do construtor. O formulário HTML personaliza as escolhas durante o uso; o PDF permanece um material estático de consulta e anotações. Os PDFs de oficina e guia possuem 39 páginas cada, incluindo histórico, quadro de tecnologias e diagrama. Para atualizar apenas esses dois materiais, preservando o caderno:
 
 ```powershell
 py -3.13 scripts/gerar_pdfs.py --oficina-e-guia
@@ -145,7 +145,7 @@ Futuramente, inicialize Git nesta pasta, revise `git status` e os arquivos inclu
 
 ## Conferência de links e responsividade
 
-`scripts/validar.py` confere caminhos e âncoras locais. Links oficiais e limites gratuitos foram consultados em 10/12/2026; disponibilidade com login, cotas individuais e comportamento regional precisam de revisão perto da oficina. Registre erros e alternativas, sem prometer recursos ilimitados.
+`scripts/validar.py` confere caminhos e âncoras locais. Links oficiais, limites gratuitos, disponibilidade com login, cotas individuais e comportamento regional precisam de revisão perto da oficina. Registre erros e alternativas, sem prometer recursos ilimitados.
 
 Em navegador real, conferir larguras de 360, 390, 768, 1024 e 1440 pixels, orientação horizontal e vertical, zoom de 200% e projeção. Percorrer por teclado, testar foco, links diretos, anterior/próxima, voltar/avançar, atualização, cópia e sua alternativa, filtros combinados, persistência após recarregar, armazenamento negado e reinício cancelado/confirmado. Testar impressão com seções abertas e fechadas. Validar contraste e leitor de tela com pessoas e ferramentas apropriadas.
 

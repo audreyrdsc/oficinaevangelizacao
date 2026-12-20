@@ -1,6 +1,5 @@
 """Histórico compartilhado pelo HTML e pelos PDFs, sem dependência de rede."""
 HISTORICO_IA = {
-    'consulta': '10/12/2026',
     'introducao': 'Os primeiros estudos que deram origem à Inteligência Artificial surgiram em meados do século XX, combinando lógica matemática, neurociência e computação. As datas destacam marcos e períodos de expansão; uma tecnologia não elimina as anteriores.',
     'linha_tempo': [
         {'periodo': '1943', 'titulo': 'Modelo de neurônios artificiais', 'texto': 'Warren McCulloch e Walter Pitts propõem um modelo matemático simplificado de neurônios, combinando lógica e neurociência e lançando bases para as redes neurais artificiais.'},

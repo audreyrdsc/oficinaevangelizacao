@@ -58,7 +58,7 @@ class PDF:
   self.title=title;self.pages=[];self.annotations=[];self.outlines=[];self.images={};self.flow=[];self.y=775;self.newpage()
   self.image('logo',100,fitheight=65)
   self.heading(title,1);self.para('Oficina de Inteligência Artificial aplicada à Evangelização Espírita 2027')
-  self.para('3ª Jornada Pedagógica / AIJ/AP / FEAP. Revisão: '+c.DATA_REVISAO)
+  self.para('3ª Jornada Pedagógica / AIJ/AP / FEAP.')
   self.para(desc);self.para('165 minutos de módulos + 15 minutos de intervalo = 180 minutos presenciais. Laboratório: extraclasse.')
   self.para('Este guia usa ferramentas externas e contas próprias. Não exige contratação, API ou chave de acesso. Disponibilidade e cotas podem mudar.')
   self.para('Textos e esquemas autorais são exemplos pedagógicos; referências doutrinárias devem ser conferidas nas obras. O evangelizador decide o uso final.')
@@ -138,7 +138,7 @@ class PDF:
    for x1,y1,x2,y2,url in self.annotations[i]:
     a=DictionaryObject({NameObject('/Type'):NameObject('/Annot'),NameObject('/Subtype'):NameObject('/Link'),NameObject('/Rect'):ArrayObject([FloatObject(v)for v in [x1,y1,x2,y2]]),NameObject('/Border'):ArrayObject([NumberObject(0)]*3),NameObject('/A'):DictionaryObject({NameObject('/S'):NameObject('/URI'),NameObject('/URI'):TextStringObject(url)})});ann.append(writer._add_object(a))
    if ann:page[NameObject('/Annots')]=ann
-  writer.add_metadata({'/Title':self.title,'/Author':refs.AUTOR,'/Copyright':refs.CESSAO,'/Subject':'Guia de IA aplicada à Evangelização Espírita / revisão '+c.DATA_REVISAO})
+  writer.add_metadata({'/Title':self.title,'/Author':refs.AUTOR,'/Copyright':refs.CESSAO,'/Subject':'Guia de IA aplicada à Evangelização Espírita'})
   writer._root_object[NameObject('/Lang')]=TextStringObject('pt-BR')
   for t,p in self.outlines:writer.add_outline_item(t,p)
   with (OUT/name).open('wb')as f:writer.write(f)
@@ -147,7 +147,7 @@ class PDF:
 def referencias(d):
  d.newpage()
  d.heading('Referências e fontes')
- d.para('Consulta: '+c.DATA_REVISAO+'. Bibliografia e documentação reunidas para conferência; a paginação pode variar entre edições.')
+ d.para('Bibliografia e documentação reunidas para conferência; a paginação pode variar entre edições.')
  d.heading('Obras doutrinárias',3)
  for f in refs.DOUTRINARIAS:
   d.para(f['titulo']+'. '+f['local'],bold=True,url=f['url']);d.para(f['nota'])
@@ -215,7 +215,7 @@ def historico(d):
    yy-=6
  d.y=bottom-20;d.para(h['diagrama']['legenda'],size=9.5);d.para(h['diagrama']['nota'],size=9.5)
  d.para('Para aprofundar: '+h['aprofundamento']['titulo'],url=h['aprofundamento']['url'])
- d.heading('Fontes e notas de consulta',4);d.para('Consulta em '+h['consulta']+'. Os períodos sintetizam marcos e expansão; não são datas de invenção de todas as técnicas.',size=9.5)
+ d.heading('Fontes e notas de consulta',4);d.para('Os períodos sintetizam marcos e expansão; não são datas de invenção de todas as técnicas.',size=9.5)
  for f in h['fontes']:d.para(f['titulo'],size=9.5,url=f['url'])
 
 def quadro_multimidia(d):

@@ -33,9 +33,9 @@ function limparAvisos(){avisosTemporarios.forEach((a,e)=>{clearTimeout(a.timer);
 window.addEventListener('pagehide',limparAvisos);window.addEventListener('hashchange',limparAvisos);
 async function copiar(id){
  const e=document.getElementById(id);if(!e){avisar('Texto não encontrado.');return;}
- const t=e.innerText||e.textContent;
- try{if(!navigator.clipboard?.writeText)throw Error();await navigator.clipboard.writeText(t);avisar('Prompt copiado para a área de transferência.');}
- catch{const foco=document.activeElement,a=document.createElement('textarea');a.value=t;a.readOnly=true;a.style.cssText='position:fixed;left:-9999px;top:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy');}catch{}a.remove();foco?.focus({preventScroll:true});if(ok){avisar('Prompt copiado para a área de transferência.');return;}const r=document.createRange();r.selectNodeContents(e);const s=window.getSelection();s.removeAllRanges();s.addRange(r);avisar('Texto selecionado. Use Ctrl+C ou a opção Copiar do dispositivo.',9000);}
+ const t=e.innerText||e.textContent;const textoQuestao=e.dataset.copiaQuestao!==undefined;const sucesso=textoQuestao?'Texto da questão 886 copiado para a área de transferência.':'Prompt copiado para a área de transferência.';
+ try{if(!navigator.clipboard?.writeText)throw Error();await navigator.clipboard.writeText(t);avisar(sucesso);}
+ catch{const foco=document.activeElement,a=document.createElement('textarea');a.value=t;a.readOnly=true;a.style.cssText='position:fixed;left:-9999px;top:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy');}catch{}a.remove();foco?.focus({preventScroll:true});if(ok){avisar(sucesso);return;}if(textoQuestao)e.removeAttribute('class');const r=document.createRange();r.selectNodeContents(e);const s=window.getSelection();s.removeAllRanges();s.addRange(r);avisar('Texto selecionado. Use Ctrl+C ou a opção Copiar do dispositivo.',9000);}
 }
 window.copiar=copiar;
 // PNGs já incorporados ao HTML: não depende de fetch ou canvas em file://.

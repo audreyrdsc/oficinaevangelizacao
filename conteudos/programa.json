@@ -1,5 +1,4 @@
 {
-  "DATA_REVISAO": "10/12/2026",
   "FERRAMENTAS": [
     {
       "nome": "ChatGPT",
@@ -399,11 +398,11 @@
       "categoria": "Pesquisa",
       "titulo": "Localizar uma fonte",
       "prompt": "Escreva em português do Brasil. Contexto: evangelização espírita de 12 crianças de 7 a 9 anos; tema caridade no cotidiano; objetivo reconhecer atitudes de auxílio sem humilhar ninguém. Localize O Livro dos Espíritos, de Allan Kardec, questão 886. Apresente autor, obra, parte, capítulo, número da questão e link para consulta do texto original; não use postagem sem autoria como fonte. Se não tiver acesso à web, diga isso e não invente URL. Explique como verificar a passagem. Não invente citações ou referências. Diferencie criação autoral de conteúdo doutrinário e sinalize o que exige conferência humana.",
-      "exemplo": "Registro verificado: Allan Kardec; O Livro dos Espíritos; parte terceira; capítulo XI; questão 886; consulta em 10/12/2026. A página não deve ser confundida com a numeração da questão.",
+      "exemplo": "Exemplo de localização: Allan Kardec, O Livro dos Espíritos, parte terceira, capítulo XI, questão 886. Abra a obra e confira a pergunta, a resposta e o contexto; o número da questão não é o número da página.",
       "passos": [
-        "Escolha caridade como tema.",
-        "Abra a fonte indicada e localize a questão 886.",
-        "Leia a pergunta, a resposta e o comentário; registre a localização e a data."
+        "Defina o tema e a questão que deseja pesquisar.",
+        "Peça à ferramenta a localização da passagem e uma fonte para consulta.",
+        "Abra a obra original, leia a pergunta e a resposta no contexto e confira a localização informada."
       ],
       "revisao": "O link abre a obra? A passagem existe? O contexto sustenta a explicação?",
       "campos": "Tema, faixa etária, duração e materiais",
@@ -417,14 +416,14 @@
       "prompt": "Escreva em português do Brasil. Contexto: evangelização espírita de 12 crianças de 7 a 9 anos; tema caridade no cotidiano; objetivo reconhecer atitudes de auxílio sem humilhar ninguém. Leia somente o trecho autorizado que eu anexar ou colar da questão 886 de O Livro dos Espíritos. Se não houver trecho, peça-o antes de sintetizar. Separe: ideias presentes no documento; síntese em palavras próprias; aplicações pedagógicas sugeridas; dúvidas. Indique localização das evidências e não acrescente informações de outras fontes. Não invente citações ou referências. Diferencie criação autoral de conteúdo doutrinário e sinalize o que exige conferência humana.",
       "exemplo": "Síntese editorial: caridade envolve atitudes nas relações, incluindo benevolência, indulgência e perdão; conferir a formulação na questão 886. Aplicação sugerida: conversar sobre auxílio sem exposição.",
       "passos": [
-        "Obtenha um trecho permitido na obra original.",
-        "Anexe ao caderno ou cole na conversa sem dados pessoais.",
-        "Peça síntese, abra as citações e compare frase por frase."
+        "Obtenha um trecho autorizado da questão 886 na obra original.",
+        "Adicione o trecho ao caderno do NotebookLM ou anexe-o à ferramenta escolhida, sem incluir dados pessoais.",
+        "Copie e envie o prompt; depois, abra as citações e compare cada ideia da síntese com o trecho original."
       ],
       "revisao": "Cada ideia da síntese é sustentada pelo documento? A aplicação está identificada como sugestão?",
       "campos": "Tema, faixa etária, duração e materiais",
       "ferramenta": "NotebookLM",
-      "alternativas": "PDF em ChatGPT, Gemini ou Claude; resumo manual"
+      "alternativas": "ChatGPT, Gemini ou Claude com o trecho anexado ou colado; leitura e síntese manuais"
     },
     {
       "id": "revisao",
@@ -1091,12 +1090,12 @@
       "titulo": "Pesquisar um tema espírita",
       "objetivo": "Formular uma busca e registrar uma referência verificável.",
       "passos": [
-        "Escolha caridade como tema.",
-        "Abra a fonte indicada e localize a questão 886.",
-        "Leia a pergunta, a resposta e o comentário; registre a localização e a data."
+        "Defina o tema e a questão que deseja pesquisar.",
+        "Peça à ferramenta a localização da passagem e uma fonte para consulta.",
+        "Abra a obra original, leia a pergunta e a resposta no contexto e confira a localização informada."
       ],
       "prompt": "Escreva em português do Brasil. Contexto: evangelização espírita de 12 crianças de 7 a 9 anos; tema caridade no cotidiano; objetivo reconhecer atitudes de auxílio sem humilhar ninguém. Localize O Livro dos Espíritos, de Allan Kardec, questão 886. Apresente autor, obra, parte, capítulo, número da questão e link para consulta do texto original; não use postagem sem autoria como fonte. Se não tiver acesso à web, diga isso e não invente URL. Explique como verificar a passagem. Não invente citações ou referências. Diferencie criação autoral de conteúdo doutrinário e sinalize o que exige conferência humana.",
-      "esperado": "Registro verificado: Allan Kardec; O Livro dos Espíritos; parte terceira; capítulo XI; questão 886; consulta em 10/12/2026. A página não deve ser confundida com a numeração da questão.",
+      "esperado": "Exemplo de localização: Allan Kardec, O Livro dos Espíritos, parte terceira, capítulo XI, questão 886. Abra a obra e confira a pergunta, a resposta e o contexto; o número da questão não é o número da página.",
       "criterios": "O link abre a obra? A passagem existe? O contexto sustenta a explicação?",
       "reflexao": "Que alteração você decidiu fazer após revisar? Como ela melhora a aprendizagem?",
       "nivel": "Iniciante",
@@ -1187,9 +1186,9 @@
       "titulo": "Produzir uma síntese com evidências",
       "objetivo": "Sintetizar sem confundir interpretação com citação.",
       "passos": [
-        "Obtenha um trecho permitido na obra original.",
-        "Anexe ao caderno ou cole na conversa sem dados pessoais.",
-        "Peça síntese, abra as citações e compare frase por frase."
+        "Obtenha um trecho autorizado da questão 886 na obra original.",
+        "Adicione o trecho ao caderno do NotebookLM ou anexe-o à ferramenta escolhida, sem incluir dados pessoais.",
+        "Copie e envie o prompt; depois, abra as citações e compare cada ideia da síntese com o trecho original."
       ],
       "prompt": "Escreva em português do Brasil. Contexto: evangelização espírita de 12 crianças de 7 a 9 anos; tema caridade no cotidiano; objetivo reconhecer atitudes de auxílio sem humilhar ninguém. Leia somente o trecho autorizado que eu anexar ou colar da questão 886 de O Livro dos Espíritos. Se não houver trecho, peça-o antes de sintetizar. Separe: ideias presentes no documento; síntese em palavras próprias; aplicações pedagógicas sugeridas; dúvidas. Indique localização das evidências e não acrescente informações de outras fontes. Não invente citações ou referências. Diferencie criação autoral de conteúdo doutrinário e sinalize o que exige conferência humana.",
       "esperado": "Síntese editorial: caridade envolve atitudes nas relações, incluindo benevolência, indulgência e perdão; conferir a formulação na questão 886. Aplicação sugerida: conversar sobre auxílio sem exposição.",
@@ -1199,7 +1198,7 @@
       "tempo": 20,
       "tipo": "Documento",
       "ferramenta": "NotebookLM",
-      "alternativas": "PDF em ChatGPT, Gemini ou Claude; resumo manual",
+      "alternativas": "ChatGPT, Gemini ou Claude com o trecho anexado ou colado; leitura e síntese manuais",
       "campos": "Tema, faixa etária, duração e materiais",
       "necessarios": "Leitura do módulo correspondente; uma conta própria acessível ou a alternativa manual indicada.",
       "desafio": "Adapte o resultado a outra faixa etária e justifique uma decisão.",
@@ -2473,7 +2472,6 @@
     ]
   },
   "HISTORICO_IA": {
-    "consulta": "10/12/2026",
     "introducao": "Os primeiros estudos que deram origem à Inteligência Artificial surgiram em meados do século XX, combinando lógica matemática, neurociência e computação. As datas destacam marcos e períodos de expansão; uma tecnologia não elimina as anteriores.",
     "linha_tempo": [
       {

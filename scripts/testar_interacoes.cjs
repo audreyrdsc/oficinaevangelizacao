@@ -98,6 +98,13 @@ const resultados=[];async function test(nome,fn){try{await fn();resultados.push(
  await test('Projeto: checklists registram declarações e mantêm pendências, sem certificar',()=>{
   const t=setup('exercicios-praticos.html'),etapa=t.doc.querySelector('[data-projeto-etapa="0"]'),etica=t.get('projeto-etica-0');etapa.checked=true;etapa.emit('change');etica.checked=true;etica.emit('change');const p=t.get('projeto-prompt').textContent;assert.match(p,/Etapas que o participante declarou concluídas:\n- Escolha tema e público/);assert.match(p,/Itens éticos que o participante declarou conferidos:\n- Conferi cada afirmação/);assert.match(p,/NÃO É CERTIFICAÇÃO/);assert.match(p,/Itens éticos ainda não declarados conferidos:\n- Diferenciei/);assert.equal(t.get('progresso-geral').value,0);etapa.checked=false;etapa.emit('change');assert.match(t.get('projeto-prompt').textContent,/Nenhuma etapa declarada concluída/);
  });
+ await test('Questão 886: copia texto exato nas duas páginas e oferece seleção manual',async()=>{
+  const esperado='Questão 886. Qual o verdadeiro sentido da palavra caridade, como a entendia Jesus?\n“Benevolência para com todos, indulgência para as imperfeições dos outros, perdão das ofensas.”';
+  for(const [file,id] of [['oficina.html','m3-estudo-questao'],['materiais/referencias/questao-886.html','consulta-questao-886-texto']]){
+   const t=setup(file),b=t.doc.querySelector(`[data-copy="${id}"]`);assert(b);assert.match(b.dataset.dica,/Copiar o texto da questão 886/);await t.ctx.copiar(id);assert.equal(t.clips[0],esperado);assert.match(t.get('status').textContent,/Texto da questão 886 copiado/);
+   t.ctx.navigator.clipboard=null;t.doc.execCommand=()=>false;await t.ctx.copiar(id);assert.equal(t.doc.range,esperado);assert.equal(t.get(id).getAttribute('class'),null);assert.match(t.get('status').textContent,/selecionado/);
+  }
+ });
  await test('Cópia: Clipboard API recebe texto integral',async()=>{const t=setup('oficina.html');await t.ctx.copiar('m3-principal');assert.equal(t.clips[0],t.get('m3-principal').textContent);assert.match(t.get('status').textContent,/copiado/);});
  await test('Avisos: cópia desaparece em 5 segundos e nova cópia reinicia o prazo',async()=>{
   const t=setup('oficina.html');await t.ctx.copiar('m3-principal');t.avancar(4000);assert.match(t.get('status').textContent,/copiado/);await t.ctx.copiar('m3-principal');t.avancar(1000);assert.match(t.get('status').textContent,/copiado/);t.avancar(3999);assert.match(t.get('status').textContent,/copiado/);t.avancar(1);assert.equal(t.get('status').textContent,'');assert.equal(t.get('status').attrs.role,'status');
