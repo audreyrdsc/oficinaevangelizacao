@@ -1,0 +1,172 @@
+# Oficina de IA aplicada à Evangelização Espírita — FEAP 2027
+
+Guia estático em português do Brasil. Oito módulos presenciais somam 165 minutos e o intervalo soma 15: **180 minutos**. O laboratório extraclasse possui 54 exercícios e um projeto integrador. Não há autenticação, integração com API, chave de acesso ou transmissão do progresso.
+
+## Organização
+
+```text
+index.html                     entrada e materiais
+oficina.html                   roteiro presencial
+guia-pratico.html              consulta, biblioteca e galeria
+exercicios-praticos.html        oito trilhas extraclasse
+referencias.html               bibliografia, fontes e orientação de uso responsável
+assets/css/                    estilos e identidade visual
+assets/js/                     interações, navegação e progresso local
+assets/imagens/                logo, capa e quadros originais
+assets/imagens/plataformas/    símbolos das ferramentas, fontes e licenças
+assets/video/                  demonstração esquemática sem áudio
+materiais/referencias/         modelo pedagógico, PDF de apoio e página de consulta
+materiais/pdf/                 três materiais gerados
+conteudos/programa.py           fonte editorial compartilhada
+conteudos/programa.json         exportação legível da fonte editorial
+conteudos/projeto_integrador.py opções e prompt do construtor de planejamento
+conteudos/historico_ia.py       linha do tempo, tecnologias, diagrama e fontes
+conteudos/referencias.py        bibliografia e créditos comuns ao HTML e aos PDFs
+conteudos/plataformas.json      acessos, símbolos e descrições das ferramentas
+conteudos/documentos.json       documentos de apoio e respectivos caminhos
+conteudos/acessos_trilhas.py     descrições e ícones dos acessos às oito trilhas
+conteudos/origem-anterior.json  conteúdo anterior preservado para consulta
+scripts/                       geração e verificações reproduzíveis
+validacao/                     evidências de testes e relatórios
+referencias/                   protótipos e script anterior preservados
+recuperacao/                    cópias seguras; não publicar
+```
+
+Os arquivos originais foram preservados na cópia de recuperação. As quatro entradas de aprendizagem continuam na raiz, acompanhadas de referencias.html; a página de consulta do PDF fica junto ao documento, em `materiais/referencias`. Caminhos antigos para PDFs e mídia precisam ser atualizados em endereços compartilhados anteriormente. Não usar os protótipos em `referencias/designs` como parte da oficina.
+
+## Abrir e usar
+
+Abra `index.html`. O HTML estático e os scripts locais funcionam sem servidor; ferramentas externas e links oficiais exigem internet. Restrições do navegador podem afetar cópia e armazenamento em `file://`: há seleção manual de texto e progresso em memória como alternativas. Para testes HTTP, execute na pasta do projeto:
+
+```powershell
+py -3.13 -m http.server 8000 --bind 127.0.0.1
+```
+
+Abra `http://127.0.0.1:8000/`. Encerre com Ctrl+C. O servidor é apenas local, não publica o site. Hospedagem HTTPS é preferível para recursos da área de transferência.
+
+Na oficina, selecione um módulo, leia os objetivos e faça somente a prática principal. O botão de orientações revela a distribuição do tempo para o facilitador. O guia e o laboratório aprofundam as alternativas posteriormente. O formulário apenas monta texto: copie para a ferramenta externa e revise o resultado. As imagens e o vídeo locais são exemplos esquemáticos; o vídeo tem 15 segundos e não possui áudio.
+
+Cada quadro de comparação “Antes” e “Depois” tem **Copiar imagem** e **Salvar PNG**, na oficina e no guia. O primeiro grava a imagem PNG na área de transferência quando o navegador permite; depois, cole na ferramenta ou documento desejado. Uma mensagem ao lado do quadro informa sucesso ou bloqueio. Se não houver suporte ou permissão, use Salvar PNG e anexe o arquivo; também é possível abrir as opções da imagem com o botão direito ou toque prolongado. Os PNGs são incorporados uma vez em cada HTML que utiliza esses quadros, evitando depender de busca de arquivos locais por JavaScript. O download continua disponível sem JavaScript. A cópia real depende do navegador e do contexto de segurança; a alternativa de download permanece disponível.
+
+Esses controles usam ícones compactos: duas folhas para copiar e uma seta para baixo para salvar o PNG. A descrição aparece com o mouse ou foco do teclado; os nomes das ações continuam disponíveis para leitores de tela. Cada alvo mede 44 × 44 pixels, inclusive em telas pequenas.
+
+As confirmações de cópia de texto e imagem desaparecem após 5 segundos. Uma nova ação reinicia o prazo do respectivo aviso. A orientação para copiar texto manualmente permanece por 9 segundos, e os avisos de bloqueio de imagem por 12 segundos. A mensagem de processamento dura até a operação terminar. Mudanças de página ou módulo limpam os avisos temporários. Erros de preenchimento, contagens, progresso e informações de armazenamento permanecem junto aos controles enquanto forem relevantes.
+
+Os acessos às ferramentas usam logotipos clicáveis com o nome abaixo. Passe o mouse ou navegue com Tab para ler a descrição curta; Escape fecha a dica. No celular, toque no ícone para abrir a ferramenta. Os SVGs estão no próprio projeto e não dependem de um serviço externo de imagens. Fontes e licenças estão em `assets/imagens/plataformas/`; os símbolos identificam serviços externos, sem indicar parceria com a FEAP. Flow utiliza o símbolo de seu provedor Google, explicitado na descrição.
+
+## Construir o projeto final
+
+No Laboratório de Práticas, abra **Projeto integrador → Monte seu encontro com suas escolhas**. Há quatro grupos expansíveis com 21 campos: tema e turma; fontes e condições; atividades e recursos; modelo e entrega. Seis complementos opcionais abrangem quadrinhos, infográfico, slides, áudio, música e vídeo. Os valores iniciais são exemplos editáveis. Alterações de campos, opções e checklists reescrevem a prévia imediatamente. Campos obrigatórios vazios ou números fora dos limites bloqueiam a cópia e indicam o que revisar.
+
+Os checklists registram o que o participante declara ter concluído ou conferido e mantêm as demais etapas como pendências; não certificam o planejamento. As escolhas do construtor ficam somente na página atual: não são transmitidas nem salvas no navegador. Apenas os IDs dos 54 exercícios continuam persistidos como progresso. Copie seu prompt antes de recarregar ou fechar a página.
+
+Ao terminar, use **Copiar prompt**, abra sua IA e anexe `modelo.pdf` se tiver selecionado essa opção. O guia não anexa arquivos nem envia o comando automaticamente. A alternativa sem anexo usa a estrutura descrita no prompt e declara que não comparou o documento original. Revise o texto produzido e peça a versão final em PDF A4. Se a ferramenta não gerar arquivo, o prompt solicita HTML completo para salvar e usar Imprimir → Salvar como PDF. Confirme que o arquivo existe e contém o mesmo planejamento revisado; não basta uma descrição ou um link fictício.
+
+## Atualizar o conteúdo
+
+Edite `conteudos/programa.py`; as opções, os valores iniciais e o texto do construtor estão em `conteudos/projeto_integrador.py`. O card sanfona do módulo 01 usa `conteudos/historico_ia.py`, compartilhado com os PDFs. Para interações ou visual, edite os arquivos de `assets`. Não edite os HTMLs gerados como fonte principal, pois serão sobrescritos na próxima geração. A geração usa somente a biblioteca padrão do Python:
+
+```powershell
+py -3.13 scripts/gerar_site.py
+py -3.13 scripts/validar.py
+py -3.13 scripts/validar_logos.py
+node --check assets/js/interatividade.js
+node scripts/testar_interacoes.cjs
+```
+
+`conteudos/programa.json` e as quatro páginas são gerados da mesma fonte. Revise os resultados antes de gerar PDFs. Os testes de DOM simulado verificam lógica; **não equivalem** a teste visual, navegador real, área de transferência do sistema ou leitor de tela. Consulte `validacao` e `REGISTRO_ALTERACOES.md` para os resultados efetivamente executados.
+
+Para atualizar acessos ou descrições dos ícones, edite `conteudos/plataformas.json` e regenere os HTMLs. Preserve os SVGs e os registros de origem; não altere o desenho das marcas. Os links de fontes, preços e documentação continuam identificados por texto para distinguir consulta de informações e acesso à ferramenta.
+
+O módulo 1 da oficina e seu tutorial correspondente no guia incluem “Catálogos de Ferramentas de IA”, logo abaixo das ferramentas recomendadas: Ferramentas-IA.net, IA Tracker, There's an AI for That, Futurepedia e AIxploria. Os cinco ícones de catálogo são vetores editoriais locais, identificados pelos nomes dos sites; não são logotipos oficiais. A categoria `catalogo` nos metadados permite manter esses acessos separados dos assistentes de IA. As descrições usam o mesmo mecanismo de dicas acessível das ferramentas.
+
+## PDFs
+
+Após revisão dos HTMLs, o script de PDF usa Python 3.13 e `pypdf` (disponível neste ambiente) e imagens JPEG auxiliares. Não é uma dependência do site publicado. O documento A4 recebe cabeçalhos, páginas numeradas, marcadores e links oficiais. Procedimento:
+
+```powershell
+py -3.12 scripts/preparar_imagens_pdf.py
+py -3.13 scripts/gerar_pdfs.py
+```
+
+Para uma alteração restrita ao projeto integrador, regenere somente o caderno e confira seus textos:
+
+```powershell
+py -3.13 scripts/gerar_pdfs.py --somente-caderno
+py -3.13 scripts/conferir_pdfs.py
+```
+
+O caderno atualizado possui 58 páginas e contém o mesmo exemplo inicial de prompt do construtor. O formulário HTML personaliza as escolhas durante o uso; o PDF permanece um material estático de consulta e anotações. Os PDFs de oficina e guia possuem 37 páginas cada, incluindo histórico, quadro de tecnologias e diagrama. Para atualizar apenas esses dois materiais, preservando o caderno:
+
+```powershell
+py -3.13 scripts/gerar_pdfs.py --oficina-e-guia
+py -3.13 scripts/conferir_pdfs.py
+```
+
+Renderize e inspecione os PDFs após a geração. O histórico é aprofundamento opcional, sem acrescentar minutos ao cronograma. No HTML, sua sanfona fica entre objetivo e conhecimentos essenciais. O botão de comparação fica logo abaixo dos logotipos, antes dos catálogos.
+
+O diagrama utiliza superfícies claras e a paleta institucional em azul, verde e lavanda. No HTML ele é composto por texto e CSS, com ramos em coluna no celular; não é uma imagem raster. Preserve as cores correspondentes no desenho vetorial de `scripts/gerar_pdfs.py` ao alterar seu visual. As cores de texto e bordas foram conferidas por cálculo de contraste; a inspeção em navegador e aparelhos continua necessária.
+
+O comparativo multimídia do módulo 07 usa os registros `MULTIMIDIA` de `conteudos/programa.py`, com os campos nome, URL, uso, limite, alternativa e fonte. A oficina, o guia HTML e os dois PDFs usam esses mesmos registros. A tabela preserva os logotipos clicáveis e as dicas; em telas estreitas, sua região com foco permite rolagem horizontal sem alargar a página.
+
+O primeiro comando usa Pillow para converter as imagens locais; nenhuma imagem é enviada a um serviço. Para inspeção, use um renderizador PDF disponível. Neste computador:
+
+```powershell
+& 'C:/Program Files (x86)/gs/gs8.64/bin/gswin32c.exe' -dSAFER -dBATCH -dNOPAUSE -sDEVICE=png16m -r90 '-sOutputFile=validacao/pdf-oficina-%03d.png' materiais/pdf/oficina-completa.pdf
+```
+
+Abra todas as páginas renderizadas em tamanho legível e confira cortes, margens, contraste e caracteres. O Ghostscript localizado é antigo e foi usado apenas com os documentos deste projeto; uma instalação moderna pode ser usada para manutenção futura. Se Python 3.12/Pillow não estiver disponível, converta as imagens para JPEG com um editor instalado e siga as entradas documentadas no script. Não declarar PDF atualizado ou inspecionado sem executar e conferir.
+
+## Autoria e cessão de direitos
+
+Desenvolvido por **Audrey Regison dos Santos Cardoso**.
+
+Todos os direitos patrimoniais sobre o desenvolvimento e os materiais autorais deste projeto foram cedidos à **Federação Espírita do Amapá — FEAP**, conforme declaração solicitada pela responsável pelo projeto. O crédito e a declaração constam do rodapé das páginas e das capas e metadados dos três PDFs.
+
+A declaração refere-se à produção autoral do projeto. Fontes, obras doutrinárias, documentos pedagógicos, marcas, logotipos e materiais de terceiros conservam os direitos e condições de seus respectivos titulares; sua disponibilidade no projeto não comprova autorização de redistribuição. Este registro não representa garantia sobre direitos de terceiros.
+
+## Referências, permissões e distribuição
+
+A bibliografia fica em **referencias.html**, disponível no menu das seis páginas de conteúdo. A fonte compartilhada **conteudos/referencias.py** alimenta essa página e o capítulo final de cada apostila. Os três antigos cards “Referências e condições de uso” foram retirados das atividades; seus endereços com #referencias continuam levando a um link discreto para a página central. Links diretamente ligados à pesquisa, ao planejamento, ao histórico e às ferramentas permanecem nas atividades.
+
+As condições de acesso gratuito relevantes para escolher uma ferramenta permanecem nos comparativos e exercícios. Procedimentos de geração, hospedagem, empacotamento e permissões de distribuição são documentados aqui, fora do percurso pedagógico.
+
+O modelo Afetividade na Família menciona **O Coração cheio**, da Turma da Mônica em Jesus no Lar. Essa história não foi reproduzida nem tratada como obra fundamental no guia. A publicação dos materiais do projeto foi autorizada pela responsável. O exemplo de caridade do guia é autoral, não uma transcrição dessa história. O modelo pedagógico mantém sua atribuição às facilitadoras Larissa e Rayra, data 16/08/2025, e sua sequência de mediação dialógica.
+
+Os símbolos das plataformas servem à identificação de links; não indicam parceria ou endosso à FEAP. Recursos institucionais existentes foram preservados. O modelo e o recorte da questão 886 estão autorizados para publicação.
+
+## Publicação e direitos
+
+A responsável autorizou a publicação dos materiais existentes e futuros, incluindo o modelo pedagógico e o PDF da questão 886. Preserve os créditos e as atribuições. Não é necessária confirmação adicional de direitos para publicação dos materiais deste projeto.
+
+A pasta atual é a única raiz de desenvolvimento, versionamento e hospedagem. Não gere cópias de produção ou ZIPs. O ZIP histórico permanece apenas localmente. `.gitignore` exclui arquivos internos do versionamento; `.assetsignore` define os arquivos públicos. Novos materiais devem ficar em `materiais/`; novos recursos visuais, em `assets/`. Atualize as regras se forem usadas outras pastas, sem incluir credenciais ou backups.
+
+Futuramente, inicialize Git nesta pasta, revise `git status` e os arquivos incluídos, crie um único repositório no GitHub e envie-o por procedimento autorizado. No Cloudflare Workers, conecte esse repositório, escolha a raiz do projeto, sem comando de build, e use a configuração `wrangler.jsonc`. Configure a implantação automática pela integração. Antes de publicar, confira os arquivos selecionados e teste navegação e downloads. Nenhuma publicação foi realizada nesta preparação.
+
+## Conferência de links e responsividade
+
+`scripts/validar.py` confere caminhos e âncoras locais. Links oficiais e limites gratuitos foram consultados em 10/12/2026; disponibilidade com login, cotas individuais e comportamento regional precisam de revisão perto da oficina. Registre erros e alternativas, sem prometer recursos ilimitados.
+
+Em navegador real, conferir larguras de 360, 390, 768, 1024 e 1440 pixels, orientação horizontal e vertical, zoom de 200% e projeção. Percorrer por teclado, testar foco, links diretos, anterior/próxima, voltar/avançar, atualização, cópia e sua alternativa, filtros combinados, persistência após recarregar, armazenamento negado e reinício cancelado/confirmado. Testar impressão com seções abertas e fechadas. Validar contraste e leitor de tela com pessoas e ferramentas apropriadas.
+
+O progresso usa exclusivamente a chave `feap-oficina-2027-progresso-v1` do localStorage, contendo IDs de exercícios. Campos de planejamento e respostas não são armazenados pelo guia. O botão de reinício pede confirmação e altera somente essa chave. Não há sincronização entre aparelhos; apagar dados do navegador pode apagar o progresso.
+
+## Manutenção
+
+O PDF fornecido para o estudo da questão 886 está organizado em `materiais/referencias/o-livro-dos-espiritos-questao-886.pdf`, sem alteração de seus bytes. A página `materiais/referencias/questao-886.html` oferece consulta, download e instruções para anexá-lo no NotebookLM. Está ligada ao módulo 03, ao guia e à área de materiais da página inicial. O arquivo original da raiz foi movido para essa pasta, com cópia de recuperação preservada.
+
+O ícone PDF ao lado do NotebookLM abre o documento em nova aba, preservando a página da atividade. A página de apoio também apresenta a referência online em cartão com ícone de livro, título, indicação da questão e descrição curta. Nela, o botão **Copiar PDF (se compatível)** tenta copiar o conteúdo em `application/pdf` somente quando `ClipboardItem.supports` confirma suporte. Sem suporte, mantém o download nativo; em caso de recusa, oferece download. Não copia caminho ou texto fingindo ser arquivo, não usa formatos personalizados incompatíveis e não garante que o NotebookLM aceite colagem de PDF. O caminho confiável é baixar e usar **Adicionar fontes**. Não há envio de arquivos pelo guia. A cópia utiliza bytes incorporados apenas na página de apoio, sem buscar o PDF por rede, inclusive quando ela é aberta localmente. Os testes de DOM simulado verificam bytes e decisões da lógica; permissões e colagem reais precisam de navegador disponível.
+
+O recorte fornecido integra os materiais autorizados para publicação. Para trocar ou acrescentar documentos, edite `conteudos/documentos.json`, mantenha os caminhos existentes ou atualize-os, regenere o HTML e confira a página de apoio e os arquivos públicos.
+
+Antes de cada edição, guarde uma cópia de recuperação. Atualize fontes e condições de ferramentas, revise linguagem e referências, regenere HTML e PDFs, valide os links, teste em aparelhos representativos e confira os arquivos públicos. Registre evidências e pendências. Preserve o modelo original; alterações doutrinárias exigem fonte conferida e decisão do evangelizador responsável.
+
+## Cards das trilhas e cores institucionais
+
+Oficina e guia possuem oito cards “Continue em casa”, cada um separado do painel de conteúdo do seu módulo. O agrupamento externo conserva os endereços #modulo-1 a #modulo-8 e #guia-1 a #guia-8; na oficina, somente o agrupamento da etapa ativa fica visível. Cada acesso mantém exercicios-praticos.html#trilha-N e o título oficial de programa.TRILHAS. O componente de navegação é compartilhado com o card verde do Módulo 09, que foi preservado.
+
+As descrições e os SVGs ficam em conteudos/acessos_trilhas.py. A variação usa laboratorio-acesso--trilha e variáveis --trilha-* em assets/css/estilos.css; não exige JavaScript adicional. Para alterar a apresentação, edite esses arquivos e scripts/gerar_site.py, regenere o HTML, execute as verificações e confira os arquivos públicos.
+
+A análise de assets/imagens/logo.png identificou amostras RGB presentes no arquivo original: violeta #3E4096, azul #1F79C3, verde #00A758 e amarelo-dourado #FFCC29. Há gradientes: essas amostras não substituem um manual oficial de identidade. O ocre foi obtido escurecendo o dourado com preto: normal #735C12 (45% da cor original), hover #635010 (39%), foco #6B5611 (42%), ativo #57450E (34%) e borda #5C490F (36%). Os valores são centralizados nas variáveis CSS; os demais componentes mantêm suas cores.
+
+Contraste calculado de texto branco: 6,42:1 no normal, 7,82:1 em hover, 7,08:1 em foco e 9,28:1 no ativo. Ícones brancos sobre a superfície suave: mínimo 5,34:1. Há foco de 3 px, afastamento de 4 px, navegação nativa por link e preferência por movimento reduzido. Os cálculos verificam contraste, não certificam conformidade integral WCAG ou aparência em aparelhos. Evidências: validacao/paleta-feap-trilhas.json e validacao/cards-trilhas.json. Testar os cards em 320, 390, 768, 1024 e 1440 px, teclado, toque, zoom e impressão quando houver navegador acessível.

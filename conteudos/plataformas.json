@@ -1,0 +1,19 @@
+[
+  {"nome":"ChatGPT","url":"https://chatgpt.com","icone":"chatgpt.svg","descricao":"Assistente para conversar, planejar e criar conteúdos."},
+  {"nome":"Gemini","url":"https://gemini.google.com","icone":"gemini.svg","descricao":"Assistente do Google para textos, ideias e arquivos."},
+  {"nome":"Claude","url":"https://claude.ai","icone":"claude.svg","descricao":"Assistente para escrita, revisão e análise de documentos."},
+  {"nome":"Grok","url":"https://grok.com","icone":"grok.svg","descricao":"Assistente para explorar perguntas e criar conteúdos."},
+  {"nome":"Perplexity","url":"https://www.perplexity.ai","icone":"perplexity.svg","descricao":"Pesquisa com links de fontes para você conferir."},
+  {"nome":"NotebookLM","url":"https://notebooklm.google.com","icone":"notebooklm.svg","descricao":"Estudo e síntese a partir das fontes que você seleciona."},
+  {"nome":"ElevenLabs","url":"https://elevenlabs.io","icone":"elevenlabs.svg","descricao":"Ferramenta de voz e narração; confira limites e licenças."},
+  {"nome":"Suno","url":"https://suno.com","icone":"suno.svg","descricao":"Criação de músicas; confira créditos e direitos de uso."},
+  {"nome":"Udio","url":"https://www.udio.com","icone":"udio.svg","descricao":"Criação musical; confira acesso, downloads e licenças."},
+  {"nome":"CapCut","url":"https://www.capcut.com/pt-br/","icone":"capcut.svg","descricao":"Editor para montar vídeos, legendas e sequências visuais."},
+  {"nome":"Canva","url":"https://www.canva.com/pt_br/","icone":"canva.svg","descricao":"Editor para slides, cards e materiais para impressão."},
+  {"nome":"Flow","url":"https://labs.google/fx/tools/flow","icone":"google.svg","descricao":"Vídeo generativo do Google; acesso e créditos variam.","identificacao":"Símbolo do Google, provedor do Flow."},
+  {"nome":"Ferramentas-IA.net","url":"https://ferramentas-ia.net/","icone":"catalogo-ferramentas-ia.svg","categoria":"catalogo","descricao":"Catálogo em português para explorar ferramentas por categoria."},
+  {"nome":"IA Tracker","url":"https://iatracker.com.br/inteliencias-artificiais/","icone":"catalogo-ia-tracker.svg","categoria":"catalogo","descricao":"Busque ferramentas de IA e compare usos e opções de acesso."},
+  {"nome":"There's an AI for That","url":"https://theresanaiforthat.com/","icone":"catalogo-taaft.svg","categoria":"catalogo","descricao":"Explore um diretório de ferramentas de IA, em inglês."},
+  {"nome":"Futurepedia","url":"https://www.futurepedia.io/","icone":"catalogo-futurepedia.svg","categoria":"catalogo","descricao":"Descubra ferramentas de IA organizadas por categorias, em inglês."},
+  {"nome":"AIxploria","url":"https://www.aixploria.com/en/","icone":"catalogo-aixploria.svg","categoria":"catalogo","descricao":"Explore ferramentas de IA por categoria e tipo de acesso, em inglês."}
+]

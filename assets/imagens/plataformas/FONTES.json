@@ -1,0 +1,76 @@
+{
+  "origem": "SVGs de identificação de marcas; LobeHub e SVGL. Sem redesenho dos símbolos.",
+  "licencas": [
+    "LICENCA-LOBEHUB.txt",
+    "LICENCA-SVGL.txt"
+  ],
+  "observacao_flow": "O acesso ao Flow é identificado pelo símbolo de seu provedor Google e pelo nome Flow.",
+  "icones_catalogos": {
+    "autoria": "Ícones vetoriais editoriais criados para este guia; não reproduzem logotipos oficiais dos diretórios.",
+    "arquivos": ["catalogo-ferramentas-ia.svg", "catalogo-ia-tracker.svg", "catalogo-taaft.svg", "catalogo-futurepedia.svg", "catalogo-aixploria.svg"],
+    "sites": ["https://ferramentas-ia.net/", "https://iatracker.com.br/inteliencias-artificiais/", "https://theresanaiforthat.com/", "https://www.futurepedia.io/", "https://www.aixploria.com/en/"],
+    "consulta": "10/12/2026: páginas públicas de Ferramentas-IA.net, IA Tracker, Futurepedia e AIxploria consultadas pela ferramenta web. There's an AI for That não pôde ser aberto pela ferramenta; endereço solicitado preservado, teste real de acesso pendente."
+  },
+  "arquivos": [
+    {
+      "arquivo": "chatgpt.svg",
+      "fonte": "https://github.com/lobehub/lobe-icons/blob/master/packages/static-svg/icons/openai.svg",
+      "sha_blob": "78caf4fa20ffb0ae8ebefd74408871c11c1c7fd2"
+    },
+    {
+      "arquivo": "gemini.svg",
+      "fonte": "https://github.com/lobehub/lobe-icons/blob/master/packages/static-svg/icons/gemini-color.svg",
+      "sha_blob": "62681dfa7cf3db2940b527ed3cbcee7bacbb1b9b"
+    },
+    {
+      "arquivo": "claude.svg",
+      "fonte": "https://github.com/lobehub/lobe-icons/blob/master/packages/static-svg/icons/claude-color.svg",
+      "sha_blob": "62dc0db12dafd49c6232d9275c671237dea6a10a"
+    },
+    {
+      "arquivo": "grok.svg",
+      "fonte": "https://github.com/lobehub/lobe-icons/blob/master/packages/static-svg/icons/grok.svg",
+      "sha_blob": "efb1a6183cbd9d1b68471805dc6c663e2a6fd7ff"
+    },
+    {
+      "arquivo": "perplexity.svg",
+      "fonte": "https://github.com/lobehub/lobe-icons/blob/master/packages/static-svg/icons/perplexity-color.svg",
+      "sha_blob": "5f5a5ab5c1011b896455dab1876c2ee98318e69b"
+    },
+    {
+      "arquivo": "notebooklm.svg",
+      "fonte": "https://github.com/lobehub/lobe-icons/blob/master/packages/static-svg/icons/notebooklm.svg",
+      "sha_blob": "5a07fe2696585efb1b4c662ebf8e89d7c81393a8"
+    },
+    {
+      "arquivo": "elevenlabs.svg",
+      "fonte": "https://github.com/lobehub/lobe-icons/blob/master/packages/static-svg/icons/elevenlabs.svg",
+      "sha_blob": "3c2128bfb4ee16e9fd6965d52681fefcd68a811a"
+    },
+    {
+      "arquivo": "suno.svg",
+      "fonte": "https://github.com/lobehub/lobe-icons/blob/master/packages/static-svg/icons/suno.svg",
+      "sha_blob": "f73f29cdc2bbab732f3fac69b4fe7b1b1270684a"
+    },
+    {
+      "arquivo": "udio.svg",
+      "fonte": "https://github.com/lobehub/lobe-icons/blob/master/packages/static-svg/icons/udio.svg",
+      "sha_blob": "3d85bb7d8a1f8e5d0cb5ef20a6ea9c3fde86d077"
+    },
+    {
+      "arquivo": "capcut.svg",
+      "fonte": "https://github.com/lobehub/lobe-icons/blob/master/packages/static-svg/icons/capcut.svg",
+      "sha_blob": "75b89bc83fa0c9188b13aed8786eebc54ca86147"
+    },
+    {
+      "arquivo": "canva.svg",
+      "fonte": "https://github.com/pheralb/svgl/blob/main/static/library/canva.svg",
+      "sha_blob": "a0b5e15c667222b45de7724427f0404e26b94000"
+    },
+    {
+      "arquivo": "google.svg",
+      "fonte": "https://github.com/lobehub/lobe-icons/blob/master/packages/static-svg/icons/google-color.svg",
+      "sha_blob": "e8e0f867bdea446a77dce127bd44383a618fa0ec"
+    }
+  ]
+}

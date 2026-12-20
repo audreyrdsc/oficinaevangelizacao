@@ -1,0 +1,17 @@
+/recuperacao/
+/validacao/
+/referencias/designs/
+*.zip
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+.wrangler/
+.env
+.env.*
+.dev.vars*
+*.pem
+*.key
+*.tmp
+~$*

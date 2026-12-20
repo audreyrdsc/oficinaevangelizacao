@@ -1,0 +1,8 @@
+{
+  "name": "oficina-evangelizacao-2027",
+  "compatibility_date": "2026-12-18",
+  "assets": {
+    "directory": "./",
+    "not_found_handling": "404-page"
+  }
+}

@@ -1,0 +1,235 @@
+'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+// Dica flutuante fora das tabelas roláveis; título nativo funciona sem JavaScript.
+const dicaPlataforma=$('#dica-plataforma');let plataformaAtiva=null,tempoDica;
+function esconderDica(){clearTimeout(tempoDica);plataformaAtiva?.removeAttribute('aria-describedby');plataformaAtiva=null;if(dicaPlataforma)dicaPlataforma.hidden=true;}
+function posicionarDica(){
+ if(!plataformaAtiva||!dicaPlataforma||dicaPlataforma.hidden)return;
+ const r=plataformaAtiva.getBoundingClientRect(),d=dicaPlataforma.getBoundingClientRect(),largura=document.documentElement.clientWidth,altura=window.innerHeight;
+ const esquerda=Math.max(12,Math.min(r.left+(r.width-d.width)/2,largura-d.width-12));
+ const abaixo=r.bottom+6,cima=abaixo+d.height<=altura-12?abaixo:r.top-d.height-6;
+ dicaPlataforma.style.left=esquerda+'px';dicaPlataforma.style.top=Math.max(12,Math.min(cima,altura-d.height-12))+'px';
+}
+function mostrarDica(link){if(!dicaPlataforma)return;esconderDica();plataformaAtiva=link;dicaPlataforma.textContent=link.dataset.dica;link.setAttribute('aria-describedby','dica-plataforma');dicaPlataforma.hidden=false;posicionarDica();}
+if(dicaPlataforma){
+ const adiar=()=>{clearTimeout(tempoDica);if(document.activeElement!==plataformaAtiva)tempoDica=setTimeout(esconderDica,180);};
+ $$('[data-dica]').forEach(a=>{a.removeAttribute('title');a.addEventListener('mouseenter',()=>mostrarDica(a));a.addEventListener('mouseleave',adiar);a.addEventListener('focus',()=>mostrarDica(a));a.addEventListener('blur',esconderDica);a.addEventListener('click',esconderDica);});
+ dicaPlataforma.addEventListener('mouseenter',()=>clearTimeout(tempoDica));dicaPlataforma.addEventListener('mouseleave',adiar);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')esconderDica();});
+ window.addEventListener('resize',posicionarDica);window.addEventListener('scroll',esconderDica,true);window.addEventListener('pagehide',esconderDica);
+}
+// Retornos de ações expiram por elemento; um novo aviso reinicia seu prazo.
+const avisosTemporarios=new Map();
+function mensagemTemporaria(e,texto,duracao=5000){
+ if(!e)return;clearTimeout(avisosTemporarios.get(e)?.timer);
+ const aviso={};avisosTemporarios.set(e,aviso);e.textContent='';
+ requestAnimationFrame(()=>{
+  if(avisosTemporarios.get(e)!==aviso)return;e.textContent=texto;
+  if(duracao>0)aviso.timer=setTimeout(()=>{if(avisosTemporarios.get(e)===aviso){e.textContent='';avisosTemporarios.delete(e);}},duracao);
+ });
+}
+function avisar(t,duracao=5000){mensagemTemporaria($('#status'),t,duracao);}
+function limparAvisos(){avisosTemporarios.forEach((a,e)=>{clearTimeout(a.timer);e.textContent='';});avisosTemporarios.clear();}
+window.addEventListener('pagehide',limparAvisos);window.addEventListener('hashchange',limparAvisos);
+async function copiar(id){
+ const e=document.getElementById(id);if(!e){avisar('Texto não encontrado.');return;}
+ const t=e.innerText||e.textContent;
+ try{if(!navigator.clipboard?.writeText)throw Error();await navigator.clipboard.writeText(t);avisar('Prompt copiado para a área de transferência.');}
+ catch{const foco=document.activeElement,a=document.createElement('textarea');a.value=t;a.readOnly=true;a.style.cssText='position:fixed;left:-9999px;top:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy');}catch{}a.remove();foco?.focus({preventScroll:true});if(ok){avisar('Prompt copiado para a área de transferência.');return;}const r=document.createRange();r.selectNodeContents(e);const s=window.getSelection();s.removeAllRanges();s.addRange(r);avisar('Texto selecionado. Use Ctrl+C ou a opção Copiar do dispositivo.',9000);}
+}
+window.copiar=copiar;
+// PNGs já incorporados ao HTML: não depende de fetch ou canvas em file://.
+let imagensCopiaveis={};try{imagensCopiaveis=JSON.parse($('#imagens-copiaveis')?.textContent||'{}');}catch{}
+async function copiarImagem(chave,botao){
+ if(botao.disabled)return;
+ const retorno=$('[data-image-status]',botao.closest('.quadro-comparacao'));
+ const informar=(t,duracao=5000)=>mensagemTemporaria(retorno||$('#status'),t,duracao);
+ if(!imagensCopiaveis[chave]){informar('Imagem indisponível para cópia. Use o ícone de download (Salvar PNG).',12000);return;}
+ if(!navigator.clipboard?.write||typeof ClipboardItem==='undefined'){informar('Este navegador não permite copiar a imagem automaticamente. Use o ícone de download (Salvar PNG) e anexe o arquivo, ou clique na imagem com o botão direito (no celular, toque e segure) para ver as opções disponíveis.',12000);return;}
+ botao.disabled=true;botao.setAttribute('aria-busy','true');informar('Copiando imagem…',0);
+ try{
+  const binario=atob(imagensCopiaveis[chave]),bytes=Uint8Array.from(binario,c=>c.charCodeAt(0));
+  const png=new Blob([bytes],{type:'image/png'});
+  await navigator.clipboard.write([new ClipboardItem({'image/png':png})]);
+  informar('Imagem copiada para a área de transferência.');
+ }catch{informar('O navegador bloqueou a cópia da imagem. Use o ícone de download (Salvar PNG) e anexe o arquivo, ou use as opções da própria imagem.',12000);}
+ finally{botao.disabled=false;botao.removeAttribute('aria-busy');}
+}
+// PDF original incorporado uma vez por página, também utilizável em file://.
+let pdfsCopiaveis={};try{pdfsCopiaveis=JSON.parse($('#pdfs-copiaveis')?.textContent||'{}');}catch{}
+function baixarPDF(link){
+ const a=document.createElement('a');a.href=link.href;a.setAttribute('download',link.getAttribute('download')||'documento.pdf');document.body.append(a);a.click();a.remove();
+}
+async function copiarPDF(evento,link){
+ if(link.getAttribute('aria-busy')==='true'){evento.preventDefault();return;}
+ let compativel=false;
+ try{compativel=!!navigator.clipboard?.write&&typeof ClipboardItem!=='undefined'&&typeof ClipboardItem.supports==='function'&&ClipboardItem.supports('application/pdf');}catch{}
+ if(!compativel){avisar('Este navegador não copia PDF como arquivo. Baixe o PDF e anexe-o em “Adicionar fontes” no NotebookLM.',12000);return;}
+ evento.preventDefault();link.setAttribute('aria-busy','true');link.setAttribute('aria-disabled','true');avisar('Copiando PDF…',0);
+ try{
+  const arquivo=pdfsCopiaveis[link.dataset.copyPdf];if(!arquivo?.base64)throw Error('PDF indisponível');
+  const bytes=Uint8Array.from(atob(arquivo.base64),c=>c.charCodeAt(0)),pdf=new Blob([bytes],{type:'application/pdf'});
+  await navigator.clipboard.write([new ClipboardItem({'application/pdf':pdf})]);
+  avisar('Conteúdo PDF copiado. A colagem como arquivo depende da ferramenta; se ela não aceitar, baixe e anexe o PDF pela página de apoio.',12000);
+ }catch{try{baixarPDF(link);}catch{}avisar('Não foi possível copiar o PDF. Use o arquivo baixado ou os links da página de apoio para anexá-lo no NotebookLM.',12000);}
+ finally{link.removeAttribute('aria-busy');link.removeAttribute('aria-disabled');}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b)copiar(b.dataset.copy);const imagem=e.target.closest('[data-copy-image]');if(imagem)copiarImagem(imagem.dataset.copyImage,imagem);const pdf=e.target.closest('[data-copy-pdf]');if(pdf)copiarPDF(e,pdf);});
+async function tela(){try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else avisar('Tela cheia indisponível; use o modo de apresentação do navegador.');}catch{avisar('O navegador não permitiu tela cheia.');}}
+window.tela=tela;$$('[data-fullscreen]').forEach(b=>b.addEventListener('click',tela));
+$('#orientacoes')?.addEventListener('click',e=>{const a=document.body.classList.toggle('mostrar-orientacoes');e.currentTarget.setAttribute('aria-pressed',String(a));e.currentTarget.textContent=a?'Ocultar orientações do facilitador':'Mostrar orientações do facilitador';});
+// Hash nativo preserva endereços e histórico; pageshow não força a rolagem.
+const etapas=$$('[data-etapa]');let atual=0;
+function mostrarEtapa(focar=false){
+ if(!etapas.length)return;let hash;try{hash=decodeURIComponent(location.hash.slice(1));}catch{hash='';}
+ const antigo=/^etapa([0-8])$/.exec(hash),alvo=document.getElementById(hash),etapa=alvo?.closest('[data-etapa]');
+ if(antigo)atual=Number(antigo[1]);else if(etapa)atual=etapas.indexOf(etapa);
+ etapas.forEach((e,i)=>{e.hidden=i!==atual;});$$('.etapas-nav a').forEach((a,i)=>{if(i===atual)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current');});
+ $('#prog').value=atual+1;$('#pos').textContent=`${atual+1} / ${etapas.length} etapas (inclui intervalo)`;
+ $('#anterior').href='#'+etapas[Math.max(0,atual-1)].id;$('#anterior').setAttribute('aria-disabled',String(atual===0));
+ $('#proxima').href=atual<etapas.length-1?'#'+etapas[atual+1].id:'exercicios-praticos.html';$('#proxima').textContent=atual<etapas.length-1?'Próxima':'Continuar no laboratório';
+ if(focar){if(alvo&&alvo!==etapas[atual]){for(let p=alvo.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;alvo.scrollIntoView({block:'start'});}else{$('h2',etapas[atual])?.focus({preventScroll:true});etapas[atual].scrollIntoView({block:'start'});}}
+}
+function ir(n){if(etapas.length)location.hash=etapas[Math.max(0,Math.min(etapas.length-1,n))].id;}
+window.ir=ir;
+if(etapas.length){mostrarEtapa();window.addEventListener('hashchange',()=>mostrarEtapa(true));window.addEventListener('pageshow',()=>mostrarEtapa());$('#anterior').addEventListener('click',e=>{if(atual===0)e.preventDefault();});document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.defaultPrevented||e.target.closest('input,textarea,select,button,a,summary,[contenteditable]'))return;if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();ir(atual+(e.key==='ArrowRight'?1:-1));}});}
+function compor(){const a=$('#composto');if(!a)return;a.textContent=$$('.parte:checked').map(e=>e.dataset.texto).join('\n');$('[data-copy="composto"]').disabled=!a.textContent.trim();if(!a.textContent.trim())a.textContent='Selecione ao menos um componente.';}
+window.compor=compor;$$('.parte').forEach(e=>e.addEventListener('change',compor));compor();
+let publicoPlanoAnterior='';
+function montar(){const f=$('#planejamento'),t=$('#plano-template');if(!f||!t)return;const publico=$('#f-publico'),faixa=$('#f-faixa'),dadosFaixas=$('#plano-faixas');if(publico&&faixa&&dadosFaixas&&publico.value!==publicoPlanoAnterior){const faixas=JSON.parse(dadosFaixas.textContent)[publico.value]||[];const anterior=faixa.value;faixa.replaceChildren(...(faixas.length?faixas:['Não se aplica']).map(texto=>{const o=document.createElement('option');o.value=faixas.length?texto:'';o.textContent=texto;return o;}));if(!publicoPlanoAnterior&&faixas.includes(anterior))faixa.value=anterior;faixa.disabled=!faixas.length;publicoPlanoAnterior=publico.value;}const inputs=$$('input,select',f),ok=inputs.every(e=>e.checkValidity()&&(!e.required||e.value.trim()));$('[data-copy="personalizado"]').disabled=!ok;$('#form-aviso').textContent=ok?'Prompt atualizado localmente. Revise e copie. Se desejar, anexe referências na IA.':'Preencha os campos obrigatórios; quantidade e duração devem ser números positivos no intervalo indicado.';if(!ok)return;let texto=JSON.parse(t.textContent);inputs.forEach(e=>{let valor=e.value.trim()||'A definir';if(e.type==='date'&&e.value){const [ano,mes,dia]=e.value.split('-');valor=`${dia}/${mes}/${ano}`;}if(e.name==='modalidade')valor=valor.toLocaleUpperCase('pt-BR');if(e.name==='publico'&&faixa?.value)valor+=' — '+faixa.value;texto=texto.replaceAll('{'+e.name+'}',valor);});$('#personalizado').textContent=texto;}
+window.montar=montar;$('#planejamento')?.addEventListener('input',montar);$('#planejamento')?.addEventListener('change',montar);$('#planejamento')?.addEventListener('submit',e=>{e.preventDefault();montar();});montar();
+// O projeto integrador compõe somente texto local; não persiste escolhas nem chama IA.
+const projetoRaiz=$('#projeto-integrador'),projetoForm=$('#projeto-formulario');let projetoConfig=null;
+try{projetoConfig=JSON.parse($('#projeto-config')?.textContent||'null');}catch{}
+function atualizarProjeto(){
+ if(!projetoForm||!projetoConfig)return;
+ const dados={},faltas=[],campos=projetoConfig.grupos.flatMap(g=>g.campos);
+ campos.forEach(f=>{
+  const e=document.getElementById('projeto-'+f.nome),valor=e.value.trim();
+  const numeroValido=f.tipo!=='number'||(Number.isInteger(Number(valor))&&Number(valor)>=f.min&&Number(valor)<=f.max);
+  const valido=e.checkValidity()&&numeroValido&&(!f.obrigatorio||!!valor);
+  if(!valido)faltas.push(f.rotulo+(f.tipo==='number'?` (número inteiro de ${f.min} a ${f.max})`:''));e.setAttribute('aria-invalid',String(!valido));
+  dados[f.nome]=valido&&valor?valor:f.obrigatorio?'[Preencher: '+f.rotulo+']':f.nome==='observacoes'?'Sem preferência adicional.':'A definir.';
+ });
+ const lista=(xs,vazio)=>xs.length?xs.map(t=>'- '+t).join('\n'):vazio;
+ dados.extras=lista($$('[data-projeto-extra]',projetoForm).filter(e=>e.checked).map(e=>e.value),'Nenhum recurso complementar selecionado; mantenha os quatro recursos principais acima.');
+ const etapasProjeto=$$('[data-projeto-etapa]',projetoRaiz),etica=$$('input',$('[data-checklist]',projetoRaiz));
+ const textos=(xs,marcado)=>xs.filter(e=>e.checked===marcado).map(e=>e.parentElement.textContent.trim());
+ dados.etapas_concluidas=lista(textos(etapasProjeto,true),'Nenhuma etapa declarada concluída.');
+ dados.etapas_pendentes=lista(textos(etapasProjeto,false),'Nenhuma etapa pendente declarada; ainda é necessária revisão humana.');
+ dados.etica_conferida=lista(textos(etica,true),'Nenhum item declarado conferido.');
+ dados.etica_pendente=lista(textos(etica,false),'Nenhum item pendente declarado; as marcações não certificam o material.');
+ $('#projeto-prompt').textContent=projetoConfig.template.replace(/\{([a-z_]+)\}/g,(_,nome)=>dados[nome]??'[Informação a preencher]');
+ $('[data-copy="projeto-prompt"]').disabled=!!faltas.length;
+ const mensagem=faltas.length?'Revise os campos antes de copiar: '+faltas.join('; ')+'.':'Prompt atualizado com suas escolhas. Revise o texto e copie quando estiver pronto.';
+ if($('#projeto-aviso').textContent!==mensagem)$('#projeto-aviso').textContent=mensagem;
+ $('#projeto-resumo').textContent=`${dados.publico} • ${dados.numero} participantes • ${dados.duracao} minutos • ${dados.modalidade}`;
+}
+if(projetoForm&&projetoConfig){
+ $$('input,textarea,select',projetoRaiz).forEach(e=>{e.addEventListener('input',atualizarProjeto);e.addEventListener('change',atualizarProjeto);});
+ projetoForm.addEventListener('submit',e=>{e.preventDefault();atualizarProjeto();});atualizarProjeto();
+}
+$$('[data-checklist]').forEach(g=>g.addEventListener('change',()=>{$('[data-check-status]',g).textContent=`${$$('input:checked',g).length} de ${$$('input',g).length} itens conferidos. A decisão final continua humana.`;}));
+// Persistem apenas IDs de exercícios concluídos, sem conteúdo dos formulários.
+const exercicios=$$('.exercicio'),caixas=$$('[data-completed]'),chave='feap-oficina-2027-progresso-v1';let persistente=false,concluidos=new Set();
+if(exercicios.length){
+ try{const d=JSON.parse(localStorage.getItem(chave)||'[]');if(Array.isArray(d))concluidos=new Set(d.filter(id=>caixas.some(c=>c.dataset.completed===id)));localStorage.setItem(chave,JSON.stringify([...concluidos]));persistente=true;}catch{}
+ $('#armazenamento-status').textContent=persistente?'Progresso local disponível neste navegador.':'Armazenamento indisponível: o progresso funciona somente nesta sessão e será perdido ao recarregar.';
+ function atualizar(){caixas.forEach(c=>{c.checked=concluidos.has(c.dataset.completed);});$('#contagem-geral').textContent=`${concluidos.size} de ${caixas.length} exercícios concluídos`;$('#progresso-geral').value=concluidos.size;$$('.trilha').forEach(t=>{const a=$$('[data-completed]',t),n=a.filter(c=>c.checked).length;$('progress',t).value=n;$('[data-track-count]',t).textContent=`${n} de ${a.length}`;});}
+ function salvar(){if(!persistente)return;try{localStorage.setItem(chave,JSON.stringify([...concluidos]));}catch{persistente=false;$('#armazenamento-status').textContent='Não foi possível salvar; o progresso continua somente nesta sessão.';}}
+ caixas.forEach(c=>c.addEventListener('change',()=>{if(c.checked)concluidos.add(c.dataset.completed);else concluidos.delete(c.dataset.completed);salvar();atualizar();}));
+ $('#reiniciar').addEventListener('click',()=>{if(!window.confirm('Reiniciar a conclusão dos 54 exercícios neste navegador? Seus materiais externos não serão alterados.'))return;concluidos.clear();salvar();atualizar();avisar('Progresso reiniciado.');});
+ const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');exercicios.forEach(e=>{e.dataset.busca=norm(e.textContent);});
+ function filtrar(){const b=norm($('#busca-exercicios').value.trim()),n=$('#nivel').value,t=$('#tipo').value;let count=0;exercicios.forEach(e=>{e.hidden=!((!b||e.dataset.busca.includes(b))&&(!n||e.dataset.nivel===n)&&(!t||e.dataset.tipo===t));if(!e.hidden)count++;});$$('.trilha').forEach(t=>{t.hidden=!$$('.exercicio',t).some(e=>!e.hidden);});$('#filtro-status').textContent=count?`${count} de ${exercicios.length} exercícios encontrados. O progresso considera todos.`:'Nenhum exercício encontrado. Limpe os filtros ou tente outra palavra.';}
+ function limpar(){['busca-exercicios','nivel','tipo'].forEach(id=>{document.getElementById(id).value='';});filtrar();}
+ ['busca-exercicios','nivel','tipo'].forEach(id=>document.getElementById(id).addEventListener('input',filtrar));$('#limpar-filtros').addEventListener('click',limpar);
+ $('#expandir').addEventListener('click',()=>exercicios.filter(e=>!e.hidden).forEach(e=>{$('details',e).open=true;}));$('#recolher').addEventListener('click',()=>exercicios.filter(e=>!e.hidden).forEach(e=>{$('details',e).open=false;}));
+ window.addEventListener('hashchange',()=>{const t=document.getElementById(location.hash.slice(1));if(t?.classList.contains('trilha')&&t.hidden){limpar();t.scrollIntoView();}});atualizar();filtrar();
+}
+$('#busca-prompts')?.addEventListener('input',e=>{const t=e.target.value.toLocaleLowerCase('pt-BR').trim();let n=0;$$('.prompt-item').forEach(a=>{a.hidden=!a.textContent.toLocaleLowerCase('pt-BR').includes(t);if(!a.hidden)n++;});$('#prompts-contagem').textContent=`${n} prompts encontrados.`;});
+let estados=[];window.addEventListener('beforeprint',()=>{estados=$$('details').map(d=>[d,d.open]);estados.forEach(([d])=>{d.open=true;});});window.addEventListener('afterprint',()=>{estados.forEach(([d,a])=>{d.open=a;});estados=[];});$$('[data-print]').forEach(b=>b.addEventListener('click',()=>window.print()));
+
+// Personalização do papel de carta no módulo 5.
+const cartaForm = document.querySelector('#carta-form');
+const cartaPrompt = document.querySelector('#m5-carta');
+if (cartaForm && cartaPrompt) {
+  const textoBaseCarta = cartaPrompt.textContent;
+  const estilosCarta = {
+    'Aquarela editorial': 'Use uma estética editorial infantojuvenil, delicada, poética, orgânica e acolhedora, com pintura digital de aparência artesanal de aquarela e guache sobre papel, textura granulada fina, pigmentação suave, transparências e formas orgânicas sobrepostas.',
+    'Anime suave': 'Use estilo anime suave, com traços delicados, personagens expressivos e cores leves.',
+    'Cartoon': 'Use estilo cartoon acolhedor, com formas arredondadas, traços simples e cores alegres e suaves.',
+    'Lápis de cor': 'Use ilustração artesanal em lápis de cor, com traços suaves e textura discreta de papel.',
+    'Colagem de papel': 'Use estilo de colagem de papel, com formas recortadas, camadas e texturas delicadas.',
+    'Minimalista': 'Use estilo minimalista, com poucos elementos, linhas simples e amplo espaço em branco.',
+    'Livro ilustrado': 'Use estilo de livro ilustrado, com pintura digital acolhedora e detalhes delicados.',
+    'Arte floral botânica': 'Use estilo botânico delicado, com flores e folhas em aquarela e detalhes suaves.',
+    'Estilo Ghibli': 'Use uma ilustração poética e acolhedora no estilo Ghibli, com natureza exuberante, cores suaves e aparência de animação pintada à mão.'
+  };
+  const atualizarCarta = () => {
+    const dados = new FormData(cartaForm);
+    const lista = nome => dados.getAll(nome).join(', ') || 'nenhum selecionado';
+    const publico = dados.get('publico') === 'Pais' ? 'dos Pais' : `da ${dados.get('publico')}`;
+    const quantidade = Number(dados.get('quantidade')) || 1;
+    const variacao = quantidade > 1 ? 'Varie a composição e os detalhes entre as versões, respeitando as escolhas informadas.' : 'Respeite as escolhas informadas.';
+    const abertura = `Crie ${quantidade} ${quantidade === 1 ? 'versão' : 'versões'} de papel de carta para a Evangelização ${publico}, em formato A4 vertical (210 × 297 mm), com o tema ${dados.get('tema')} e a paisagem ${dados.get('paisagem')}. Inclua os seguintes elementos naturais: ${lista('naturais')}; personagens ou elementos simbólicos: ${lista('personagens')}. ${variacao}`;
+    const restante = textoBaseCarta.slice(textoBaseCarta.indexOf('\n\n'));
+    let conteudo = restante.replace(estilosCarta['Aquarela editorial'], estilosCarta[dados.get('estilo')] || estilosCarta['Aquarela editorial']);
+    if (dados.get('incluir_logo') === 'sim') {
+      conteudo = conteudo.replace('Não inclua logotipos, marcas institucionais, títulos, legendas, assinaturas ou marcas-d’água.', 'Não inclua outros logotipos, marcas institucionais, títulos, legendas, assinaturas ou marcas-d’água.');
+      const instrucaoLogo = 'Verifique se o arquivo da logo foi anexado. Se não estiver disponível, peça que seja anexado antes de gerar o PDF. Insira a logo original sobre a superfície do papel, no centro superior, logo abaixo da borda, sem cobrir as linhas. Preserve integralmente seus textos, cores, formas e proporções, sem redesenhá-la. Aceite a logo em qualquer formato de imagem que consiga abrir, com ou sem fundo transparente. Se houver fundo opaco, primeiro remova apenas o fundo externo, preservando os detalhes e as áreas internas da logo, para inseri-la sem caixa ou fundo branco retangular visível. Se não conseguir abrir ou tratar o arquivo, informe a limitação e solicite um formato compatível ou uma versão com fundo transparente. Mantenha a logo nítida e com o mesmo tamanho relativo em todas as folhas, entre 22% e 25% da largura da página. Preserve os demais elementos, cores, textura e linhas do papel de carta.\n\n';
+      conteudo = conteudo.replace('Gere apenas um PDF pronto para impressão', instrucaoLogo + 'Gere apenas um PDF pronto para impressão');
+    }
+    cartaPrompt.textContent = abertura + conteudo;
+  };
+  cartaForm.addEventListener('change', atualizarCarta);
+  cartaForm.addEventListener('submit', evento => evento.preventDefault());
+  atualizarCarta();
+}
+
+
+// Personalização local da ilustração no módulo 6.
+const ilustracaoForm = document.getElementById('ilustracao-form');
+const ilustracaoPrompt = document.getElementById('m6-ilustracao');
+if (ilustracaoForm && ilustracaoPrompt) {
+  const campoIlustracao = nome => document.getElementById(`ilustracao-${nome}`);
+  const faixasIlustracao = JSON.parse(document.getElementById('ilustracao-faixas').textContent);
+  let publicoAnterior = '';
+  const atualizarIlustracao = () => {
+    const publicoAtual = campoIlustracao('publico').value;
+    const seletorFaixa = campoIlustracao('faixa');
+    if (publicoAtual !== publicoAnterior) {
+      const faixas = faixasIlustracao[publicoAtual] || [];
+      seletorFaixa.replaceChildren(...(faixas.length ? faixas : ['Não se aplica']).map(texto => {
+        const option = document.createElement('option');
+        option.value = faixas.length ? texto : '';
+        option.textContent = texto;
+        return option;
+      }));
+      seletorFaixa.disabled = !faixas.length;
+      publicoAnterior = publicoAtual;
+    }
+    const escolha = nome => {
+      const select = campoIlustracao(nome);
+      const campoOutro = campoIlustracao(`${nome}-outra-campo`);
+      const outro = select.value === 'outra';
+      campoOutro.hidden = !outro;
+      return outro ? (campoIlustracao(`${nome}-outra`).value.trim() || 'a definir') : select.value;
+    };
+    const estilo = escolha('estilo'), tema = escolha('tema'), situacao = escolha('situacao');
+    const publico = publicoAtual;
+    const valor = nome => campoIlustracao(nome).value.trim();
+    const publicoInfo = [`Público: ${publico}`];
+    if (valor('faixa')) publicoInfo.push(`faixa etária: ${valor('faixa')}`);
+    const detalhes = [`Tema: ${tema}`];
+    if (valor('subtema')) detalhes.push(`Subtema: ${valor('subtema')}`);
+    detalhes.push(`Situação: ${situacao}`, `Estilo visual: ${estilo}`, `Formato: ${valor('formato')}`);
+    for (const [nome, titulo] of [['cenario','Cenário'],['personagens','Personagens ou elementos'],['finalidade','Finalidade pedagógica']]) {
+      if (valor(nome)) detalhes.push(`${titulo}: ${valor(nome)}`);
+    }
+    ilustracaoPrompt.textContent = `Crie uma ilustração educativa para a Evangelização Espírita. ${publicoInfo.join('; ')}. ${detalhes.join('. ')}.\n\nAdapte a cena e a linguagem visual ao público e à finalidade pedagógica informados. Use personagens fictícios e uma representação respeitosa, inclusiva e adequada à idade. Não inclua dados pessoais, marcas, logotipos ou textos na imagem. Não invente citações ou referências. Se não puder gerar a imagem, apresente uma descrição visual clara para criação manual. Escreva em português do Brasil.`;
+  };
+  ilustracaoForm.addEventListener('input', atualizarIlustracao);
+  ilustracaoForm.addEventListener('change', atualizarIlustracao);
+  ilustracaoForm.addEventListener('submit', evento => evento.preventDefault());
+  atualizarIlustracao();
+}
