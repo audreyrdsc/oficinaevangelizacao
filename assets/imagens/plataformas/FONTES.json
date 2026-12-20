@@ -13,6 +13,11 @@
   },
   "arquivos": [
     {
+      "arquivo": "manus.svg",
+      "fonte": "https://github.com/lobehub/lobe-icons/blob/master/packages/static-svg/icons/manus.svg",
+      "sha_blob": "44cdb2b51000d3dd38bb62f98301881657c717cd"
+    },
+    {
       "arquivo": "chatgpt.svg",
       "fonte": "https://github.com/lobehub/lobe-icons/blob/master/packages/static-svg/icons/openai.svg",
       "sha_blob": "78caf4fa20ffb0ae8ebefd74408871c11c1c7fd2"

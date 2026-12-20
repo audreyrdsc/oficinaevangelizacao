@@ -1,5 +1,5 @@
 """Instruções para a apresentação personalizada da oficina."""
-INSTRUCOES = ('Elabore uma apresentação para a Evangelização Espírita conforme os dados informados. '
+INSTRUCOES = ('Elabore uma apresentação para a Evangelização Espírita conforme os dados informados. A quantidade de slides informada é o limite máximo: não o ultrapasse no roteiro nem na apresentação visual; conte capa, abertura, encerramento e qualquer slide adicional dentro desse limite. '
     'Apresente na conversa um roteiro textual para cada slide, com título, até três tópicos curtos, sugestão visual, pergunta aberta quando pertinente e nota breve para o facilitador. '
     'Crie também os slides visuais, com texto legível, contraste adequado e linguagem apropriada ao público. '
     'Consulte as referências anexadas quando estiverem disponíveis. Use fontes verificáveis, não invente citações ou referências e diferencie criação autoral de conteúdo doutrinário. '

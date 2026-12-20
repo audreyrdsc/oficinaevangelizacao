@@ -10,6 +10,7 @@
   {"nome":"Udio","url":"https://www.udio.com","icone":"udio.svg","descricao":"Criação musical; confira acesso, downloads e licenças."},
   {"nome":"CapCut","url":"https://www.capcut.com/pt-br/","icone":"capcut.svg","descricao":"Editor para montar vídeos, legendas e sequências visuais."},
   {"nome":"Canva","url":"https://www.canva.com/pt_br/","icone":"canva.svg","descricao":"Editor para slides, cards e materiais para impressão."},
+  {"nome":"Manus","url":"https://manus.im/pt-br/playbook/slide-generator","icone":"manus.svg","descricao":"Gerador de apresentações do Manus; confira acesso e recursos disponíveis."},
   {"nome":"Flow","url":"https://labs.google/fx/tools/flow","icone":"google.svg","descricao":"Vídeo generativo do Google; acesso e créditos variam.","identificacao":"Símbolo do Google, provedor do Flow."},
   {"nome":"Ferramentas-IA.net","url":"https://ferramentas-ia.net/","icone":"catalogo-ferramentas-ia.svg","categoria":"catalogo","descricao":"Catálogo em português para explorar ferramentas por categoria."},
   {"nome":"IA Tracker","url":"https://iatracker.com.br/inteliencias-artificiais/","icone":"catalogo-ia-tracker.svg","categoria":"catalogo","descricao":"Busque ferramentas de IA e compare usos e opções de acesso."},

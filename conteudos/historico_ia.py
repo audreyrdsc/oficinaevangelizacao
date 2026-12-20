@@ -1,16 +1,18 @@
 """Histórico compartilhado pelo HTML e pelos PDFs, sem dependência de rede."""
 HISTORICO_IA = {
     'consulta': '10/12/2026',
-    'introducao': 'Um panorama para iniciantes. As datas destacam marcos e períodos de expansão; uma tecnologia não elimina as anteriores.',
+    'introducao': 'Os primeiros estudos que deram origem à Inteligência Artificial surgiram em meados do século XX, combinando lógica matemática, neurociência e computação. As datas destacam marcos e períodos de expansão; uma tecnologia não elimina as anteriores.',
     'linha_tempo': [
+        {'periodo': '1943', 'titulo': 'Modelo de neurônios artificiais', 'texto': 'Warren McCulloch e Walter Pitts propõem um modelo matemático simplificado de neurônios, combinando lógica e neurociência e lançando bases para as redes neurais artificiais.'},
         {'periodo': '1950', 'titulo': 'Os fundamentos da IA', 'texto': 'Alan Turing propõe o jogo da imitação, conhecido como teste de Turing, para discutir o comportamento inteligente de uma máquina.'},
-        {'periodo': '1956', 'titulo': 'Nascimento da Inteligência Artificial', 'texto': 'O encontro de Dartmouth consolida a Inteligência Artificial como campo de pesquisa. O termo já aparecia na proposta de 1955.'},
+        {'periodo': '1956', 'titulo': 'Nascimento da Inteligência Artificial', 'texto': 'Na conferência de Dartmouth, a Inteligência Artificial consolida-se como campo de pesquisa. O termo foi proposto por John McCarthy em 1955, no projeto para o encontro de 1956.'},
         {'periodo': '1960–1980', 'titulo': 'IA simbólica e sistemas especialistas', 'texto': 'Ganham espaço sistemas baseados em regras, lógica e conhecimentos previamente programados.'},
         {'periodo': '1990–2000', 'titulo': 'Expansão do aprendizado de máquina', 'texto': 'Amplia-se o uso de dados para aprender padrões, além de regras programadas. Essa abordagem já tinha antecedentes nas décadas anteriores.'},
         {'periodo': '2010–2016', 'titulo': 'Avanço do aprendizado profundo', 'texto': 'Redes neurais profundas impulsionam o reconhecimento de imagens, voz e linguagem.'},
         {'periodo': '2017', 'titulo': 'Arquitetura Transformer', 'texto': 'O artigo Attention Is All You Need apresenta a arquitetura que fundamenta muitos dos grandes modelos de linguagem atuais.'},
         {'periodo': '2022', 'titulo': 'Popularização da IA generativa', 'texto': 'O lançamento público do ChatGPT, em 30 de novembro, amplia o acesso às ferramentas de geração de conteúdo.'},
         {'periodo': '2023–2026', 'titulo': 'IA multimodal e agentes inteligentes', 'texto': 'Expandem-se sistemas que combinam textos, imagens, áudios e vídeos, além de ferramentas e tarefas em etapas. Os recursos variam entre produtos.'},
+        {'periodo': '2026–futuro', 'titulo': 'Pesquisa, aplicações e segurança', 'texto': 'Avançam agentes e aplicações em ciência e serviços; a IA geral permanece objetivo de pesquisa, sem prazo definido. Há atenção a erros, privacidade e segurança. A computação quântica também motiva a adoção de criptografia pós-quântica.'},
     ],
     'tecnologias': [
         {'nome': 'IA simbólica', 'definicao': 'Baseada em regras e lógica explicitamente definidas.', 'aplicacoes': 'Sistemas especialistas e apoio à tomada de decisões.'},
@@ -33,6 +35,10 @@ HISTORICO_IA = {
     },
     'aprofundamento': {'titulo': 'IBM — A história da Inteligência Artificial', 'url': 'https://www.ibm.com/br-pt/think/topics/history-of-artificial-intelligence'},
     'fontes': [
+        {'titulo': 'International AI Safety Report 2026 — capacidades e riscos (em inglês)', 'url': 'https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026'},
+        {'titulo': 'NIST — Transição para criptografia pós-quântica (em inglês)', 'url': 'https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography'},
+        {'titulo': 'University of Chicago — História do aprendizado de máquina: McCulloch e Pitts (1943)', 'url': 'https://machinelearning.uchicago.edu/history/'},
+        {'titulo': 'McCarthy e colaboradores — Proposta do projeto de Dartmouth (1955; em inglês)', 'url': 'https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html'},
         {'titulo': 'IBM — Aprendizado de máquina e seus antecedentes', 'url': 'https://www.ibm.com/br-pt/think/topics/machine-learning'},
         {'titulo': 'IBM — Deep Learning', 'url': 'https://www.ibm.com/br-pt/think/topics/deep-learning'},
         {'titulo': 'Vaswani e colaboradores — Attention Is All You Need (2017)', 'url': 'https://arxiv.org/abs/1706.03762'},

@@ -96,7 +96,7 @@ if(etapas.length){mostrarEtapa();window.addEventListener('hashchange',()=>mostra
 function compor(){const a=$('#composto');if(!a)return;a.textContent=$$('.parte:checked').map(e=>e.dataset.texto).join('\n');$('[data-copy="composto"]').disabled=!a.textContent.trim();if(!a.textContent.trim())a.textContent='Selecione ao menos um componente.';}
 window.compor=compor;$$('.parte').forEach(e=>e.addEventListener('change',compor));compor();
 let publicoPlanoAnterior='';
-function montar(){const f=$('#planejamento'),t=$('#plano-template');if(!f||!t)return;const publico=$('#f-publico'),faixa=$('#f-faixa'),dadosFaixas=$('#plano-faixas');if(publico&&faixa&&dadosFaixas&&publico.value!==publicoPlanoAnterior){const faixas=JSON.parse(dadosFaixas.textContent)[publico.value]||[];const anterior=faixa.value;faixa.replaceChildren(...(faixas.length?faixas:['Não se aplica']).map(texto=>{const o=document.createElement('option');o.value=faixas.length?texto:'';o.textContent=texto;return o;}));if(!publicoPlanoAnterior&&faixas.includes(anterior))faixa.value=anterior;faixa.disabled=!faixas.length;publicoPlanoAnterior=publico.value;}const inputs=$$('input,select',f),ok=inputs.every(e=>e.checkValidity()&&(!e.required||e.value.trim()));$('[data-copy="personalizado"]').disabled=!ok;$('#form-aviso').textContent=ok?'Prompt atualizado localmente. Revise e copie. Se desejar, anexe referências na IA.':'Preencha os campos obrigatórios; quantidade e duração devem ser números positivos no intervalo indicado.';if(!ok)return;let texto=JSON.parse(t.textContent);inputs.forEach(e=>{let valor=e.value.trim()||'A definir';if(e.type==='date'&&e.value){const [ano,mes,dia]=e.value.split('-');valor=`${dia}/${mes}/${ano}`;}if(e.name==='modalidade')valor=valor.toLocaleUpperCase('pt-BR');if(e.name==='publico'&&faixa?.value)valor+=' — '+faixa.value;texto=texto.replaceAll('{'+e.name+'}',valor);});$('#personalizado').textContent=texto;}
+function montar(){const f=$('#planejamento'),t=$('#plano-template');if(!f||!t)return;const publico=$('#f-publico'),faixa=$('#f-faixa'),dadosFaixas=$('#plano-faixas');if(publico&&faixa&&dadosFaixas&&publico.value!==publicoPlanoAnterior){const faixas=JSON.parse(dadosFaixas.textContent)[publico.value]||[];const anterior=faixa.value;faixa.replaceChildren(...(faixas.length?faixas:['Não se aplica']).map(texto=>{const o=document.createElement('option');o.value=faixas.length?texto:'';o.textContent=texto;return o;}));if(!publicoPlanoAnterior&&faixas.includes(anterior))faixa.value=anterior;faixa.disabled=!faixas.length;publicoPlanoAnterior=publico.value;}const inputs=$$('input,select',f),ok=inputs.every(e=>e.checkValidity()&&(!e.required||e.value.trim()));$('[data-copy="personalizado"]').disabled=!ok;$('#form-aviso').textContent=ok?'Prompt atualizado automaticamente. Revise e copie. Se desejar, anexe referências na IA.':'Preencha os campos obrigatórios; quantidade e duração devem ser números positivos no intervalo indicado.';if(!ok)return;let texto=JSON.parse(t.textContent);const modalidadePlano={'Infância':'INFANTIL','Juventude':'JUVENIL','Pais':'DOS PAIS'};texto=texto.replaceAll('{modalidade}',modalidadePlano[publico?.value]||'A DEFINIR');inputs.forEach(e=>{let valor=e.value.trim()||'A definir';if(e.type==='date'&&e.value){const [ano,mes,dia]=e.value.split('-');valor=`${dia}/${mes}/${ano}`;}if(e.name==='modalidade')valor=valor.toLocaleUpperCase('pt-BR');if(e.name==='publico'&&faixa?.value)valor+=' — '+faixa.value;texto=texto.replaceAll('{'+e.name+'}',valor);});const referenciaPlano=$('#plano-ref-sim');if(referenciaPlano)texto+=referenciaPlano.checked?'\n\nO usuário deseja anexar um arquivo de referência. Verifique se está anexado e acessível; se não estiver ou não puder ser lido, solicite um arquivo legível e aguarde antes de elaborar o planejamento. Consulte o conteúdo pertinente.':'\n\nNão há arquivo de referência anexado; use apenas os dados informados e não afirme ter consultado um arquivo.';$('#personalizado').textContent=texto;}
 window.montar=montar;$('#planejamento')?.addEventListener('input',montar);$('#planejamento')?.addEventListener('change',montar);$('#planejamento')?.addEventListener('submit',e=>{e.preventDefault();montar();});montar();
 // O projeto integrador compõe somente texto local; não persiste escolhas nem chama IA.
 const projetoRaiz=$('#projeto-integrador'),projetoForm=$('#projeto-formulario');let projetoConfig=null;
@@ -381,7 +381,7 @@ const apresPrompt = document.getElementById('m6-apresentacao');
 if (apresForm && apresPrompt) {
   const faixasApres = JSON.parse(document.getElementById('apres-faixas').textContent);
   const instrucoesApres = JSON.parse(document.getElementById('apres-instrucoes').textContent);
-  const camposApres = [['publico','público'],['faixa','faixa etária'],['tema','tema'],['subtema','subtema'],['objetivo','objetivo de aprendizagem'],['quantidade','quantidade de slides'],['duracao','duração'],['estilo','estilo visual'],['fontes','referências a consultar'],['detalhes','outros detalhes']];
+  const camposApres = [['publico','público'],['faixa','faixa etária'],['tema','tema'],['subtema','subtema'],['objetivo','objetivo de aprendizagem'],['quantidade','quantidade de slides'],['estilo','estilo visual'],['fundo','fundo temático'],['fontes','referências a consultar'],['detalhes','outros detalhes']];
   let publicoApresAnterior = '';
   const atualizarApres = () => {
     const publico = document.getElementById('apres-publico').value;
@@ -394,17 +394,9 @@ if (apresForm && apresPrompt) {
       if (!publicoApresAnterior && opcoes.includes(anterior)) faixa.value = anterior;
       faixa.disabled = !opcoes.length; publicoApresAnterior = publico;
     }
-    const duracao = document.getElementById('apres-duracao');
-    const valido = !duracao.value || duracao.checkValidity();
-    document.querySelector('[data-copy="m6-apresentacao"]').disabled = !valido;
-    document.getElementById('apres-status').textContent = valido ? '' : 'Informe uma duração entre 1 e 240 minutos ou deixe o campo vazio.';
-    if (!valido) return;
-    const dados = camposApres.map(([nome,rotulo]) => {
-      let valor = document.getElementById(`apres-${nome}`).value.trim();
-      if (nome === 'duracao' && valor) valor += ' minutos';
-      return [rotulo,valor];
-    }).filter(([,valor]) => valor).map(([rotulo,valor]) => `${rotulo}: ${valor}`);
-    apresPrompt.textContent = `Dados para a apresentação: ${dados.join('; ')}.\n\n${instrucoesApres}`;
+    const dados = camposApres.map(([nome,rotulo]) => [rotulo,document.getElementById(`apres-${nome}`).value.trim()]).filter(([,valor]) => valor).map(([rotulo,valor]) => `${rotulo}: ${valor}`);
+    const referencia = document.getElementById('apres-referencia').checked ? 'O usuário deseja anexar um arquivo de referência. Verifique se ele está anexado e acessível; se não estiver, peça que seja anexado e aguarde antes de elaborar a apresentação. Consulte e utilize seu conteúdo como base, respeitando o tema e o limite máximo de slides. Se não conseguir lê-lo, informe a limitação e solicite um arquivo legível.\n\n' : '';
+    apresPrompt.textContent = `Dados para a apresentação: ${dados.join('; ')}.\n\n${referencia}${instrucoesApres}`;
   };
   apresForm.addEventListener('input', atualizarApres);
   apresForm.addEventListener('change', atualizarApres);

@@ -4,7 +4,7 @@ const root=path.resolve(__dirname,'..'),fixtures=JSON.parse(fs.readFileSync(path
 class Node {
  constructor(raw,doc){this.tagName=raw.tag.toUpperCase();this.attrs={...raw.attrs};this.doc=doc;this.children=[];this.parentElement=null;this.handlers={};this.dataset={};for(const [k,v]of Object.entries(this.attrs))if(k.startsWith('data-'))this.dataset[k.slice(5).replace(/-([a-z])/g,(_,c)=>c.toUpperCase())]=v;this._text=null;this.hidden='hidden'in this.attrs;this.checked='checked'in this.attrs;this.open='open'in this.attrs;this.disabled=false;this.style={};this.classList={contains:c=>(this.attrs.class||'').split(/\s+/).includes(c),toggle:c=>{let a=(this.attrs.class||'').split(/\s+/).filter(Boolean);const v=!a.includes(c);a=v?[...a,c]:a.filter(x=>x!==c);this.attrs.class=a.join(' ');return v;}};for(const x of raw.children||[]){if(typeof x==='string')this.children.push(x);else{const n=new Node(x,doc);n.parentElement=this;this.children.push(n);}}this._value=this.attrs.value??(this.tagName==='SELECT'?(this.querySelector('option')?.value||''):'');}
  get textContent(){return this._text??this.children.map(c=>typeof c==='string'?c:c.textContent).join('');}set textContent(t){this._text=String(t);}
- get innerText(){return this.textContent;}get value(){return this._value;}set value(v){this._value=v;}get id(){return this.attrs.id||'';}get name(){return this.attrs.name||'';}
+ get innerText(){return this.textContent;}get value(){return this._value;}set value(v){this._value=v;}get type(){return this.attrs.type||'';}get id(){return this.attrs.id||'';}get name(){return this.attrs.name||'';}
  get href(){return this.attrs.href||'';}set href(v){this.attrs.href=String(v);}getAttribute(k){return this.attrs[k]??null;}click(){(this.doc.clicks??=[]).push({href:this.href,download:this.getAttribute('download'),pdf:this.dataset.copyPdf});}
  get descendants(){return this.children.filter(c=>typeof c!=='string').flatMap(c=>[c,...c.descendants]);}
  matches(sel){if(sel.includes(','))return sel.split(',').some(s=>this.matches(s.trim()));const checked=sel.includes(':checked');sel=sel.replace(':checked','');if(checked&&!this.checked)return false;const id=/^#([\w-]+)$/.exec(sel);if(id)return this.id===id[1];const cl=/^\.([\w-]+)$/.exec(sel);if(cl)return this.classList.contains(cl[1]);const attr=/^\[([\w-]+)(?:="([^"]*)")?\]$/.exec(sel);if(attr)return attr[1]in this.attrs&&(attr[2]===undefined||this.attrs[attr[1]]===attr[2]);return this.tagName===sel.toUpperCase();}
@@ -29,6 +29,26 @@ function setup(file,{storage={},denied=false,hash=''}={}){
 }
 const resultados=[];async function test(nome,fn){try{await fn();resultados.push({nome,resultado:'passou'});}catch(e){resultados.push({nome,resultado:'falhou',erro:e.message});}}
 (async()=>{
+ await test('Planejamento restaurado: modalidade, faixa, data, facilitadores e cópia',async()=>{
+  const t=setup('oficina.html');
+  t.get('f-publico').value='Juventude';t.get('planejamento').emit('change');
+  const faixa=t.get('f-faixa').value;assert(faixa);
+  t.get('f-data').value='2027-05-20';t.get('f-facilitadores').value='Ana e Lucas';t.get('planejamento').emit('input');
+  assert.equal(t.get('planejamento').querySelector('button'),null);
+  assert.match(t.get('personalizado').textContent,/Não há arquivo de referência anexado/);
+  t.get('plano-ref-sim').checked=true;t.get('plano-ref-nao').checked=false;t.get('planejamento').emit('change');
+  assert.match(t.get('personalizado').textContent,/deseja anexar um arquivo de referência/);
+  assert.match(t.get('personalizado').textContent,/aguarde antes de elaborar/);
+  t.get('plano-ref-sim').checked=false;t.get('plano-ref-nao').checked=true;t.get('planejamento').emit('change');
+  assert.match(t.get('personalizado').textContent,/Não há arquivo de referência anexado/);
+  const texto=t.get('personalizado').textContent;
+  for(const esperado of ['EVANGELIZAÇÃO JUVENIL','Juventude','20/05/2027','Ana e Lucas',faixa])assert(texto.includes(esperado),esperado);
+  assert(!/\{(?:modalidade|publico|data|facilitadores)\}/.test(texto));
+  await t.ctx.copiar('personalizado');assert.equal(t.clips[0],texto);
+  t.get('f-tema').value='';t.ctx.montar();assert.equal(t.doc.querySelector('[data-copy="personalizado"]').disabled,true);
+  t.get('f-tema').value='Caridade';t.get('f-publico').value='Pais';t.get('f-data').value='';t.get('f-facilitadores').value='';t.ctx.montar();
+  assert.match(t.get('personalizado').textContent,/EVANGELIZAÇÃO DOS PAIS/);assert.match(t.get('personalizado').textContent,/A definir/);
+ });
  await test('Inicialização das páginas do projeto',()=>{for(const f of Object.keys(fixtures))setup(f);});
  await test('Logotipos: dica no foco, Escape e limites geométricos em telas estreitas',()=>{
   for(const largura of [320,360,768,1440]){
@@ -62,7 +82,7 @@ const resultados=[];async function test(nome,fn){try{await fn();resultados.push(
    });
   }
  });
- await test('Formulário: personalização e bloqueio de duração inválida',()=>{const t=setup('oficina.html');t.get('f-tema').value='Amizade <script>';t.ctx.montar();assert.match(t.get('personalizado').textContent,/Amizade <script>/);t.get('f-tempo').value='-1';t.ctx.montar();assert.equal(t.doc.querySelector('[data-copy="personalizado"]').disabled,true);t.get('f-tempo').value='45';t.ctx.montar();assert.equal(t.doc.querySelector('[data-copy="personalizado"]').disabled,false);assert.match(t.get('personalizado').textContent,/Duração: 45/);});
+ await test('Formulário: personalização e bloqueio de duração inválida',()=>{const t=setup('oficina.html');t.get('f-tema').value='Amizade <script>';t.ctx.montar();assert.match(t.get('personalizado').textContent,/Amizade <script>/);t.get('f-tempo').value='-1';t.ctx.montar();assert.equal(t.doc.querySelector('[data-copy="personalizado"]').disabled,true);t.get('f-tempo').value='45';t.ctx.montar();assert.equal(t.doc.querySelector('[data-copy="personalizado"]').disabled,false);assert.match(t.get('personalizado').textContent,/duração: 45/i);});
  await test('Construtor: componentes e comando vazio',()=>{const t=setup('oficina.html');t.doc.querySelectorAll('.parte').forEach(e=>e.checked=false);t.ctx.compor();assert.equal(t.doc.querySelector('[data-copy="composto"]').disabled,true);t.doc.querySelector('.parte').checked=true;t.ctx.compor();assert.match(t.get('composto').textContent,/assistente pedagógico/);});
  await test('Projeto: exemplo HTML e composição automática inicial são idênticos',()=>{
   const t=setup('exercicios-praticos.html');function achar(n){if(typeof n==='string')return null;if(n.attrs.id==='projeto-prompt')return n;return n.children.map(achar).find(Boolean);}

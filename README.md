@@ -52,7 +52,7 @@ Esses controles usam ícones compactos: duas folhas para copiar e uma seta para 
 
 As confirmações de cópia de texto e imagem desaparecem após 5 segundos. Uma nova ação reinicia o prazo do respectivo aviso. A orientação para copiar texto manualmente permanece por 9 segundos, e os avisos de bloqueio de imagem por 12 segundos. A mensagem de processamento dura até a operação terminar. Mudanças de página ou módulo limpam os avisos temporários. Erros de preenchimento, contagens, progresso e informações de armazenamento permanecem junto aos controles enquanto forem relevantes.
 
-Os acessos às ferramentas usam logotipos clicáveis com o nome abaixo. Passe o mouse ou navegue com Tab para ler a descrição curta; Escape fecha a dica. No celular, toque no ícone para abrir a ferramenta. Os SVGs estão no próprio projeto e não dependem de um serviço externo de imagens. Fontes e licenças estão em `assets/imagens/plataformas/`; os símbolos identificam serviços externos, sem indicar parceria com a FEAP. Flow utiliza o símbolo de seu provedor Google, explicitado na descrição.
+Os acessos às ferramentas usam logotipos clicáveis com o nome abaixo. Passe o mouse ou navegue com Tab para ler a descrição curta; Escape fecha a dica. No celular, toque no ícone para abrir a ferramenta. Os SVGs das ferramentas e catálogos estão no próprio projeto. Na seção de plataformas all-in-one, os ícones dos sites são obtidos do serviço de favicons do Google e exigem conexão; os nomes e links continuam disponíveis se as imagens não carregarem. Fontes e licenças estão em `assets/imagens/plataformas/`; os símbolos identificam serviços externos, sem indicar parceria com a FEAP. Flow utiliza o símbolo de seu provedor Google, explicitado na descrição.
 
 ## Construir o projeto final
 
@@ -178,3 +178,7 @@ A atividade unificada e as opções do formulário ficam em `conteudos/papel_car
 ## Atividades do módulo 5
 
 As versões recuperadas das sete atividades complementares da oficina estão em `conteudos/atividades_modulo5.py`. Edite essa fonte para atualizar textos, prompts e controles do módulo 5; as fontes compartilhadas do guia e do laboratório permanecem em `conteudos/programa.py`. Regenere e valide os HTMLs após alterações.
+
+## Planejamento do módulo 4
+
+Os prompts e tutoriais restaurados da oficina estão em `conteudos/planejamento_modulo4.py`. O formulário é gerado em `scripts/gerar_site.py` e atualizado localmente por `assets/js/interatividade.js`. Mantenha público e faixa etária junto à modalidade, data e facilitadores ao alterar o planejamento. Regenere e valide os HTMLs.

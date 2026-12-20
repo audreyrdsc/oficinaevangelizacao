@@ -54,6 +54,15 @@
       "limite": "Acesso padrão gratuito e limites por recurso; requisitos da conta e disponibilidade variam. Uma citação precisa ser aberta no documento.",
       "alternativa": "PDF no ChatGPT, Gemini ou Claude; leitura e marcação manual.",
       "fonte": "https://support.google.com/gemininotebook/answer/16213268?hl=pt-BR"
+    },
+    {
+      "nome": "Manus",
+      "url": "https://manus.im/pt-br/playbook/slide-generator",
+      "uso": "Criação de apresentações a partir de um tema ou roteiro, com edição e exportação conforme os recursos disponíveis.",
+      "exemplo": "Criar slides para apresentar uma atividade de ajuda respeitosa.",
+      "limite": "Plano gratuito com créditos limitados; acesso à geração de slides e exportação pode variar por conta e plano. Consulte as condições antes de usar. Fonte consultada em 20/12/2026.",
+      "alternativa": "Monte os slides em editor de apresentações a partir de um roteiro revisado.",
+      "fonte": "https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus"
     }
   ],
   "MULTIMIDIA": [
@@ -129,7 +138,7 @@
       "n": 1,
       "titulo": "Conhecendo a Inteligência Artificial",
       "tempo": 15,
-      "objetivo": "Reconhecer possibilidades, limites e diferenças entre seis ferramentas e comparar duas respostas.",
+      "objetivo": "Reconhecer possibilidades, limites e diferenças entre sete ferramentas e comparar duas respostas.",
       "conceito": "IA generativa produz respostas a partir de padrões aprendidos e instruções. Uma resposta plausível pode conter erro. A busca tradicional localiza páginas; a IA compõe uma resposta. Mesmo quando apresenta links, é preciso abrir e conferir as fontes. Na evangelização, pode apoiar planejamento, pesquisa e criação; a escuta e a responsabilidade continuam humanas.",
       "ferramentas": [
         "ChatGPT",
@@ -137,9 +146,10 @@
         "Claude",
         "Grok",
         "Perplexity",
-        "NotebookLM"
+        "NotebookLM",
+        "Manus"
       ],
-      "demo": "Abra uma ferramenta, mostre nova conversa, campo de mensagem e envio. Apresente o quadro comparativo e faça a mesma pergunta em duas ferramentas; não é preciso cadastrar-se nas seis durante a oficina.",
+      "demo": "Abra uma ferramenta, mostre nova conversa, campo de mensagem e envio. Apresente o quadro comparativo e faça a mesma pergunta em duas ferramentas; não é preciso cadastrar-se nas sete durante a oficina.",
       "pratica": [
         "Escolha duas ferramentas já acessíveis ou trabalhe em dupla sem compartilhar senha.",
         "Envie a mesma pergunta: como oferecer ajuda respeitando a vontade de quem a recebe?",
@@ -150,7 +160,7 @@
       "revisao": "Compare os mesmos critérios nas duas respostas; não escolha só pela fluência ou pelo tamanho.",
       "alternativa": "Sem conta ou conexão, analise o exemplo editorial do guia em dupla e anote o que conferiria. Crie conta gratuita antecipadamente quando desejar, sem informar cartão para a oficina.",
       "sintese": "Escolha a ferramenta pela tarefa e confira o que ela produz.",
-      "facilitador": "3 min de conceito e responsabilidade; 5 min de comparação das seis ferramentas; 5 min de experimento em duas contas acessíveis; 2 min de discussão.",
+      "facilitador": "3 min de conceito e responsabilidade; 5 min de comparação das sete ferramentas; 5 min de experimento em duas contas acessíveis; 2 min de discussão.",
       "recursos": []
     },
     {
@@ -837,22 +847,22 @@
     {
       "id": "t1-e1",
       "trilha": 1,
-      "titulo": "Acessar as seis ferramentas",
+      "titulo": "Acessar as sete ferramentas",
       "objetivo": "Reconhecer endereços oficiais, acesso e limites sem contratar serviços.",
       "passos": [
-        "Abra os seis links oficiais no quadro de ferramentas do guia.",
+        "Abra os sete links oficiais no quadro de ferramentas do guia.",
         "Confira domínio e opções gratuitas; não informe cartão para este exercício.",
         "Se desejar criar conta, use seu e-mail e confira os termos; registre somente quais serviços conseguiu acessar, sem senhas.",
         "Teste uma pergunta em uma ferramenta já acessível; para as demais, anote impedimentos sem contorná-los."
       ],
       "prompt": "Em português do Brasil, explique em três frases como uma IA pode apoiar a preparação da evangelização e indique duas limitações que exigem revisão humana. Não solicite dados pessoais nem faça promessas sobre ferramentas externas.",
-      "esperado": "Uma lista pessoal: seis ferramentas, acesso possível ou impedimento observado e um uso que deseja experimentar.",
-      "criterios": "Reconhece os seis domínios e distingue conta gratuita de oferta paga.",
+      "esperado": "Uma lista pessoal: sete ferramentas, acesso possível ou impedimento observado e um uso que deseja experimentar.",
+      "criterios": "Reconhece os sete domínios e distingue conta gratuita de oferta paga.",
       "reflexao": "Em quais serviços você já tem acesso? É necessário usar todos para planejar um encontro?",
       "nivel": "Iniciante",
       "tempo": 20,
       "tipo": "Ferramentas",
-      "ferramenta": "As seis ferramentas do quadro",
+      "ferramenta": "As sete ferramentas do quadro",
       "alternativas": "Explorar páginas oficiais sem cadastrar-se; trabalhar com uma conta já disponível",
       "campos": "Ferramenta escolhida e necessidade pedagógica",
       "necessarios": "Leitura do módulo correspondente; uma conta própria acessível ou a alternativa manual indicada.",
@@ -2464,8 +2474,13 @@
   },
   "HISTORICO_IA": {
     "consulta": "10/12/2026",
-    "introducao": "Um panorama para iniciantes. As datas destacam marcos e períodos de expansão; uma tecnologia não elimina as anteriores.",
+    "introducao": "Os primeiros estudos que deram origem à Inteligência Artificial surgiram em meados do século XX, combinando lógica matemática, neurociência e computação. As datas destacam marcos e períodos de expansão; uma tecnologia não elimina as anteriores.",
     "linha_tempo": [
+      {
+        "periodo": "1943",
+        "titulo": "Modelo de neurônios artificiais",
+        "texto": "Warren McCulloch e Walter Pitts propõem um modelo matemático simplificado de neurônios, combinando lógica e neurociência e lançando bases para as redes neurais artificiais."
+      },
       {
         "periodo": "1950",
         "titulo": "Os fundamentos da IA",
@@ -2474,7 +2489,7 @@
       {
         "periodo": "1956",
         "titulo": "Nascimento da Inteligência Artificial",
-        "texto": "O encontro de Dartmouth consolida a Inteligência Artificial como campo de pesquisa. O termo já aparecia na proposta de 1955."
+        "texto": "Na conferência de Dartmouth, a Inteligência Artificial consolida-se como campo de pesquisa. O termo foi proposto por John McCarthy em 1955, no projeto para o encontro de 1956."
       },
       {
         "periodo": "1960–1980",
@@ -2505,6 +2520,11 @@
         "periodo": "2023–2026",
         "titulo": "IA multimodal e agentes inteligentes",
         "texto": "Expandem-se sistemas que combinam textos, imagens, áudios e vídeos, além de ferramentas e tarefas em etapas. Os recursos variam entre produtos."
+      },
+      {
+        "periodo": "2026–futuro",
+        "titulo": "Pesquisa, aplicações e segurança",
+        "texto": "Avançam agentes e aplicações em ciência e serviços; a IA geral permanece objetivo de pesquisa, sem prazo definido. Há atenção a erros, privacidade e segurança. A computação quântica também motiva a adoção de criptografia pós-quântica."
       }
     ],
     "tecnologias": [
@@ -2582,6 +2602,22 @@
       "url": "https://www.ibm.com/br-pt/think/topics/history-of-artificial-intelligence"
     },
     "fontes": [
+      {
+        "titulo": "International AI Safety Report 2026 — capacidades e riscos (em inglês)",
+        "url": "https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026"
+      },
+      {
+        "titulo": "NIST — Transição para criptografia pós-quântica (em inglês)",
+        "url": "https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography"
+      },
+      {
+        "titulo": "University of Chicago — História do aprendizado de máquina: McCulloch e Pitts (1943)",
+        "url": "https://machinelearning.uchicago.edu/history/"
+      },
+      {
+        "titulo": "McCarthy e colaboradores — Proposta do projeto de Dartmouth (1955; em inglês)",
+        "url": "https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html"
+      },
       {
         "titulo": "IBM — Aprendizado de máquina e seus antecedentes",
         "url": "https://www.ibm.com/br-pt/think/topics/machine-learning"
