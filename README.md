@@ -170,3 +170,11 @@ As descrições e os SVGs ficam em conteudos/acessos_trilhas.py. A variação us
 A análise de assets/imagens/logo.png identificou amostras RGB presentes no arquivo original: violeta #3E4096, azul #1F79C3, verde #00A758 e amarelo-dourado #FFCC29. Há gradientes: essas amostras não substituem um manual oficial de identidade. O ocre foi obtido escurecendo o dourado com preto: normal #735C12 (45% da cor original), hover #635010 (39%), foco #6B5611 (42%), ativo #57450E (34%) e borda #5C490F (36%). Os valores são centralizados nas variáveis CSS; os demais componentes mantêm suas cores.
 
 Contraste calculado de texto branco: 6,42:1 no normal, 7,82:1 em hover, 7,08:1 em foco e 9,28:1 no ativo. Ícones brancos sobre a superfície suave: mínimo 5,34:1. Há foco de 3 px, afastamento de 4 px, navegação nativa por link e preferência por movimento reduzido. Os cálculos verificam contraste, não certificam conformidade integral WCAG ou aparência em aparelhos. Evidências: validacao/paleta-feap-trilhas.json e validacao/cards-trilhas.json. Testar os cards em 320, 390, 768, 1024 e 1440 px, teclado, toque, zoom e impressão quando houver navegador acessível.
+
+## Papel de carta do módulo 5
+
+A atividade unificada e as opções do formulário ficam em `conteudos/papel_carta.py`; a lógica de atualização do prompt está em `assets/js/interatividade.js`. Após editá-las, regenere os HTMLs e valide a atividade. As escolhas são locais e não são enviadas automaticamente.
+
+## Atividades do módulo 5
+
+As versões recuperadas das sete atividades complementares da oficina estão em `conteudos/atividades_modulo5.py`. Edite essa fonte para atualizar textos, prompts e controles do módulo 5; as fontes compartilhadas do guia e do laboratório permanecem em `conteudos/programa.py`. Regenere e valide os HTMLs após alterações.

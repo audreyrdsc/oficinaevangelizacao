@@ -165,13 +165,30 @@ if (cartaForm && cartaPrompt) {
     'Arte floral botânica': 'Use estilo botânico delicado, com flores e folhas em aquarela e detalhes suaves.',
     'Estilo Ghibli': 'Use uma ilustração poética e acolhedora no estilo Ghibli, com natureza exuberante, cores suaves e aparência de animação pintada à mão.'
   };
+  const faixaCarta = document.getElementById?.('carta-faixa');
+  const dadosFaixasCarta = document.getElementById?.('carta-faixas');
+  const publicoCarta = document.getElementById?.('carta-publico');
+  const faixasCarta = dadosFaixasCarta ? JSON.parse(dadosFaixasCarta.textContent) : null;
+  let publicoCartaAnterior = '';
   const atualizarCarta = () => {
+    if (faixaCarta && publicoCarta && faixasCarta && publicoCarta.value !== publicoCartaAnterior) {
+      const faixas = faixasCarta[publicoCarta.value] || [];
+      faixaCarta.replaceChildren(...(faixas.length ? faixas : ['Não se aplica']).map(texto => {
+        const option = document.createElement('option');
+        option.value = faixas.length ? texto : '';
+        option.textContent = texto;
+        return option;
+      }));
+      faixaCarta.disabled = !faixas.length;
+      publicoCartaAnterior = publicoCarta.value;
+    }
     const dados = new FormData(cartaForm);
     const lista = nome => dados.getAll(nome).join(', ') || 'nenhum selecionado';
     const publico = dados.get('publico') === 'Pais' ? 'dos Pais' : `da ${dados.get('publico')}`;
+    const faixaEtaria = dados.get('faixa') ? `, faixa etária: ${dados.get('faixa')}` : '';
     const quantidade = Number(dados.get('quantidade')) || 1;
     const variacao = quantidade > 1 ? 'Varie a composição e os detalhes entre as versões, respeitando as escolhas informadas.' : 'Respeite as escolhas informadas.';
-    const abertura = `Crie ${quantidade} ${quantidade === 1 ? 'versão' : 'versões'} de papel de carta para a Evangelização ${publico}, em formato A4 vertical (210 × 297 mm), com o tema ${dados.get('tema')} e a paisagem ${dados.get('paisagem')}. Inclua os seguintes elementos naturais: ${lista('naturais')}; personagens ou elementos simbólicos: ${lista('personagens')}. ${variacao}`;
+    const abertura = `Crie ${quantidade} ${quantidade === 1 ? 'versão' : 'versões'} de papel de carta para a Evangelização ${publico}${faixaEtaria}, em formato A4 vertical (210 × 297 mm), com o tema ${dados.get('tema')} e a paisagem ${dados.get('paisagem')}. Inclua os seguintes elementos naturais: ${lista('naturais')}; personagens ou elementos simbólicos: ${lista('personagens')}. ${variacao}`;
     const restante = textoBaseCarta.slice(textoBaseCarta.indexOf('\n\n'));
     let conteudo = restante.replace(estilosCarta['Aquarela editorial'], estilosCarta[dados.get('estilo')] || estilosCarta['Aquarela editorial']);
     if (dados.get('incluir_logo') === 'sim') {

@@ -170,9 +170,15 @@ def ilustracao_personalizada():
     campos+=campo('cenario','Cenário (opcional)')+campo('personagens','Personagens ou elementos (opcional)')+campo('finalidade','Finalidade pedagógica (opcional)')
     campos+='<label for="ilustracao-formato">Formato da imagem<select id="ilustracao-formato" name="formato"><option>Horizontal 16:9</option><option>Quadrado 1:1</option><option>Vertical 4:5</option><option>Vertical A4</option></select></label>'
     acoes='<div class="acoes-prompt"><button type="button" data-copy="m6-ilustracao" aria-label="Copiar prompt personalizado de ilustração">Copiar prompt</button>'+''.join(externo(n,LINKS[n],compacto=True) for n in ['Gemini','ChatGPT','Grok'])+'</div>'
-    return '<p class="tag">Imagens</p><h3>Gerar uma ilustração</h3>'+p('Finalidade: criar uma imagem adequada ao tema, ao público e à proposta pedagógica escolhidos.')+p('Ferramenta principal: Gemini. Alternativas: ChatGPT ou Grok com geração de imagem habilitada, ou desenho manual.')+lista(['Escolha o estilo, o tema, a situação e o público; acrescente detalhes se desejar.','Revise e copie o prompt atualizado; cole-o na ferramenta de sua escolha.','Confira a imagem e ajuste detalhes que não atendam à proposta.'],True)+'<section class="formulario" aria-labelledby="ilustracao-titulo"><h4 id="ilustracao-titulo">Personalize sua ilustração</h4>'+p('As escolhas atualizam o prompt neste navegador. Nada é enviado à IA pelo formulário; não informe dados pessoais.')+'<noscript><p>Para personalizar automaticamente, ative o JavaScript. Você pode copiar e editar o prompt inicial abaixo.</p></noscript><form id="ilustracao-form"><div class="form-grid">'+campos+'</div></form><div class="comando"><h4>Prompt personalizado — Gerar uma ilustração</h4><pre class="prompt" id="m6-ilustracao">'+E(il.PROMPT_INICIAL)+'</pre>'+acoes+'</div></section><aside class="exemplo"><strong>Exemplo editorial / resultado de referência</strong>'+p('Uma ilustração acolhedora de uma criança oferecendo ajuda, adequada ao público e ao tema escolhidos.')+'</aside>'+p('Revisão: A imagem representa a situação com respeito? Os detalhes e o estilo são adequados ao público e à finalidade?')
+    return '<p class="tag">Imagens</p><h3>Gerar uma ilustração</h3>'+p('Finalidade: criar uma ilustração que apoie o diálogo e a compreensão do tema, de acordo com o público e o objetivo do encontro.')+p('Ferramenta principal: Gemini. Alternativas: ChatGPT ou Grok, quando a geração de imagens estiver disponível, ou uma ilustração feita manualmente.')+lista(['Escolha o público, a faixa etária, o tema, a situação e o estilo. Acrescente os detalhes que ajudem a representar sua proposta.','Revise o prompt atualizado, copie-o e cole-o na ferramenta de sua escolha para gerar a imagem.','Observe a imagem e peça ajustes específicos, preservando os elementos que já estiverem adequados.'],True)+'<section class="formulario" aria-labelledby="ilustracao-titulo"><h4 id="ilustracao-titulo">Personalize sua ilustração</h4>'+p('As escolhas atualizam o prompt neste navegador. Nada é enviado à IA pelo formulário; não informe dados pessoais.')+'<noscript><p>Para personalizar automaticamente, ative o JavaScript. Você pode copiar e editar o prompt inicial abaixo.</p></noscript><form id="ilustracao-form"><div class="form-grid">'+campos+'</div></form><div class="comando"><h4>Prompt personalizado — Gerar uma ilustração</h4><pre class="prompt" id="m6-ilustracao">'+E(il.PROMPT_INICIAL)+'</pre>'+acoes+'</div></section><aside class="exemplo"><strong>Exemplo editorial / resultado de referência</strong>'+p('Sugestão de cena: em um jardim, uma criança pergunta a outra se deseja ajuda para recolher materiais. A imagem pode iniciar uma conversa sobre respeito e cuidado.')+'</aside>'+p('Revisão: A imagem está de acordo com as escolhas e ajuda a desenvolver o tema? Confira se personagens, expressões e detalhes são respeitosos e adequados ao público. Se necessário, peça correções.')
 
 def recurso_html(r,prefix='r'):
+    if prefix=='m5':
+        from atividades_modulo5 import ATIVIDADES
+        if r['id'] in ATIVIDADES:return ATIVIDADES[r['id']]
+    if r['id']=='carta' and prefix=='m5':
+        from papel_carta import HTML
+        return HTML
     if r['id']=='imagem' and prefix=='m6':return ilustracao_personalizada()
     ferramenta_atalho={'editar':'Gemini','pesquisa':'Perplexity','estudo':'NotebookLM'}.get(r['id'])
     orientacoes=p('Personalize: '+r['campos']+'.')+p('Revisão: '+r['revisao'])
@@ -208,8 +214,8 @@ def modulo(m,guia=False):
     exemplo_revisao=detalhe('Exemplo e critérios de revisão','<aside class="exemplo">'+exemplo+'</aside>'+revisao)
     complementares=''
     if m['recursos'] and (guia or n!=2):
-        recursos=[r for r in c.RECURSOS if r['id'] in m['recursos'] and (guia or n!=6 or r['id']!='editar')]
-        tutoriais=''.join(detalhe(r['titulo'],recurso_html(r,base)) for r in recursos)
+        recursos=[r for r in c.RECURSOS if r['id'] in m['recursos'] and (guia or n!=6 or r['id']!='editar') and (guia or n!=5 or r['id']!='carta-juvenil')]
+        tutoriais=''.join(detalhe('Papel de carta A4' if base=='m5' and r['id']=='carta' else r['titulo'],recurso_html(r,base)) for r in recursos)
         if n==2:tutoriais=visual()+tutoriais
         complementares=detalhe('Tutoriais e prompts complementares por finalidade',tutoriais)
     if n==6 and not guia:
