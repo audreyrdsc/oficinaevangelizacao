@@ -250,3 +250,164 @@ if (ilustracaoForm && ilustracaoPrompt) {
   ilustracaoForm.addEventListener('submit', evento => evento.preventDefault());
   atualizarIlustracao();
 }
+
+
+// Ficha e cartão-resumo da personagem.
+const personagemForm = document.getElementById('personagem-form');
+const personagemPrompt = document.getElementById('m6-personagem');
+if (personagemForm && personagemPrompt) {
+  const camposPersonagem = [['nome','Nome'],['idade','Idade'],['aparencia','Aparência'],['roupas','Roupas e calçados'],['cores','Paleta de cores'],['estilo','Estilo visual'],['poses','Poses ou ações'],['detalhes','Outros detalhes']];
+  const valorPersonagem = nome => document.getElementById(`personagem-${nome}`).value.trim();
+  const atualizarPersonagem = () => {
+    const dados = camposPersonagem.filter(([nome]) => valorPersonagem(nome)).map(([nome,rotulo]) => `${rotulo}: ${valorPersonagem(nome)}`);
+    for (const [nome] of camposPersonagem) document.getElementById(`personagem-resumo-${nome}`).textContent = valorPersonagem(nome) || 'Não informado';
+    personagemPrompt.textContent = `Crie uma ficha de consistência visual para uma personagem fictícia. ${dados.join('; ')}${dados.length ? '. ' : ''}Apresente também em texto na conversa a ficha de consistência da personagem e a descrição de cada pose ou ação, incluindo aparência, roupas, cores, postura e expressão quando informadas ou necessárias. Diferencie a criação autoral de eventual conteúdo doutrinário e indique o que requer conferência humana. Crie cards visuais diagramados com a mesma personagem nas poses, preservando suas características. Use fundo neutro, sem texto na imagem, sem imitar pessoas reais e sem associar aparência a valor moral. Ao final, gere um PDF e uma imagem PNG em alta resolução e apresente links separados: “Baixar cards em PDF” e “Baixar cards em PNG”. Os links devem apontar para arquivos realmente criados. Se não conseguir gerar algum arquivo ou disponibilizar o download, informe a limitação sem inventar links e forneça um HTML completo com os cards diagramados, pronto para salvar, abrir no navegador e imprimir. Escreva em português do Brasil.`;
+  };
+  personagemForm.addEventListener('input', atualizarPersonagem);
+  personagemForm.addEventListener('change', atualizarPersonagem);
+  personagemForm.addEventListener('submit', evento => evento.preventDefault());
+  atualizarPersonagem();
+}
+
+
+// Personalização local do cenário para uma história.
+const cenarioForm = document.getElementById('cenario-form');
+const cenarioPrompt = document.getElementById('m6-cenario');
+if (cenarioForm && cenarioPrompt) {
+  const camposCenario = [['local','Local'],['tema','Tema da história'],['publico','Público'],['faixa','Faixa etária'],['estilo','Estilo visual'],['formato','Formato ou proporção'],['luz','Iluminação'],['composicao','Enquadramento e espaço para personagens'],['detalhes','Outros detalhes']];
+  const faixasCenario = JSON.parse(document.getElementById('cenario-faixas').textContent);
+  let publicoCenarioAnterior = '';
+  const atualizarCenario = () => {
+    const publico = document.getElementById('cenario-publico').value;
+    const faixa = document.getElementById('cenario-faixa');
+    if (publico !== publicoCenarioAnterior) {
+      const opcoes = faixasCenario[publico] || [];
+      faixa.replaceChildren(...(opcoes.length ? opcoes : ['Não se aplica']).map(texto => {
+        const opcao = document.createElement('option');
+        opcao.value = opcoes.length ? texto : '';
+        opcao.textContent = texto;
+        return opcao;
+      }));
+      faixa.disabled = !opcoes.length;
+      publicoCenarioAnterior = publico;
+    }
+    const dados = camposCenario.map(([nome,rotulo]) => [rotulo,document.getElementById(`cenario-${nome}`).value.trim()]).filter(([,valor]) => valor).map(([rotulo,valor]) => `${rotulo}: ${valor}`);
+    const elementos = Array.from(cenarioForm.querySelectorAll('[name="elementos"]')).filter(campo => campo.checked).map(campo => campo.value);
+    if (elementos.length) dados.push(`Elementos do cenário: ${elementos.join(', ')}`);
+    cenarioPrompt.textContent = `Crie um cenário para uma história de evangelização. ${dados.join('; ')}${dados.length ? '. ' : ''}Apresente também na conversa uma descrição textual do cenário, seus elementos, composição e iluminação. Gere a imagem sem pessoas, textos, marcas ou logotipos; mantenha uma composição acessível, coerente e adequada ao público. Ao final, gere um PDF pronto para impressão e uma imagem PNG em alta resolução. Apresente links separados “Baixar cenário em PDF” e “Baixar cenário em PNG”, somente para arquivos realmente criados. Se não conseguir gerar algum arquivo ou disponibilizar o download, informe a limitação sem inventar links e forneça um HTML completo com o cenário diagramado, pronto para salvar, abrir no navegador e imprimir. Escreva em português do Brasil.`;
+  };
+  cenarioForm.addEventListener('input', atualizarCenario);
+  cenarioForm.addEventListener('change', atualizarCenario);
+  cenarioForm.addEventListener('submit', evento => evento.preventDefault());
+  atualizarCenario();
+}
+
+
+// Personalização local da história em quadrinhos.
+const quadrinhosForm = document.getElementById('quadrinhos-form');
+const quadrinhosPrompt = document.getElementById('m6-quadrinhos');
+if (quadrinhosForm && quadrinhosPrompt) {
+  const faixasQuadrinhos = JSON.parse(document.getElementById('quadrinhos-faixas').textContent);
+  const camposQuadrinhos = [['tema','tema'],['situacao','situação ou conflito'],['publico','público'],['faixa','faixa etária'],['quantidade','quantidade de quadrinhos'],['por-pagina','quadrinhos por página ou imagem'],['estilo','estilo visual'],['personagens','personagens'],['cenario','cenário'],['iluminacao','iluminação'],['detalhes','outros detalhes']];
+  let publicoQuadrinhosAnterior = '';
+  const atualizarQuadrinhos = () => {
+    const publico = document.getElementById('quadrinhos-publico').value;
+    const faixa = document.getElementById('quadrinhos-faixa');
+    if (publico !== publicoQuadrinhosAnterior) {
+      const anterior = faixa.value, opcoes = faixasQuadrinhos[publico] || [];
+      faixa.replaceChildren(...(opcoes.length ? opcoes : ['Não se aplica']).map(texto => {
+        const opcao = document.createElement('option'); opcao.value = opcoes.length ? texto : ''; opcao.textContent = texto; return opcao;
+      }));
+      if (!publicoQuadrinhosAnterior && opcoes.includes(anterior)) faixa.value = anterior;
+      faixa.disabled = !opcoes.length; publicoQuadrinhosAnterior = publico;
+    }
+    const dados = camposQuadrinhos.map(([nome,rotulo]) => [rotulo,document.getElementById(`quadrinhos-${nome}`).value.trim()]).filter(([,valor]) => valor).map(([rotulo,valor]) => `${rotulo}: ${valor}`);
+    const elementos = Array.from(quadrinhosForm.querySelectorAll('[name="elementos-quadrinhos"]')).filter(campo => campo.checked).map(campo => campo.value);
+    if (elementos.length) dados.push(`elementos do cenário: ${elementos.join(', ')}`);
+    quadrinhosPrompt.textContent = `Dados para a história: ${dados.join('; ')}.\n\nCrie uma história em quadrinhos com a quantidade total de quadros informada. Organize até a quantidade indicada de quadrinhos por página ou imagem, mantendo a ordem de leitura; a última pode conter menos quadros. Primeiro, apresente apenas um balão de fala por vez, na ordem dos quadros: informe o número do quadro e do balão, a ação, o personagem e a fala curta sugerida. Pergunte se o usuário aprova a fala ou deseja alterá-la e aguarde sua resposta antes de continuar. Se solicitar uma alteração, modifique somente esse balão, reapresente a fala alterada e aguarde sua aprovação individual antes de passar ao próximo. Preserve as falas já aprovadas, exceto se o usuário pedir para revisitá-las. Depois que cada balão tiver sido aprovado individualmente, apresente o roteiro completo com número, ação, enquadramento, personagens e falas aprovadas para cada quadro; peça uma confirmação final explícita, por exemplo, “Aprovo todas as falas”. Não gere o texto final, imagens ou arquivos antes dessa confirmação. Após a confirmação, apresente o texto final e produza a história visual usando exatamente as falas aprovadas e preservando as características dos personagens fictícios; use falas legíveis e, caso o texto na imagem saia incorreto, forneça os textos aprovados separadamente para inserção no editor. Não imponha uma moral pronta, não imite pessoas reais e não invente citações ou referências.\n\nApresente também na conversa uma descrição textual do cenário, seus elementos, composição e iluminação. Gere separadamente a imagem do cenário sem pessoas, textos, marcas ou logotipos; mantenha uma composição acessível, coerente e adequada ao público. Ao final, gere um PDF pronto para impressão e uma imagem PNG em alta resolução do cenário. Apresente links separados “Baixar cenário em PDF” e “Baixar cenário em PNG”, somente para arquivos realmente criados. Se não conseguir gerar algum arquivo ou disponibilizar o download, informe a limitação sem inventar links e forneça um HTML completo com o cenário diagramado, pronto para salvar, abrir no navegador e imprimir. Escreva em português do Brasil.`;
+  };
+  quadrinhosForm.addEventListener('input', atualizarQuadrinhos);
+  quadrinhosForm.addEventListener('change', atualizarQuadrinhos);
+  quadrinhosForm.addEventListener('submit', evento => evento.preventDefault());
+  atualizarQuadrinhos();
+}
+
+
+// Personalização local do infográfico com fontes.
+const infoForm = document.getElementById('info-form');
+const infoPrompt = document.getElementById('m6-infografico');
+if (infoForm && infoPrompt) {
+  const infoFaixas = JSON.parse(document.getElementById('info-faixas').textContent);
+  const infoInstrucoes = JSON.parse(document.getElementById('info-instrucoes').textContent);
+  const infoCampos = [['publico','Público'],['faixa','faixa etária'],['tema','tema'],['subtema','subtema'],['objetivo','objetivo'],['tipo','tipo'],['quantidade','quantidade de informações'],['formato','formato'],['estilo','estilo visual'],['personagens','personagens'],['cenario','cenário'],['iluminacao','iluminação'],['fontes','referências a consultar'],['detalhes','outros detalhes']];
+  const camposComOutra = new Set(['tema','tipo','formato','estilo','personagens','cenario','iluminacao']);
+  let publicoInfoAnterior = '';
+  const atualizarInfo = () => {
+    const publico = document.getElementById('info-publico').value;
+    const faixa = document.getElementById('info-faixa');
+    if (publico !== publicoInfoAnterior) {
+      const anterior = faixa.value, opcoes = infoFaixas[publico] || [];
+      faixa.replaceChildren(...(opcoes.length ? opcoes : ['Não se aplica']).map(texto => {
+        const opcao = document.createElement('option'); opcao.value = opcoes.length ? texto : ''; opcao.textContent = texto; return opcao;
+      }));
+      if (!publicoInfoAnterior && opcoes.includes(anterior)) faixa.value = anterior;
+      faixa.disabled = !opcoes.length; publicoInfoAnterior = publico;
+    }
+    const dados = [];
+    for (const [nome,rotulo] of infoCampos) {
+      const campo = document.getElementById(`info-${nome}`);
+      let valor = campo.value.trim();
+      if (camposComOutra.has(nome)) {
+        const personalizado = valor === 'outra';
+        document.getElementById(`info-${nome}-outra-campo`).hidden = !personalizado;
+        if (personalizado) valor = document.getElementById(`info-${nome}-outra`).value.trim();
+      }
+      if (valor) dados.push(`${rotulo}: ${valor}`);
+    }
+    const elementos = Array.from(infoForm.querySelectorAll('[name="info-elementos"]')).filter(campo => campo.checked).map(campo => campo.value);
+    if (elementos.length) dados.push(`elementos do cenário: ${elementos.join(', ')}`);
+    infoPrompt.textContent = `Crie um infográfico para a Evangelização Espírita. ${dados.join('; ')}.\n\n${infoInstrucoes}`;
+  };
+  infoForm.addEventListener('input', atualizarInfo);
+  infoForm.addEventListener('change', atualizarInfo);
+  infoForm.addEventListener('submit', evento => evento.preventDefault());
+  atualizarInfo();
+}
+
+
+// Personalização local da apresentação em slides.
+const apresForm = document.getElementById('apres-form');
+const apresPrompt = document.getElementById('m6-apresentacao');
+if (apresForm && apresPrompt) {
+  const faixasApres = JSON.parse(document.getElementById('apres-faixas').textContent);
+  const instrucoesApres = JSON.parse(document.getElementById('apres-instrucoes').textContent);
+  const camposApres = [['publico','público'],['faixa','faixa etária'],['tema','tema'],['subtema','subtema'],['objetivo','objetivo de aprendizagem'],['quantidade','quantidade de slides'],['duracao','duração'],['estilo','estilo visual'],['fontes','referências a consultar'],['detalhes','outros detalhes']];
+  let publicoApresAnterior = '';
+  const atualizarApres = () => {
+    const publico = document.getElementById('apres-publico').value;
+    const faixa = document.getElementById('apres-faixa');
+    if (publico !== publicoApresAnterior) {
+      const anterior = faixa.value, opcoes = faixasApres[publico] || [];
+      faixa.replaceChildren(...(opcoes.length ? opcoes : ['Não se aplica']).map(texto => {
+        const opcao = document.createElement('option'); opcao.value = opcoes.length ? texto : ''; opcao.textContent = texto; return opcao;
+      }));
+      if (!publicoApresAnterior && opcoes.includes(anterior)) faixa.value = anterior;
+      faixa.disabled = !opcoes.length; publicoApresAnterior = publico;
+    }
+    const duracao = document.getElementById('apres-duracao');
+    const valido = !duracao.value || duracao.checkValidity();
+    document.querySelector('[data-copy="m6-apresentacao"]').disabled = !valido;
+    document.getElementById('apres-status').textContent = valido ? '' : 'Informe uma duração entre 1 e 240 minutos ou deixe o campo vazio.';
+    if (!valido) return;
+    const dados = camposApres.map(([nome,rotulo]) => {
+      let valor = document.getElementById(`apres-${nome}`).value.trim();
+      if (nome === 'duracao' && valor) valor += ' minutos';
+      return [rotulo,valor];
+    }).filter(([,valor]) => valor).map(([rotulo,valor]) => `${rotulo}: ${valor}`);
+    apresPrompt.textContent = `Dados para a apresentação: ${dados.join('; ')}.\n\n${instrucoesApres}`;
+  };
+  apresForm.addEventListener('input', atualizarApres);
+  apresForm.addEventListener('change', atualizarApres);
+  apresForm.addEventListener('submit', evento => evento.preventDefault());
+  atualizarApres();
+}
