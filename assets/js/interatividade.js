@@ -38,6 +38,172 @@ async function copiar(id){
  catch{const foco=document.activeElement,a=document.createElement('textarea');a.value=t;a.readOnly=true;a.style.cssText='position:fixed;left:-9999px;top:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy');}catch{}a.remove();foco?.focus({preventScroll:true});if(ok){avisar(sucesso);return;}if(textoQuestao)e.removeAttribute('class');const r=document.createRange();r.selectNodeContents(e);const s=window.getSelection();s.removeAllRanges();s.addRange(r);avisar('Texto selecionado. Use Ctrl+C ou a opção Copiar do dispositivo.',9000);}
 }
 window.copiar=copiar;
+
+// Público independente por atividade do módulo 5; escolhas somente em memória.
+$$('[data-publico-atividade]').forEach(form=>{
+ const id=form.dataset.publicoAtividade;
+ const publico=document.getElementById(id+'-publico');
+ const faixa=document.getElementById(id+'-faixa');
+ const participantes=document.getElementById(id+'-participantes');
+ const prompt=document.getElementById(id);
+ const dados=JSON.parse(document.getElementById(id+'-publico-dados').textContent);
+ let publicoAnterior=publico.value;
+ const atualizar=()=>{
+  if(publico.value!==publicoAnterior){
+   const faixas=dados.faixas[publico.value]||[];
+   faixa.replaceChildren(...(faixas.length?faixas:['Não se aplica — público adulto']).map(texto=>{
+    const option=document.createElement('option');
+    option.value=faixas.length?texto:'';option.textContent=texto;return option;
+   }));
+   faixa.disabled=!faixas.length;
+   publicoAnterior=publico.value;
+  }
+  const contexto=publico.value==='Pais'
+   ? 'Público: Pais — pais e responsáveis adultos; faixa etária: não se aplica.'
+   : 'Público: '+publico.value+'; faixa etária: '+faixa.value+'.';
+  const primeiraInfancia=publico.value==='Infância'&&Number.parseInt(faixa.value,10)<=6;
+  const quantidade=participantes?Number(participantes.value):12;
+  let organizacao='';
+  if(participantes){
+   if(quantidade<=8)organizacao='Organização para '+quantidade+' participantes: um único círculo, com pistas compartilhadas.';
+   else{
+    const nucleos=Math.ceil(quantidade/4),base=Math.floor(quantidade/nucleos),resto=quantidade%nucleos;
+    const tamanhos=Array.from({length:nucleos},(_,indice)=>base+(indice<resto?1:0));
+    organizacao='Organização para '+quantidade+' participantes: '+nucleos+' núcleos de apoio com '+tamanhos.join(', ')+' pessoas, respectivamente. Todos integram uma única expedição e compartilham as descobertas.';
+   }
+  }
+  prompt.textContent='Escreva em português do Brasil. Encontro de Evangelização Espírita com '+quantidade+' participantes. '+contexto+'\n\n'
+   +dados.orientacoes[publico.value]+(primeiraInfancia?'\n\n'+dados.primeiraInfancia:'')
+   +'\n\n'+dados.comum+(organizacao?'\n\n'+organizacao:'')+'\n\n'+dados.base;
+ };
+ form.addEventListener('change',atualizar);
+ form.addEventListener('submit',evento=>evento.preventDefault());
+ atualizar();
+});
+// Ateliê do módulo 5: um material por vez, sem transmissão ou persistência.
+const materialForm=document.getElementById('pm-form');
+if(materialForm){
+ const config=JSON.parse(document.getElementById('pm-config').textContent);
+ const campos=new Map(Array.from(document.querySelectorAll('[id]')).filter(elemento=>elemento.id.startsWith('pm-')).map(elemento=>[elemento.id,elemento]));
+ const campo=nome=>campos.get('pm-'+nome);
+ const texto=nome=>campo(nome).value.trim();
+ const copia=document.querySelector('[data-copy="pm-prompt"]');
+ const ativar=(elemento,ativo)=>{
+  elemento.hidden=!ativo;
+  elemento.querySelectorAll('input,select,textarea').forEach(input=>{input.disabled=!ativo;});
+ };
+ const opcoes=(select,valores,selecionado)=>{
+  select.replaceChildren(...valores.map(([valor,rotulo])=>{
+   const option=document.createElement('option');option.value=valor;option.textContent=rotulo;return option;
+  }));
+  if(selecionado!==undefined)select.value=selecionado;
+ };
+ let categoriaAnterior=texto('categoria'),tipoAnterior=texto('tipo'),publicoAnterior=texto('publico'),modoAntesMapa='autoral';
+ const atualizar=()=>{
+  const categoria=config.categorias.find(item=>item.id===texto('categoria'));
+  if(categoriaAnterior!==categoria.id){
+   opcoes(campo('tipo'),categoria.tipos.map(item=>[item.id,item.titulo]));
+   categoriaAnterior=categoria.id;
+  }
+  const tipo=categoria.tipos.find(item=>item.id===texto('tipo'));
+  const mudouTipo=tipoAnterior!==tipo.id;
+  const publico=texto('publico');
+  if(publicoAnterior!==publico){
+   const faixas=config.faixas[publico]||[];
+   opcoes(campo('faixa'),faixas.length?faixas.map(faixa=>[faixa,faixa]):[['','Não se aplica — público adulto']]);
+   campo('faixa').disabled=!faixas.length;publicoAnterior=publico;
+  }
+  for(const grupo of config.categorias){
+   for(const item of grupo.tipos){
+    const ativo=item.id===tipo.id;
+    const fieldset=campo('detalhes-'+item.id);
+    fieldset.disabled=!ativo;ativar(fieldset,ativo);
+    if(ativo&&mudouTipo){
+     item.campos.forEach(detalhe=>{
+      const input=campo(item.id+'-'+detalhe.nome);
+      if(detalhe.tipo==='checkbox')input.checked=detalhe.valor;else input.value=String(detalhe.valor);
+     });
+    }
+   }
+  }
+  const mapa=tipo.id==='virtudes',slides=tipo.id==='slides';
+  if(mapa&&tipoAnterior!=='virtudes')modoAntesMapa=texto('conteudo');
+  if(!mapa&&tipoAnterior==='virtudes')campo('conteudo').value=modoAntesMapa;
+  if(mapa)campo('conteudo').value='literal';
+  campo('conteudo').disabled=mapa;
+  campo('formato').disabled=mapa||slides;
+  campo('formato-nota').textContent=mapa?'Este mapa usa A3 horizontal e alternativa em duas folhas A4.':slides?'Slides usam a proporção 16:9.':'O formato escolhido será aplicado ao material impresso.';
+  ativar(campo('tema-extra-grupo'),texto('tema')==='Outro');
+  ativar(campo('cenario-extra-grupo'),texto('cenario')==='Personalizado');
+  ativar(campo('silencio-grupo'),tipo.id==='sonorizada');
+  if(tipo.id==='carta'){
+   const input=campo('carta-quantidade_linhas');
+   input.disabled=!campo('carta-linhas').checked;input.closest('label').hidden=input.disabled;
+  }
+  campo('livro-link').hidden=!mapa;
+  const literal=texto('conteudo')==='literal';
+  campo('fonte-nota').textContent=mapa?'Anexe uma edição legível de O Evangelho segundo o Espiritismo. O link abre o livro; ele não é anexado automaticamente.':literal?'Anexe a obra da qual serão retiradas as citações literais. A IA deverá lê-la antes de prosseguir.':'O conteúdo será autoral; referências informadas precisam de conferência humana.';
+  tipoAnterior=tipo.id;
+  const erros=[];
+  materialForm.querySelectorAll('input,select,textarea').forEach(input=>{
+   if(input.disabled)return;
+   if(input.getAttribute('required')!==null&&!input.value.trim())erros.push('Preencha '+(input.closest('label')?.textContent.split('\n')[0]||input.id)+'.');
+   else if(input.type==='number'){
+    const n=Number(input.value),min=Number(input.getAttribute('min')),max=Number(input.getAttribute('max'));
+    if(!Number.isInteger(n)||n<min||n>max)erros.push('Revise '+input.closest('label').textContent+': use um número inteiro de '+min+' a '+max+'.');
+   }
+  });
+  const quantidade=Number(texto('participantes'));
+  if(!Number.isInteger(quantidade)||quantidade<5||quantidade>20)erros.push('Escolha de 5 a 20 participantes.');
+  if(erros.length){
+   copia.disabled=true;campo('aviso').textContent=erros.join(' ');
+   campo('prompt').textContent='Complete os campos indicados para atualizar o prompt.';return;
+  }
+  copia.disabled=false;
+  campo('aviso').textContent='Prompt atualizado. Revise, copie e anexe os arquivos necessários na ferramenta escolhida.';
+  const faixa=texto('faixa');
+  const contexto=[
+   'Público: '+publico+(publico==='Pais'?'; faixa etária: não se aplica — público adulto.':'; faixa etária: '+faixa+'.')+' Participantes: '+quantidade+'.',
+   'Tema: '+(texto('tema')==='Outro'?texto('tema-extra'):texto('tema'))+'.',
+   'Objetivo: '+texto('objetivo')+'.',
+   'Momento de utilização: '+texto('momento')+'.',config.orientacoes[publico]
+  ];
+  if(publico==='Infância'&&Number.parseInt(faixa,10)<=6)contexto.push(config.primeiraInfancia);
+  const material=['Categoria: '+categoria.titulo+'. Tipo: '+tipo.titulo+'.'];
+  tipo.campos.forEach(detalhe=>{
+   const input=campo(tipo.id+'-'+detalhe.nome);
+   if(input.disabled)return;
+   const valor=detalhe.tipo==='checkbox'?(input.checked?'Sim':'Não'):input.value.trim();
+   if(valor)material.push(detalhe.rotulo+': '+valor+'.');
+  });
+  material.push(tipo.instrucao);
+  const formato=mapa?'A3 horizontal e alternativa em duas folhas A4':slides?'16:9':texto('formato');
+  const visual=['Estilo único: '+texto('estilo')+'. Paleta: '+texto('paleta')+'. Formato: '+formato+'.','Cenário: '+(texto('cenario')==='Personalizado'?texto('cenario-extra'):texto('cenario'))+'.'];
+  for(const [nome,rotulo] of [['personagens','Personagens e características'],['elementos','Elementos desejados'],['evitar','Evitar na composição']])if(texto(nome))visual.push(rotulo+': '+texto(nome)+'.');
+  visual.push(campo('continuidade').checked?config.continuidade:'Use exclusivamente o estilo escolhido em todas as imagens.');
+  const acessibilidade=[config.permanente];
+  config.acessibilidade.forEach((item,i)=>{if(campo('acesso-'+i).checked)acessibilidade.push(item+'.');});
+  if(tipo.id==='sonorizada'&&campo('silencio').checked)acessibilidade.push('Inclua uma alternativa silenciosa com acompanhamento visual e texto equivalente.');
+  if(texto('acesso-extra'))acessibilidade.push('Outras necessidades: '+texto('acesso-extra')+'.');
+  const referencias=[];
+  if(literal)referencias.push('Consulte a obra anexada antes de selecionar citações. Preserve exatamente palavras, grafia, acentuação e pontuação; não una passagens diferentes nem invente trechos. Registre autor, título, tradutor, edição, capítulo, item, páginas disponíveis e autoria interna de mensagens. Adapte somente as explicações autorais, mantendo-as separadas das citações.');
+  else referencias.push('Crie conteúdo autoral. Não invente citações ou referências e não apresente criações como trechos de uma obra. Referências informadas não equivalem a fontes verificadas.');
+  if(texto('referencias'))referencias.push('Referências informadas: '+texto('referencias')+'.');
+  const anexos=[];
+  if(literal)anexos.push(mapa?'edição de O Evangelho segundo o Espiritismo':'obra para citações literais');
+  if(campo('anexo-plano').checked){anexos.push('planejamento');referencias.push('Consulte o planejamento anexado e alinhe o material ao objetivo e à etapa informados.');}
+  if(campo('anexo-imagem').checked){anexos.push('imagem de referência');referencias.push('Consulte a imagem de referência e preserve as características solicitadas, respeitando o estilo escolhido.');}
+  if(campo('anexo-logo').checked){anexos.push('logo original');referencias.push('Insira a logo original sem redesenhá-la; preserve textos, cores, formas e proporções. Não crie uma marca substituta nem altere seu desenho.');}
+  if(anexos.length)referencias.push('Anexos necessários: '+anexos.join('; ')+'. Antes de elaborar o conteúdo, verifique se todos estão presentes e legíveis. Se algum estiver ausente ou ilegível, solicite apenas os arquivos necessários e aguarde. As marcações do formulário não comprovam o envio nem a leitura dos arquivos.');
+  const revisao=config.revisao+(texto('observacoes')?'\nObservações adicionais: '+texto('observacoes'):'');
+  const partes={contexto:contexto.join('\n'),material:material.join('\n'),visual:visual.join('\n'),acessibilidade:acessibilidade.join('\n'),referencias:referencias.join('\n'),revisao,encerramento:config.encerramento};
+  campo('prompt').textContent=config.template.replace(/\{(\w+)\}/g,(_,chave)=>partes[chave]);
+ };
+ materialForm.addEventListener('input',atualizar);
+ materialForm.addEventListener('change',atualizar);
+ materialForm.addEventListener('submit',evento=>evento.preventDefault());
+ atualizar();
+}
 // PNGs já incorporados ao HTML: não depende de fetch ou canvas em file://.
 let imagensCopiaveis={};try{imagensCopiaveis=JSON.parse($('#imagens-copiaveis')?.textContent||'{}');}catch{}
 async function copiarImagem(chave,botao){
@@ -193,8 +359,8 @@ if (cartaForm && cartaPrompt) {
     let conteudo = restante.replace(estilosCarta['Aquarela editorial'], estilosCarta[dados.get('estilo')] || estilosCarta['Aquarela editorial']);
     if (dados.get('incluir_logo') === 'sim') {
       conteudo = conteudo.replace('Não inclua logotipos, marcas institucionais, títulos, legendas, assinaturas ou marcas-d’água.', 'Não inclua outros logotipos, marcas institucionais, títulos, legendas, assinaturas ou marcas-d’água.');
-      const instrucaoLogo = 'Verifique se o arquivo da logo foi anexado. Se não estiver disponível, peça que seja anexado antes de gerar o PDF. Insira a logo original sobre a superfície do papel, no centro superior, logo abaixo da borda, sem cobrir as linhas. Preserve integralmente seus textos, cores, formas e proporções, sem redesenhá-la. Aceite a logo em qualquer formato de imagem que consiga abrir, com ou sem fundo transparente. Se houver fundo opaco, primeiro remova apenas o fundo externo, preservando os detalhes e as áreas internas da logo, para inseri-la sem caixa ou fundo branco retangular visível. Se não conseguir abrir ou tratar o arquivo, informe a limitação e solicite um formato compatível ou uma versão com fundo transparente. Mantenha a logo nítida e com o mesmo tamanho relativo em todas as folhas, entre 22% e 25% da largura da página. Preserve os demais elementos, cores, textura e linhas do papel de carta.\n\n';
-      conteudo = conteudo.replace('Gere apenas um PDF pronto para impressão', instrucaoLogo + 'Gere apenas um PDF pronto para impressão');
+      const instrucaoLogo = 'Verifique se o arquivo da logo foi anexado. Se não estiver disponível, peça que seja anexado antes de gerar os arquivos escolhidos. Insira a logo original sobre a superfície do papel, no centro superior, logo abaixo da borda, sem cobrir as linhas. Preserve integralmente seus textos, cores, formas e proporções, sem redesenhá-la. Aceite a logo em qualquer formato de imagem que consiga abrir, com ou sem fundo transparente. Se houver fundo opaco, primeiro remova apenas o fundo externo, preservando os detalhes e as áreas internas da logo, para inseri-la sem caixa ou fundo branco retangular visível. Se não conseguir abrir ou tratar o arquivo, informe a limitação e solicite um formato compatível ou uma versão com fundo transparente. Mantenha a logo nítida e com o mesmo tamanho relativo em todas as folhas, entre 22% e 25% da largura da página. Preserve os demais elementos, cores, textura e linhas do papel de carta.\n\n';
+      conteudo = conteudo.replace('Ao final, pergunte se desejo gerar', instrucaoLogo + 'Ao final, pergunte se desejo gerar');
     }
     cartaPrompt.textContent = abertura + conteudo;
   };

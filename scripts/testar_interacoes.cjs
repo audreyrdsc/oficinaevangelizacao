@@ -5,7 +5,7 @@ class Node {
  constructor(raw,doc){this.tagName=raw.tag.toUpperCase();this.attrs={...raw.attrs};this.doc=doc;this.children=[];this.parentElement=null;this.handlers={};this.dataset={};for(const [k,v]of Object.entries(this.attrs))if(k.startsWith('data-'))this.dataset[k.slice(5).replace(/-([a-z])/g,(_,c)=>c.toUpperCase())]=v;this._text=null;this.hidden='hidden'in this.attrs;this.checked='checked'in this.attrs;this.open='open'in this.attrs;this.disabled=false;this.style={};this.classList={contains:c=>(this.attrs.class||'').split(/\s+/).includes(c),toggle:c=>{let a=(this.attrs.class||'').split(/\s+/).filter(Boolean);const v=!a.includes(c);a=v?[...a,c]:a.filter(x=>x!==c);this.attrs.class=a.join(' ');return v;}};for(const x of raw.children||[]){if(typeof x==='string')this.children.push(x);else{const n=new Node(x,doc);n.parentElement=this;this.children.push(n);}}this._value=this.attrs.value??(this.tagName==='SELECT'?(this.querySelector('option')?.value||''):'');}
  get textContent(){return this._text??this.children.map(c=>typeof c==='string'?c:c.textContent).join('');}set textContent(t){this._text=String(t);}
  get innerText(){return this.textContent;}get value(){return this._value;}set value(v){this._value=v;}get type(){return this.attrs.type||'';}get id(){return this.attrs.id||'';}get name(){return this.attrs.name||'';}
- get href(){return this.attrs.href||'';}set href(v){this.attrs.href=String(v);}getAttribute(k){return this.attrs[k]??null;}click(){(this.doc.clicks??=[]).push({href:this.href,download:this.getAttribute('download'),pdf:this.dataset.copyPdf});}
+ get href(){return this.attrs.href||'';}set href(v){this.attrs.href=String(v);}getAttribute(k){return k in this.attrs?(this.attrs[k]??''):null;}click(){(this.doc.clicks??=[]).push({href:this.href,download:this.getAttribute('download'),pdf:this.dataset.copyPdf});}
  get descendants(){return this.children.filter(c=>typeof c!=='string').flatMap(c=>[c,...c.descendants]);}
  matches(sel){if(sel.includes(','))return sel.split(',').some(s=>this.matches(s.trim()));const checked=sel.includes(':checked');sel=sel.replace(':checked','');if(checked&&!this.checked)return false;const id=/^#([\w-]+)$/.exec(sel);if(id)return this.id===id[1];const cl=/^\.([\w-]+)$/.exec(sel);if(cl)return this.classList.contains(cl[1]);const attr=/^\[([\w-]+)(?:="([^"]*)")?\]$/.exec(sel);if(attr)return attr[1]in this.attrs&&(attr[2]===undefined||this.attrs[attr[1]]===attr[2]);return this.tagName===sel.toUpperCase();}
  querySelectorAll(s){return this.descendants.filter(n=>n.matches(s));}querySelector(s){return this.querySelectorAll(s)[0]||null;}closest(s){return this.matches(s)?this:this.parentElement?.closest(s)||null;}
@@ -53,6 +53,174 @@ const resultados=[];async function test(nome,fn){try{await fn();resultados.push(
   t.get('f-tema').value='';t.ctx.montar();assert.equal(t.doc.querySelector('[data-copy="personalizado"]').disabled,true);
   t.get('f-tema').value='Caridade';t.get('f-publico').value='Pais';t.get('f-data').value='';t.get('f-facilitadores').value='';t.ctx.montar();
   assert.match(t.get('personalizado').textContent,/EVANGELIZAÇÃO DOS PAIS/);assert.match(t.get('personalizado').textContent,/A definir/);
+ });
+ await test('Módulo 5: público por atividade, faixas, adequação e cópia independente',async()=>{
+  const t=setup('oficina.html'),forms=t.doc.querySelectorAll('[data-publico-atividade]');
+  assert.equal(forms.length,11);
+  const inicialOutra=t.get('m5-dinamica').textContent;
+  const cartaInicial=t.get('m5-carta').textContent;
+  for(const form of forms){
+   const id=form.dataset.publicoAtividade,prompt=t.get(id),publico=t.get(id+'-publico'),faixa=t.get(id+'-faixa');
+   assert.equal(publico.value,'Infância');assert.match(faixa.value,/7 e 8 anos/);
+   assert.doesNotMatch(prompt.textContent,/7 a 9 anos/);
+   const formatos=prompt.textContent.slice(prompt.textContent.indexOf('Ao final, pergunte'));
+   assert.match(formatos,/aguarde minha resposta/);
+   publico.value='Juventude';form.emit('change');
+   assert.match(faixa.value,/13 e 14 anos/);assert.equal(faixa.disabled,false);
+   assert.match(prompt.textContent,/sem infantilização/);assert.doesNotMatch(prompt.textContent,/faixa etária: 7 e 8/);
+   faixa.value=faixa.querySelectorAll('option')[2].value;form.emit('change');
+   assert.match(prompt.textContent,/18 a 21 anos/);
+   publico.value='Pais';form.emit('change');
+   assert.equal(faixa.disabled,true);assert.equal(faixa.value,'');
+   assert.equal(faixa.querySelector('option').textContent,'Não se aplica — público adulto');
+   assert.match(prompt.textContent,/pais e responsáveis adultos/);
+   assert.match(prompt.textContent,/sem culpabilizar famílias/);
+   assert.doesNotMatch(prompt.textContent,/faixa etária: (?:7|13|18)/);
+   assert.doesNotMatch(prompt.textContent,/12 crianças|rotule crianças/);
+   assert.equal(prompt.textContent.slice(prompt.textContent.indexOf('Ao final, pergunte')),formatos);
+   await t.ctx.copiar(id);assert.equal(t.clips.at(-1),prompt.textContent);
+   publico.value='Infância';form.emit('change');
+   assert.equal(faixa.disabled,false);assert.match(faixa.value,/0 a 2 anos/);
+   assert.match(prompt.textContent,/Não exija leitura, escrita, regras complexas/);
+   faixa.value=faixa.querySelectorAll('option')[4].value;form.emit('change');
+   assert.doesNotMatch(prompt.textContent,/Para bebês e crianças pequenas/);
+   if(id==='m5-historia')assert.equal(t.get('m5-dinamica').textContent,inicialOutra);
+   if(id==='m5-historia-caminhos')assert.match(prompt.textContent,/aquarela ou cartoon/);
+  }
+  assert.equal(t.get('m5-carta').textContent,cartaInicial);
+  assert.equal(setup('guia-pratico.html').doc.querySelectorAll('[data-publico-atividade]').length,0);
+ });
+ await test('Mapa das Virtudes: quantidade, públicos, regras e posição do tutorial',async()=>{
+  const t=setup('oficina.html'),id='m5-mapa-virtudes';
+  const form=t.get(id+'-publico-form'),publico=t.get(id+'-publico'),faixa=t.get(id+'-faixa'),quantidade=t.get(id+'-participantes'),prompt=t.get(id);
+  assert.equal(quantidade.value,'12');
+  assert.deepEqual(quantidade.querySelectorAll('option').map(n=>Number(n.value)),Array.from({length:16},(_,i)=>i+5));
+  assert.equal(t.doc.querySelectorAll('select').filter(n=>n.id.endsWith('-participantes')&&n.id.startsWith('m5-')).length,1);
+  const outro=t.get('m5-percurso-cooperativo').textContent;
+  for(const publicoEscolhido of ['Infância','Juventude','Pais']){
+   publico.value=publicoEscolhido;form.emit('change');
+   for(const n of [5,12,20]){
+    quantidade.value=String(n);form.emit('change');
+    const texto=prompt.textContent;
+    assert.ok(texto.includes('com '+n+' participantes.'));
+    assert.equal(faixa.disabled,publicoEscolhido==='Pais');
+    if(n!==12)assert.doesNotMatch(texto,/com 12 participantes\./);
+    if(n===5)assert.match(texto,/Organização para 5 participantes: um único círculo/);
+    if(n===12)assert.match(texto,/3 núcleos de apoio com 4, 4, 4 pessoas/);
+    if(n===20)assert.match(texto,/5 núcleos de apoio com 4, 4, 4, 4, 4 pessoas/);
+    assert.match(texto,/solicite apenas o livro e aguarde/);
+    assert.match(texto,/Não prossiga com citações de memória/);
+    assert.match(texto,/preservando|mesmas palavras, grafia/);
+    assert.match(texto,/Não modernize a linguagem/);
+    assert.match(texto,/16 cards, em oito pares/);
+    assert.match(texto,/D4, Jardim do Encontro, Amor/);
+    assert.match(texto,/Não use pontuação, corrida/);
+    assert.match(texto,/ambos e aguarde minha resposta/);
+    await t.ctx.copiar(id);assert.equal(t.clips.at(-1),texto);
+   }
+  }
+  // Todas as quantidades intermediárias devem produzir núcleos de 3 ou 4 cuja soma seja exata.
+  for(let n=9;n<=20;n++){
+   quantidade.value=String(n);form.emit('change');
+   const tamanhos=prompt.textContent.match(/núcleos de apoio com ([\d, ]+) pessoas/)[1].split(',').map(Number);
+   assert.equal(tamanhos.reduce((a,b)=>a+b,0),n);assert.ok(tamanhos.every(x=>x===3||x===4));
+  }
+  assert.equal(t.get('m5-percurso-cooperativo').textContent,outro);
+  const card=prompt.closest('details'),siblings=card.parentElement.children.filter(n=>typeof n!=='string'&&n.tagName==='DETAILS');
+  const index=siblings.indexOf(card);
+  assert.equal(siblings[index-1].querySelector('summary').textContent,'Jogo de percurso cooperativo');
+  assert.equal(siblings[index+1].querySelector('summary').textContent,'Paisagem sonora de uma história');
+  assert.equal(card.open,false);
+  for(const name of ['ChatGPT','Gemini','Claude'])assert.equal(card.querySelector('[aria-label="'+name+' (abre em nova aba)"]').getAttribute('target'),'_blank');
+  assert.equal(setup('guia-pratico.html').get(id),null);
+ });
+ await test('Papel de carta: Pais e retorno à Juventude preservam prompt e logo',async()=>{
+  const t=setup('oficina.html'),form=t.get('carta-form');
+  t.get('carta-publico').value='Pais';form.emit('change');
+  assert.match(t.get('m5-carta').textContent,/Evangelização dos Pais/);
+  assert.equal(t.get('carta-faixa').disabled,true);
+  const logo=form.querySelectorAll('input').find(n=>n.name==='incluir_logo'&&n.value==='sim');
+  const semLogo=form.querySelectorAll('input').find(n=>n.name==='incluir_logo'&&n.value==='nao');
+  logo.checked=true;semLogo.checked=false;form.emit('change');
+  assert.match(t.get('m5-carta').textContent,/Verifique se o arquivo da logo foi anexado/);
+  assert.match(t.get('m5-carta').textContent,/ambos e aguarde minha resposta/);
+  t.get('carta-publico').value='Juventude';form.emit('change');
+  assert.equal(t.get('carta-faixa').disabled,false);
+  assert.match(t.get('m5-carta').textContent,/13 e 14 anos/);
+  await t.ctx.copiar('m5-carta');assert.equal(t.clips.at(-1),t.get('m5-carta').textContent);
+ });
+ await test('Ateliê: todos os tipos, limites e cópia de um material por vez',async()=>{
+  const t=setup('oficina.html'),form=t.get('pm-form'),config=JSON.parse(t.get('pm-config').textContent);
+  const p=nome=>t.get('pm-'+nome),b=t.doc.querySelector('[data-copy="pm-prompt"]');
+  const bruto=new Node(fixtures['oficina.html'],{}).descendants.find(n=>n.id==='pm-prompt').textContent;
+  assert.equal(p('prompt').textContent,bruto);
+  const outro=t.get('m5-historia').textContent;
+  for(const categoria of config.categorias){
+   p('categoria').value=categoria.id;form.emit('change');
+   assert.deepEqual(p('tipo').querySelectorAll('option').map(n=>n.value),categoria.tipos.map(n=>n.id));
+   for(const tipo of categoria.tipos){
+    p('tipo').value=tipo.id;form.emit('change');
+    assert.equal(b.disabled,false,tipo.id);
+    assert.ok(p('prompt').textContent.includes('Categoria: '+categoria.titulo+'. Tipo: '+tipo.titulo+'.'));
+    for(const c of config.categorias)for(const item of c.tipos){
+     assert.equal(p('detalhes-'+item.id).hidden,item.id!==tipo.id);
+     for(const detalhe of item.campos)if(item.id!==tipo.id)assert.equal(p(item.id+'-'+detalhe.nome).disabled,true);
+     if(item.id!==tipo.id)assert.ok(!p('prompt').textContent.includes(item.instrucao),tipo.id+' não deve conter '+item.id);
+    }
+    assert.ok(p('prompt').textContent.endsWith(config.encerramento));
+    assert.equal(p('prompt').textContent.split(config.encerramento).length,2);
+    for(const detalhe of tipo.campos.filter(c=>c.tipo==='number')){
+     const input=p(tipo.id+'-'+detalhe.nome);
+     for(const invalido of [detalhe.min-1,detalhe.max+1,detalhe.min+0.5]){
+      input.value=String(invalido);form.emit('input');assert.equal(b.disabled,true,tipo.id+': '+detalhe.nome);
+      assert.match(p('aviso').textContent,/número inteiro/);
+     }
+     for(const valido of [detalhe.min,detalhe.max]){input.value=String(valido);form.emit('input');assert.equal(b.disabled,false);}
+     input.value=String(detalhe.valor);form.emit('input');
+    }
+    await t.ctx.copiar('pm-prompt');assert.equal(t.clips.at(-1),p('prompt').textContent);
+   }
+  }
+  assert.equal(t.get('m5-historia').textContent,outro);
+  const card=p('form').closest('details'),siblings=card.parentElement.children.filter(n=>typeof n!=='string');
+  assert.equal(siblings[siblings.indexOf(card)-1].querySelector('summary').textContent,'Tutoriais e prompts complementares por finalidade');
+  assert.equal(siblings[siblings.indexOf(card)+1].tagName,'ASIDE');
+  assert.equal(setup('guia-pratico.html').get('pm-form'),null);
+  assert.equal(setup('exercicios-praticos.html').get('pm-form'),null);
+ });
+ await test('Ateliê: públicos, campos condicionais, anexos e continuidade',async()=>{
+  const storage={},t=setup('oficina.html',{storage}),form=t.get('pm-form'),p=nome=>t.get('pm-'+nome),b=t.doc.querySelector('[data-copy="pm-prompt"]');
+  const mudar=(nome,valor)=>{p(nome).value=valor;form.emit('change');};
+  mudar('publico','Pais');assert.equal(p('faixa').disabled,true);assert.match(p('prompt').textContent,/pais e responsáveis adultos/);
+  mudar('publico','Juventude');assert.match(p('faixa').value,/13 e 14/);assert.match(p('prompt').textContent,/sem infantilização/);
+  mudar('publico','Infância');assert.equal(p('faixa').disabled,false);assert.match(p('prompt').textContent,/Não exija leitura, escrita/);
+  for(const n of [5,20]){mudar('participantes',String(n));assert.match(p('prompt').textContent,new RegExp('Participantes: '+n+'\\.'));}
+  mudar('tema','Outro');assert.equal(p('tema-extra-grupo').hidden,false);assert.equal(b.disabled,true);
+  mudar('tema-extra','Escuta');assert.equal(b.disabled,false);assert.match(p('prompt').textContent,/Tema: Escuta/);
+  mudar('tema','Gratidão');assert.equal(p('tema-extra').disabled,true);assert.doesNotMatch(p('prompt').textContent,/Tema: Escuta/);
+  mudar('cenario','Personalizado');assert.equal(b.disabled,true);mudar('cenario-extra','Praça com jardim');assert.equal(b.disabled,false);
+  mudar('cenario','Casa');assert.equal(p('cenario-extra').disabled,true);assert.doesNotMatch(p('prompt').textContent,/Praça com jardim/);
+  mudar('objetivo',' ');assert.equal(b.disabled,true);mudar('objetivo','Reconhecer atitudes de cuidado');assert.equal(b.disabled,false);
+  p('continuidade').checked=false;form.emit('change');assert.doesNotMatch(p('prompt').textContent,/Preserve fisionomia/);
+  p('continuidade').checked=true;form.emit('change');assert.match(p('prompt').textContent,/Preserve fisionomia/);
+  mudar('estilo','Cartoon');assert.match(p('prompt').textContent,/Estilo único: Cartoon/);assert.doesNotMatch(p('prompt').textContent,/Estilo único: Aquarela/);
+  mudar('conteudo','literal');assert.match(p('prompt').textContent,/Preserve exatamente palavras/);
+  for(const nome of ['anexo-plano','anexo-imagem','anexo-logo'])p(nome).checked=true;
+  form.emit('change');assert.match(p('prompt').textContent,/solicite apenas os arquivos necessários e aguarde/);assert.match(p('prompt').textContent,/logo original sem redesenhá-la/);
+  mudar('categoria','mapa');assert.equal(p('tipo').value,'virtudes');assert.equal(p('conteudo').disabled,true);assert.equal(p('livro-link').hidden,false);
+  assert.match(p('prompt').textContent,/edição de O Evangelho segundo o Espiritismo/);assert.match(p('prompt').textContent,/Formato: A3 horizontal e alternativa em duas folhas A4/);
+  mudar('tipo','ideias');assert.equal(p('conteudo').disabled,false);assert.equal(p('conteudo').value,'literal');assert.equal(p('livro-link').hidden,true);
+  mudar('conteudo','autoral');mudar('categoria','apresentacao');assert.equal(p('formato').disabled,true);assert.match(p('prompt').textContent,/Formato: 16:9/);
+  mudar('categoria','papel');assert.equal(p('formato').disabled,false);
+  p('carta-linhas').checked=false;form.emit('change');assert.equal(p('carta-quantidade_linhas').disabled,true);assert.doesNotMatch(p('prompt').textContent,/Quantidade de linhas: 25/);
+  p('carta-quantidade_linhas').value='999';form.emit('input');assert.equal(b.disabled,false);
+  p('carta-linhas').checked=true;form.emit('change');assert.equal(b.disabled,true);p('carta-quantidade_linhas').value='25';form.emit('change');assert.equal(b.disabled,false);
+  mudar('tipo','atividade');assert.doesNotMatch(p('prompt').textContent,/Quantidade de linhas:/);
+  mudar('categoria','historia');mudar('tipo','sonorizada');assert.equal(p('silencio-grupo').hidden,false);
+  p('silencio').checked=true;form.emit('change');assert.match(p('prompt').textContent,/alternativa silenciosa com acompanhamento/);
+  mudar('tipo','linear');assert.equal(p('silencio').disabled,true);assert.doesNotMatch(p('prompt').textContent,/alternativa silenciosa com acompanhamento/);
+  mudar('observacoes','<script>texto de teste</script>');assert.ok(p('prompt').textContent.includes('<script>texto de teste</script>'));
+  assert.deepEqual(storage,{});
  });
  await test('Inicialização das páginas do projeto',()=>{for(const f of Object.keys(fixtures))setup(f);});
  await test('Logotipos: dica no foco, Escape e limites geométricos em telas estreitas',()=>{

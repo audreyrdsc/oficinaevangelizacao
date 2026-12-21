@@ -181,3 +181,5 @@ li>.plataforma-link{margin:6px 8px 6px 0}
 .revisao-planejamento li,.revisao-planejamento .checklist label,.revisao-planejamento .checklist p{text-align:justify}
 
 .imagem-intervalo{display:block;width:100%;height:auto;margin:24px 0 0;border-radius:14px}
+.recurso-criativo p,.recurso-criativo li,.recurso-criativo .prompt{text-align:justify}
+.personalize-material .form-grid>*{min-width:0}.personalize-material input:not([type="checkbox"]),.personalize-material select,.personalize-material textarea{max-width:100%;width:100%;box-sizing:border-box}.personalize-material [hidden]{display:none!important}#pm-prompt{text-align:justify}.personalize-material .check{display:flex;align-items:flex-start;gap:.5rem}.personalize-material .check input{flex-shrink:0}.personalize-material :focus-visible{outline:3px solid #176747;outline-offset:3px}

@@ -69,10 +69,9 @@ def atalho_trecho_886(id):
 def texto_copia_886(id):
     return '<pre id="'+E(id)+'" class="sr-only" data-copia-questao>'+E(DOCUMENTOS['questao886']['texto_copia'])+'</pre><noscript><p>Selecione e copie o texto da questão:</p><pre>'+E(DOCUMENTOS['questao886']['texto_copia'])+'</pre></noscript>'
 
-def atalho_modelo():
+def atalho_modelo(caminho='materiais/referencias/modelo.pdf',dica='Abrir o modelo pedagógico original em PDF (abre em nova aba)'):
     icone='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H5a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V8Z"/><path d="M14 2v6h6"/><text x="6" y="17" fill="currentColor" stroke="none" font-family="Arial,sans-serif" font-size="6.5" font-weight="700">PDF</text></svg>'
-    dica='Abrir o modelo pedagógico original em PDF (abre em nova aba)'
-    return '<a class="acao-pdf" href="materiais/referencias/modelo.pdf" target="_blank" rel="noopener noreferrer" title="'+E(dica)+'" data-dica="'+E(dica)+'" aria-label="'+E(dica)+'">'+icone+'</a>'
+    return '<a class="acao-pdf" href="'+E(caminho)+'" target="_blank" rel="noopener noreferrer" title="'+E(dica)+'" data-dica="'+E(dica)+'" aria-label="'+E(dica)+'">'+icone+'</a>'
 
 def prompt(id,texto,titulo='Prompt completo',ferramenta=None,arquivo=None,ferramentas_extras=(),modelos=0,copiar_questao=False):
     acoes=f'<button type="button" data-copy="{E(id)}" aria-label="Copiar {E(titulo)}">Copiar prompt</button>'
@@ -290,16 +289,106 @@ def apresentacao_personalizada():
     acoes='<div class="acoes-prompt"><button type="button" data-copy="m6-apresentacao" aria-label="Copiar prompt personalizado de apresentação">Copiar prompt</button>'+''.join(externo(n,'https://manus.im/pt-br/playbook/slide-generator' if n=='Manus' else LINKS[n],compacto=True) for n in ['NotebookLM','Manus','ChatGPT','Gemini','Grok'])+'</div>'
     return '<p class="tag">Slides</p><h3>Apresentação em slides</h3>'+p('Finalidade: criar uma apresentação visual que favoreça o diálogo e a compreensão do tema pelo público escolhido.')+p('Ferramenta principal: ChatGPT. Alternativas: Gemini ou Grok, quando os recursos estiverem disponíveis, ou montagem manual em um editor de apresentações.')+lista(['Escolha o público, o tema, o objetivo e a quantidade de slides.','Revise e copie o prompt para a ferramenta escolhida; confira o roteiro e as fontes.','Revise a apresentação e o infográfico, inclusive a legibilidade, antes de utilizar.'],True)+'<section class="formulario" aria-labelledby="apres-titulo"><h4 id="apres-titulo">Personalize a apresentação</h4>'+p('O formulário atualiza o prompt neste navegador. Informe apenas dados gerais; nada é enviado à IA. Se desejar usar um arquivo de referência, anexe-o diretamente na conversa com a ferramenta escolhida.')+'<noscript><p>Ative o JavaScript para atualizar o prompt automaticamente. O texto inicial pode ser copiado e editado.</p></noscript><form id="apres-form"><div class="form-grid">'+fields+'</div><label class="check"><input type="checkbox" id="apres-referencia"> Desejo anexar um arquivo de referência à IA</label></form>'+faixas+instrucoes+'<div class="comando"><h4>Prompt personalizado — Apresentação em slides</h4><pre class="prompt" id="m6-apresentacao">'+E(inicial)+'</pre>'+acoes+'</div></section><aside class="exemplo"><strong>Exemplo editorial</strong>'+p('Uma apresentação sobre ajuda respeitosa pode começar com uma situação cotidiana, ouvir as ideias do grupo, propor uma pergunta e concluir com uma possibilidade de ação.')+'</aside>'+p('Revisão: As informações e fontes foram conferidas? Os slides favorecem a conversa e podem ser lidos no local de apresentação?')
 
+def personalize_material():
+    import personalize_material as pm
+    def escolha(nome,rotulo,opcoes,valor=None):
+        return '<label for="pm-'+nome+'">'+E(rotulo)+'<select id="pm-'+nome+'">'+''.join('<option value="'+E(v)+'"'+(' selected' if v==valor else '')+'>'+E(t)+'</option>' for v,t in opcoes)+'</select></label>'
+    def selecao(nome,rotulo,opcoes,valor=None):return escolha(nome,rotulo,[(v,v) for v in opcoes],valor)
+    def campo(nome,rotulo,valor='',obrigatorio=False):
+        return '<label for="pm-'+nome+'">'+E(rotulo)+'<textarea id="pm-'+nome+'" maxlength="1500"'+(' required' if obrigatorio else '')+'>'+E(valor)+'</textarea></label>'
+    def marca(nome,rotulo,checked=False):return '<label class="check"><input type="checkbox" id="pm-'+nome+'"'+(' checked' if checked else '')+'> '+E(rotulo)+'</label>'
+    corpo=p('Escolha um material por vez. Comece pela categoria, selecione o tipo e ajuste os detalhes; a prévia do prompt acompanha suas escolhas.')
+    corpo+='<noscript>'+p('Ative o JavaScript para usar as escolhas progressivas. Sem JavaScript, copie o prompt inicial abaixo e edite-o manualmente antes de enviá-lo à IA.')+'</noscript>'
+    corpo+='<form id="pm-form" class="formulario" aria-label="Personalize seu material">'
+    g=selecao('publico','Público',list(pm.FAIXAS),'Infância')+selecao('faixa','Faixa etária',pm.FAIXAS['Infância'],pm.INICIAL['faixa'])
+    g+=escolha('participantes','Quantidade de participantes',[(str(n),str(n)) for n in range(5,21)],'12')+selecao('tema','Tema',pm.TEMAS,pm.TEMAS[0])
+    g+='<div id="pm-tema-extra-grupo" hidden>'+campo('tema-extra','Qual é o tema?',obrigatorio=True)+'</div>'
+    g+=campo('objetivo','Objetivo pedagógico',pm.INICIAL['objetivo'],True)+selecao('momento','Momento de utilização',pm.MOMENTOS,pm.INICIAL['momento'])
+    corpo+=detalhe('1. Público e finalidade','<div class="form-grid">'+g+'</div>','pm-grupo').replace('<details ','<details open ',1)
+    g=escolha('categoria','Categoria do material',[(v['id'],v['titulo']) for v in pm.CATEGORIAS],'historia')+escolha('tipo','Tipo de material',[(v['id'],v['titulo']) for v in pm.CATEGORIAS[0]['tipos']],'linear')
+    g='<div class="form-grid">'+g+'</div>'
+    for categoria in pm.CATEGORIAS:
+        for tipo in categoria['tipos']:
+            ativo=tipo['id']=='linear'
+            g+='<fieldset id="pm-detalhes-'+tipo['id']+'"'+('' if ativo else ' hidden disabled')+'><legend>Detalhes — '+E(tipo['titulo'])+'</legend><div class="form-grid">'
+            for c in tipo['campos']:
+                id='pm-'+tipo['id']+'-'+c['nome']
+                if c['tipo']=='checkbox':g+='<label class="check"><input id="'+id+'" type="checkbox"'+(' checked' if c['valor'] else '')+('' if ativo else ' disabled')+'> '+E(c['rotulo'])+'</label>'
+                else:g+='<label for="'+id+'">'+E(c['rotulo'])+'<input id="'+id+'" type="'+c['tipo']+'" value="'+E(c['valor'])+'"'+(' min="'+str(c['min'])+'" max="'+str(c['max'])+'" step="1" required' if c['tipo']=='number' else ' maxlength="1000"')+('' if ativo else ' disabled')+'></label>'
+            if not tipo['campos']:g+=p('A estrutura deste material será detalhada no prompt, conforme o público e o objetivo.')
+            g+='</div></fieldset>'
+    corpo+=detalhe('2. Material e detalhes',''+g,'pm-grupo').replace('<details ','<details open ',1)
+    g=selecao('estilo','Estilo único',pm.ESTILOS,pm.ESTILOS[0])+selecao('paleta','Paleta',pm.PALETAS,pm.PALETAS[0])+selecao('formato','Formato',pm.FORMATOS,pm.FORMATOS[0])+selecao('cenario','Cenário',pm.CENARIOS,pm.CENARIOS[0])
+    g+='<div id="pm-cenario-extra-grupo" hidden>'+campo('cenario-extra','Descreva o cenário',obrigatorio=True)+'</div>'
+    g+=campo('personagens','Personagens e características visuais (opcional)')+campo('elementos','Elementos desejados (opcional)')+campo('evitar','Evitar na composição (opcional)')
+    corpo+=detalhe('3. Aparência e continuidade visual','<div class="form-grid">'+g+'</div><p id="pm-formato-nota"></p>'+marca('continuidade','Preservar personagens, cenários e objetos entre imagens',True),'pm-grupo')
+    g=''.join(marca('acesso-'+str(i),v) for i,v in enumerate(pm.ACESSIBILIDADE))
+    g+='<div id="pm-silencio-grupo" hidden>'+marca('silencio','Alternativa silenciosa para a história sonorizada')+'</div>'+campo('acesso-extra','Outras necessidades de participação (opcional; sem diagnósticos)')
+    corpo+=detalhe('4. Participação e acessibilidade',g+p('Bom contraste, texto legível e participação voluntária fazem parte de todas as propostas.'),'pm-grupo')
+    g=escolha('conteudo','Modo de conteúdo',[('autoral','Criação autoral'),('literal','Citações literais de obra anexada')],'autoral')+campo('referencias','Referências bibliográficas e localização (opcional)')
+    g+=marca('anexo-plano','Vou anexar o planejamento')+marca('anexo-imagem','Vou anexar uma imagem de referência')+marca('anexo-logo','Vou anexar uma logo original')
+    g+='<p id="pm-fonte-nota"></p><div id="pm-livro-link" hidden>'+atalho_modelo('materiais/referencias/o-evangelho-segundo-o-espiritismo.pdf','Abrir O Evangelho segundo o Espiritismo em PDF (abre em nova aba)')+'</div>'
+    corpo+=detalhe('5. Referências e anexos',g+p('Anexe os arquivos diretamente na conversa com a IA. Marcar uma opção não envia nem verifica arquivos.'),'pm-grupo')
+    corpo+=detalhe('6. Revisão e prévia',campo('observacoes','Observações adicionais (opcional)')+p('Revise a prévia abaixo, copie o prompt e anexe as referências na ferramenta escolhida. A geração de arquivos depende dos recursos disponíveis nela.'),'pm-grupo')
+    corpo+='</form><p id="pm-aviso" role="status" aria-live="polite"></p>'
+    corpo+=prompt('pm-prompt',pm.prompt_inicial(),'Prompt personalizado — Seu material',ferramenta='ChatGPT',ferramentas_extras=('Gemini','Claude','Grok','Canva'))
+    corpo+=p('As escolhas ficam somente em memória neste navegador; nada é enviado ou armazenado pelo formulário.')
+    corpo+='<script type="application/json" id="pm-config">'+json.dumps(pm.CONFIG,ensure_ascii=False).replace('<','\\u003c')+'</script>'
+    return detalhe('Personalize seu material',corpo,'personalize-material')
+
+def personalizar_publico_modulo5(html_recurso,id,participantes=False):
+    from publicos_modulo5 import FAIXAS,FAIXA_INICIAL,ORIENTACOES,PRIMEIRA_INFANCIA,COMUM,NOTA,base_sem_publico,contexto_inicial
+    padrao=r'(<pre class="prompt" id="'+re.escape(id)+r'">)(.*?)(</pre>)'
+    encontrado=re.search(padrao,html_recurso,re.S)
+    if not encontrado:raise ValueError('Prompt não encontrado: '+id)
+    base=base_sem_publico(html.unescape(encontrado.group(2)))
+    dados={'base':base,'faixas':FAIXAS,'orientacoes':ORIENTACOES,'primeiraInfancia':PRIMEIRA_INFANCIA,'comum':COMUM}
+    opcoes=''.join('<option value="'+E(faixa)+'"'+(' selected' if faixa==FAIXA_INICIAL else '')+'>'+E(faixa)+'</option>' for faixa in FAIXAS['Infância'])
+    formulario='<form class="formulario" id="'+id+'-publico-form" data-publico-atividade="'+id+'" aria-labelledby="'+id+'-publico-titulo"><h4 id="'+id+'-publico-titulo">Escolha o público da atividade</h4><div class="form-grid"><label for="'+id+'-publico">Público<select id="'+id+'-publico"><option value="Infância">Infância</option><option value="Juventude">Juventude</option><option value="Pais">Pais</option></select></label><label for="'+id+'-faixa">Faixa etária<select id="'+id+'-faixa">'+opcoes+'</select></label></div>'+p('As escolhas atualizam apenas este prompt no navegador. Nada é enviado ou armazenado.')+'</form>'
+    if participantes:
+        quantidades=''.join('<option value="'+str(n)+'"'+(' selected' if n==12 else '')+'>'+str(n)+'</option>' for n in range(5,21))
+        campo='<label for="'+id+'-participantes">Quantidade de participantes<select id="'+id+'-participantes">'+quantidades+'</select></label>'
+        formulario=formulario.replace('</div>',campo+'</div>',1)
+    formulario+='<noscript>'+p('Sem JavaScript, copie o texto inicial e edite manualmente o público, a faixa etária'+(', a quantidade de participantes (de 5 a 20)' if participantes else '')+' e as orientações de adequação antes de enviá-lo à IA.')+'</noscript>'
+    formulario+=p(NOTA)+'<script type="application/json" id="'+id+'-publico-dados">'+json.dumps(dados,ensure_ascii=False).replace('<','\\u003c')+'</script>'
+    return html_recurso[:encontrado.start()]+formulario+encontrado.group(1)+E(contexto_inicial(base))+encontrado.group(3)+html_recurso[encontrado.end():]
+
+def recursos_criativos_modulo5():
+    from recursos_criativos_modulo5 import RECURSOS
+    cards=''
+    for recurso in RECURSOS:
+        corpo=p('Finalidade: '+recurso['finalidade'])
+        corpo+=p('Materiais: '+recurso['materiais'])+p('Tempo: '+recurso['tempo'])
+        corpo+=p('Ferramenta principal: ChatGPT. Alternativas: Gemini ou Claude.')
+        corpo+='<h4>Como preparar e aplicar</h4>'+lista(recurso['passos'],True)
+        if recurso.get('locais'):
+            corpo+='<div class="tabela-rolagem"><table><caption>Locais de descoberta — associações pedagógicas</caption><thead><tr><th scope="col">Coordenada</th><th scope="col">Paisagem</th><th scope="col">Virtude</th></tr></thead><tbody>'+''.join('<tr>'+''.join('<td>'+E(celula)+'</td>' for celula in linha)+'</tr>' for linha in recurso['locais'])+'</tbody></table></div>'
+        comando=prompt('m5-'+recurso['id'],recurso['prompt'],recurso['titulo'],ferramenta='ChatGPT',ferramentas_extras=('Gemini','Claude'))
+        if recurso.get('pdf'):
+            comando=comando.replace('</div></div>',atalho_modelo(recurso['pdf'],'Abrir O Evangelho segundo o Espiritismo em PDF (abre em nova aba)')+'</div></div>',1)
+        corpo+=comando
+        corpo+='<aside class="exemplo"><strong>Exemplo autoral de aplicação</strong>'+p(recurso['exemplo'])+'</aside>'
+        corpo+='<p class="orientacao-recurso"><strong>Adaptação:</strong> '+E(recurso['adaptacao'])+'</p>'
+        corpo+='<p class="orientacao-recurso revisao-recurso"><strong>Revisão:</strong> '+E(recurso['revisao'])+'</p>'
+        cards+=detalhe(recurso['titulo'],personalizar_publico_modulo5(corpo,'m5-'+recurso['id'],participantes=recurso.get('participantes',False)),'recurso-criativo')
+    return cards
+
 def recurso_html(r,prefix='r'):
     if prefix=='m4':
         from planejamento_modulo4 import ATIVIDADES
-        if r['id'] in ATIVIDADES:return ATIVIDADES[r['id']]
+        if r['id'] in ATIVIDADES:
+            return ATIVIDADES[r['id']].replace('</div></div>',atalho_modelo()+'</div></div>',1)
     if prefix=='m5':
         from atividades_modulo5 import ATIVIDADES
-        if r['id'] in ATIVIDADES:return ATIVIDADES[r['id']]
+        if r['id'] in ATIVIDADES:
+            nomes=('Gemini','Canva') if r['id']=='cards' else ('Gemini','Claude')
+            extras=''.join(externo(nome,LINKS[nome],compacto=True) for nome in nomes)
+            corpo=ATIVIDADES[r['id']].replace('</div></div>',extras+'</div></div>',1)
+            return personalizar_publico_modulo5(corpo,'m5-'+r['id'])
     if r['id']=='carta' and prefix=='m5':
         from papel_carta import HTML
-        return HTML
+        extras=''.join(externo(nome,LINKS[nome],compacto=True) for nome in ('Gemini','Claude'))
+        return HTML.replace('ChatGPT</span></a></div>','ChatGPT</span></a>'+extras+'</div>',1)
     if r['id']=='imagem' and prefix=='m6':return ilustracao_personalizada()
     if r['id']=='personagem' and prefix=='m6':return personagem_personalizado()
     if r['id']=='cenario' and prefix=='m6':return cenario_personalizado()
@@ -325,7 +414,7 @@ def modulo(m,guia=False):
     body+='<section class="pratica"><h3>Atividade prática presencial</h3>'+lista(m['pratica'],True)+'</section>'
     if n==4:body+=detalhe('Etapas da Mediação Dialógica',p(c.CONCEITO_MEDIACAO)+''.join('<h4>'+E(t)+'</h4>'+p(s) for t,s in c.ETAPAS_MEDIACAO),'etapas-mediacao')
     from planejamento_modulo4 import PRINCIPAL
-    body+=prompt(base+'-principal',PRINCIPAL if n==4 and not guia else m['prompt'],'Prompt principal — '+m['titulo']+(' (Testando as opções)' if n==1 and not guia else ''),ferramenta='Gemini' if n==6 and not guia else None,ferramentas_extras=(('ChatGPT','Claude','Gemini') if n==1 else ('ChatGPT','Gemini','Claude')) if n in (1,4) and not guia else ('ChatGPT','Claude') if n==2 and not guia else ('Perplexity','NotebookLM') if n==3 and not guia else (),modelos=1 if n==4 and not guia else 0)
+    body+=prompt(base+'-principal',PRINCIPAL if n==4 and not guia else m['prompt'],'Prompt principal — '+m['titulo']+(' (Testando as opções)' if n==1 and not guia else ''),ferramenta='Gemini' if n==6 and not guia else None,ferramentas_extras=(('ChatGPT','Claude','Gemini') if n==1 else ('ChatGPT','Gemini','Claude')) if n in (1,4) and not guia else ('ChatGPT','Claude') if n==2 and not guia else ('Perplexity','NotebookLM') if n==3 and not guia else ('ChatGPT','Gemini','Claude','Grok','Canva') if n==5 and not guia else (),modelos=1 if n==4 and not guia else 0)
     if n==1 and guia:body+=quadro()
     if n==2:
         def prompt_m2(id,texto,titulo):return prompt(id,texto,titulo,ferramentas_extras=('ChatGPT','Claude') if not guia else (),modelos=1 if not guia and id==base+'-refinado' else 0)
@@ -347,7 +436,10 @@ def modulo(m,guia=False):
     complementares=''
     if m['recursos'] and (guia or n!=2):
         recursos=[r for r in c.RECURSOS if r['id'] in m['recursos'] and (guia or n!=6 or r['id']!='editar') and (guia or n!=5 or r['id']!='carta-juvenil')]
-        tutoriais=''.join(detalhe('Análise crítica do planejamento elaborado' if base=='m4' and r['id']=='revisao' else 'Perguntas que abrem diálogo e interação do grupo' if base=='m4' and r['id']=='perguntas' else 'Papel de carta A4' if base=='m5' and r['id']=='carta' else 'História em quadrinhos' if base=='m6' and r['id']=='quadrinhos' else 'Apresentação em slides' if base=='m6' and r['id']=='slides' else r['titulo'],recurso_html(r,base)) for r in recursos)
+        tutoriais=''
+        for r in recursos:
+            tutoriais+=detalhe('Análise crítica do planejamento elaborado' if base=='m4' and r['id']=='revisao' else 'Perguntas que abrem diálogo e interação do grupo' if base=='m4' and r['id']=='perguntas' else 'Papel de carta A4' if base=='m5' and r['id']=='carta' else 'História em quadrinhos' if base=='m6' and r['id']=='quadrinhos' else 'Apresentação em slides' if base=='m6' and r['id']=='slides' else r['titulo'],recurso_html(r,base))
+            if base=='m5' and r['id']=='historia':tutoriais+=recursos_criativos_modulo5()
         if n==2:tutoriais=visual()+tutoriais
         complementares=detalhe('Tutoriais e prompts complementares por finalidade',tutoriais)
     if n==6 and not guia:
@@ -356,6 +448,7 @@ def modulo(m,guia=False):
         body+=atividade
     else:
         body+=(exemplo_revisao if n!=4 else '')+complementares
+        if n==5 and not guia:body+=personalize_material()
     body+='<aside class="atencao"><strong>Se houver limitação técnica</strong>'+p(m['alternativa'])+'</aside><p class="orientacao-recurso sintese-aprendizado"><strong>Síntese:</strong> '+E(m['sintese'])+'</p>'+detalhe('Orientação exclusiva ao facilitador — distribuição do tempo',p(m['facilitador']),'facilitador')
     return f'<div class="modulo-grupo'+(' etapa' if not guia else '')+f'" id="{"guia" if guia else "modulo"}-{n}"'+(' data-etapa' if not guia else '')+'><section class="panel'+(' tutorial' if guia else '')+'">'+body+'</section>'+continuar_trilha(n,base)+'</div>'
 def cronograma():
@@ -385,10 +478,10 @@ def oficina():
     for m in c.MODULOS:
         if m['n']==5:
             nav+='<a href="#intervalo">Intervalo • 15 min</a>'
-            sections+='<section class="panel etapa" id="intervalo" data-etapa><p class="tag">Pausa • 15 min</p><h2 tabindex="-1">Intervalo</h2>'+p('Descanse por 15 minutos. Salve seu planejamento no local escolhido e organize o retorno. Ao voltar, o roteiro revisado orientará a criação de um recurso pedagógico.')+f'<img class="imagem-intervalo" src="{E(c.IMAGEM_INTERVALO["caminho"])}" alt="{E(c.IMAGEM_INTERVALO["descricao"])}" width="{c.IMAGEM_INTERVALO["largura"]}" height="{c.IMAGEM_INTERVALO["altura"]}" decoding="async">'+'</section>'
+            sections+='<section class="panel etapa" id="intervalo" data-etapa><p class="tag">Pausa • 15 min</p><h2 tabindex="-1">Intervalo</h2>'+p('Antes da pausa, salve seu planejamento para retomá-lo depois. Aproveite os 15 minutos para descansar. Na volta, você usará o roteiro revisado como base para criar um recurso pedagógico para o encontro.')+f'<img class="imagem-intervalo" src="{E(c.IMAGEM_INTERVALO["caminho"])}" alt="{E(c.IMAGEM_INTERVALO["descricao"])}" width="{c.IMAGEM_INTERVALO["largura"]}" height="{c.IMAGEM_INTERVALO["altura"]}" decoding="async">'+'</section>'
         nav+=f'<a href="#modulo-{m["n"]}">{m["n"]:02}. {E(m["titulo"])} • {m["tempo"]} min</a>'
         sections+=modulo(m)
-    body='<h1>Oficina interativa</h1><p class="lede">Três horas para conhecer, pesquisar, planejar e criar com responsabilidade.</p>'+cronograma()+'<div class="toolbar"><button type="button" data-fullscreen>Modo de apresentação</button><button type="button" id="orientacoes" aria-pressed="false">Mostrar orientações do facilitador</button><button type="button" data-print>Imprimir conteúdo</button></div><nav class="etapas-nav" aria-label="Etapas da oficina">'+nav+'</nav><div class="progresso-oficina"><label for="prog">Percurso presencial <span id="pos">1 / 9</span></label><progress id="prog" max="9" value="1"></progress></div>'+sections+'<nav class="toolbar" aria-label="Anterior e próxima etapa"><a class="btn" id="anterior" href="#modulo-1">Anterior</a><a class="btn" id="proxima" href="#modulo-2">Próxima</a></nav>'+continuar_aprendendo()+fontes()
+    body='<h1>Oficina interativa</h1><p class="lede">Três horas para conhecer, pesquisar, planejar e criar com responsabilidade.</p>'+cronograma()+'<div class="toolbar"><button type="button" data-fullscreen>Modo de apresentação</button><button type="button" id="orientacoes" aria-pressed="false">Mostrar orientações do facilitador</button><button type="button" data-print>Imprimir conteúdo</button></div><nav class="etapas-nav" aria-label="Etapas da oficina">'+nav+'</nav><div class="progresso-oficina"><label for="prog">Percurso presencial <span id="pos">1 / 9</span></label><progress id="prog" max="9" value="1"></progress></div>'+sections+'<nav class="toolbar" aria-label="Anterior e próxima etapa"><a class="btn" id="anterior" href="#modulo-1">Anterior</a><a class="btn" id="proxima" href="#modulo-2">Próxima</a></nav>'
     return shell('oficina.html','Oficina interativa',body,'Roteiro presencial de 180 minutos com oito módulos e intervalo de 15 minutos.')
 def galeria():
     card='<div class="card-exemplo"><strong>Antes de ajudar</strong><p>Pergunte como a pessoa gostaria de receber ajuda.</p><p>O que você pode ouvir antes de agir?</p><small>Mensagem autoral • exemplo educativo</small></div>'

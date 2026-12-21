@@ -257,26 +257,27 @@
       "n": 5,
       "titulo": "Criação de recursos pedagógicos",
       "tempo": 25,
-      "objetivo": "Criar e revisar um recurso que cumpra uma finalidade do planejamento; conhecer alternativas para outras necessidades.",
-      "conceito": "Histórias, narrativas, contos, dinâmicas, brincadeiras, jogos, atividades, perguntas, cards e papéis de carta devem servir ao objetivo do encontro. Escolha apenas uma família de recurso na prática presencial. Adaptações por faixa etária e acessibilidade devem considerar o grupo e a barreira real, sem rótulos.",
+      "objetivo": "Criar e revisar um material pedagógico alinhado ao planejamento e adequado ao público escolhido: Infância, Juventude ou Pais.",
+      "conceito": "Livros com caminhos diferentes, jogos cooperativos, histórias com sons, dinâmicas, atividades, cards e papéis de carta podem apoiar a escuta, a reflexão e a expressão do grupo. Escolha um recurso ligado a uma etapa e ao objetivo do planejamento. Adapte linguagem, situações, complexidade, apresentação visual e formas de participação ao público e às necessidades de acessibilidade. Na prática presencial, desenvolva apenas uma proposta; as demais ficam para exploração posterior.",
       "ferramentas": [
         "ChatGPT",
         "Gemini",
         "Claude",
+        "Grok",
         "Canva"
       ],
-      "demo": "Mostre a ligação entre uma etapa do roteiro e um recurso. Compare um card que apenas decora com um card que apresenta um dilema. No papel de carta, destaque espaço de escrita, linhas montadas no editor e inserção do logo original sem redesenho.",
+      "demo": "Mostre como escolher um recurso a partir do objetivo e de uma etapa do planejamento: um livro com escolhas para problematizar, um jogo cooperativo para dialogar ou uma história com sons para expressão coletiva. Demonstre uma dessas propostas e como ajustar o público no prompt. Para Pais, use situações de convivência familiar e linguagem adulta. Confira o conteúdo antes de solicitar PDF, PNG ou ambos; depois revise a legibilidade e as condições de aplicação.",
       "pratica": [
-        "Escolha uma etapa do planejamento e um recurso: história, dinâmica, jogo, card, papel de carta ou atividade.",
-        "Abra o prompt correspondente, ajuste os campos e acrescente o objetivo do encontro.",
-        "Produza o texto ou a especificação; revise em dupla antes de diagramar.",
-        "Verifique adequação etária, inclusão, tempo e materiais; compartilhe uma decisão de revisão."
+        "Escolha uma etapa e um objetivo do planejamento. Defina o público — Infância, Juventude ou Pais — e um único recurso para desenvolver.",
+        "Abra o tutorial escolhido. Ajuste o público e a faixa etária, quando aplicável, nos campos disponíveis ou diretamente no prompt; confira o tema e o objetivo.",
+        "Solicite o conteúdo e revise-o em dupla. Quando a IA perguntar, escolha PDF, PNG ou ambos conforme o uso pretendido; confira os arquivos gerados.",
+        "Verifique linguagem, acessibilidade, participação, tempo e materiais. Confira na obra original qualquer conteúdo doutrinário utilizado e compartilhe uma decisão de revisão."
       ],
       "prompt": "Crie seis cards sobre ajuda respeitosa para 12 crianças de 7 a 9 anos: duas situações, duas perguntas abertas e duas mensagens autorais. Cada card deve ter título curto e até 25 palavras. Informe como usá-los em uma roda de 10 minutos e uma alternativa oral ou ampliada. Não atribua frases a autores nem inclua dados pessoais. Escreva em português do Brasil.",
       "exemplo": "Card autoral: “Antes de ajudar” / “Pergunte como a pessoa gostaria de receber ajuda” / “O que você pode ouvir antes de agir?”. Pode ser usado na problematização ou na síntese.",
       "revisao": "O recurso cumpre o objetivo? Tem instruções suficientes? Cabe no tempo? Evita constrangimento, competição eliminatória e citações inventadas?",
-      "alternativa": "Use apenas texto ou desenho manual se a geração visual falhar. Para papel de carta, monte pauta e decoração simples em um editor gratuito.",
-      "sintese": "A qualidade pedagógica está na finalidade e na mediação, não na quantidade de efeitos.",
+      "alternativa": "Se a IA ou a geração de arquivos estiver indisponível, use o texto revisado e prepare o material manualmente ou em um editor acessível ao grupo. Desenhe o percurso do jogo, organize as páginas da história ou monte as linhas do papel de carta. Na paisagem sonora, use a narração e sons suaves feitos com objetos seguros, ou a versão silenciosa com acompanhamento visual. Se receber HTML, salve-o, abra no navegador e use Imprimir para salvar em PDF. Confira a legibilidade e os materiais antes do encontro.",
+      "sintese": "Um material pedagógico ganha sentido quando atende ao objetivo do encontro, acolhe o público e favorece a escuta, o diálogo e a participação com mediação do educador.",
       "facilitador": "4 min de demonstração; 3 min de escolha; 12 min de produção; 4 min de revisão; 2 min de compartilhamento.",
       "recursos": [
         "historia",
@@ -588,7 +589,7 @@
     {
       "id": "inclusao",
       "categoria": "Atividades",
-      "titulo": "Adaptar sem rotular",
+      "titulo": "Adaptar à acessibilidade e inclusão",
       "prompt": "Escreva em português do Brasil. Contexto: evangelização espírita de 12 crianças de 7 a 9 anos; tema caridade no cotidiano; objetivo reconhecer atitudes de auxílio sem humilhar ninguém. Adapte uma atividade de cartões de situações de caridade, para 12 crianças de 7 a 9 anos em 15 minutos. Considere necessidades de acesso descritas de forma funcional: leitura ampliada, linguagem simples, menor estímulo visual e respostas orais ou por apontamento. Apresente alternativas equivalentes e como perguntar ao participante o que o ajuda, sem solicitar diagnóstico ou dados pessoais. Não invente citações ou referências. Diferencie criação autoral de conteúdo doutrinário e sinalize o que exige conferência humana.",
       "exemplo": "Adaptação editorial: um cartão por vez; fonte ampliada; leitura oral; possibilidade de apontar uma imagem ou passar a vez; mesmo objetivo de reconhecer e explicar uma atitude de auxílio.",
       "passos": [

@@ -177,6 +177,10 @@ A atividade unificada e as opções do formulário ficam em `conteudos/papel_car
 
 ## Atividades do módulo 5
 
+O card **Personalize seu material**, após os tutoriais complementares da oficina, configura um material por vez em nove categorias e 24 tipos. Seu catálogo, limites, valores iniciais e instruções estão em `conteudos/personalize_material.py`; a renderização está em `scripts/gerar_site.py` e a atualização em `assets/js/interatividade.js`. Campos de outros tipos ficam ocultos, desativados e fora do prompt. As escolhas não são transmitidas nem armazenadas. Referências marcadas precisam ser anexadas diretamente à IA. O Mapa das Virtudes exige a obra legível e a exportação de qualquer material aguarda a escolha entre PDF, PNG ou ambos. Sem JavaScript, o texto inicial pode ser selecionado e editado manualmente.
+
+Os tutoriais criativos adicionais estão em `conteudos/recursos_criativos_modulo5.py`; o Mapa das Virtudes usa `conteudos/mapa_virtudes.py`. A adequação a Infância, Juventude e Pais está em `conteudos/publicos_modulo5.py`. No Mapa das Virtudes, a quantidade de participantes varia de 5 a 20 (padrão 12) e atualiza o prompt e a distribuição cooperativa dos núcleos. As escolhas são independentes e não são enviadas nem armazenadas. A atividade solicita uma edição legível de O Evangelho segundo o Espiritismo para conferir citações literais antes de gerar materiais; o site não contém citações pré-selecionadas desse jogo nem anexa o livro automaticamente.
+
 As versões recuperadas das sete atividades complementares da oficina estão em `conteudos/atividades_modulo5.py`. Edite essa fonte para atualizar textos, prompts e controles do módulo 5; as fontes compartilhadas do guia e do laboratório permanecem em `conteudos/programa.py`. Regenere e valide os HTMLs após alterações.
 
 ## Planejamento do módulo 4
