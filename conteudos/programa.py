@@ -108,6 +108,8 @@ CHECKLIST_PLANEJAMENTO = [
  'Revisei o planejamento e os conteúdos doutrinários antes de usar ou compartilhar; a decisão final permanece com o responsável pelo encontro.',
 ]
 
+IMAGEM_INTERVALO = {'caminho': 'assets/imagens/oficina-ia-inclusiva-aquarela.png', 'descricao': 'Aquarela de uma oficina de inteligência artificial: pessoas de diferentes idades, incluindo uma pessoa em cadeira de rodas, conversam e colaboram em mesas com computadores e materiais de estudo.', 'largura': 2172, 'altura': 724}
+
 CONCEITO_MEDIACAO = 'A mediação dialógica é uma prática educativa em que o conhecimento é construído por meio do diálogo, da escuta e da reflexão conjunta. O educador acolhe os saberes e as experiências do grupo, propõe perguntas e situações e orienta a elaboração de novas compreensões. Na Evangelização Espírita, esse processo articula as vivências dos participantes ao Evangelho e à Doutrina Espírita, favorecendo sua aplicação no cotidiano.'
 
 ETAPAS_MEDIACAO = [

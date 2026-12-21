@@ -179,3 +179,5 @@ li>.plataforma-link{margin:6px 8px 6px 0}
 #m4-principal,#g4-principal,#personalizado,#m4-perguntas{text-align:justify}
 
 .revisao-planejamento li,.revisao-planejamento .checklist label,.revisao-planejamento .checklist p{text-align:justify}
+
+.imagem-intervalo{display:block;width:100%;height:auto;margin:24px 0 0;border-radius:14px}

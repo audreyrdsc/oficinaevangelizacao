@@ -385,7 +385,7 @@ def oficina():
     for m in c.MODULOS:
         if m['n']==5:
             nav+='<a href="#intervalo">Intervalo • 15 min</a>'
-            sections+='<section class="panel etapa" id="intervalo" data-etapa><p class="tag">Pausa • 15 min</p><h2 tabindex="-1">Intervalo</h2>'+p('Descanse por 15 minutos. Salve seu planejamento no local escolhido e organize o retorno. Ao voltar, o roteiro revisado orientará a criação de um recurso pedagógico.')+'</section>'
+            sections+='<section class="panel etapa" id="intervalo" data-etapa><p class="tag">Pausa • 15 min</p><h2 tabindex="-1">Intervalo</h2>'+p('Descanse por 15 minutos. Salve seu planejamento no local escolhido e organize o retorno. Ao voltar, o roteiro revisado orientará a criação de um recurso pedagógico.')+f'<img class="imagem-intervalo" src="{E(c.IMAGEM_INTERVALO["caminho"])}" alt="{E(c.IMAGEM_INTERVALO["descricao"])}" width="{c.IMAGEM_INTERVALO["largura"]}" height="{c.IMAGEM_INTERVALO["altura"]}" decoding="async">'+'</section>'
         nav+=f'<a href="#modulo-{m["n"]}">{m["n"]:02}. {E(m["titulo"])} • {m["tempo"]} min</a>'
         sections+=modulo(m)
     body='<h1>Oficina interativa</h1><p class="lede">Três horas para conhecer, pesquisar, planejar e criar com responsabilidade.</p>'+cronograma()+'<div class="toolbar"><button type="button" data-fullscreen>Modo de apresentação</button><button type="button" id="orientacoes" aria-pressed="false">Mostrar orientações do facilitador</button><button type="button" data-print>Imprimir conteúdo</button></div><nav class="etapas-nav" aria-label="Etapas da oficina">'+nav+'</nav><div class="progresso-oficina"><label for="prog">Percurso presencial <span id="pos">1 / 9</span></label><progress id="prog" max="9" value="1"></progress></div>'+sections+'<nav class="toolbar" aria-label="Anterior e próxima etapa"><a class="btn" id="anterior" href="#modulo-1">Anterior</a><a class="btn" id="proxima" href="#modulo-2">Próxima</a></nav>'+continuar_aprendendo()+fontes()
@@ -432,6 +432,6 @@ def gerar():
     for name,fn in [('index.html',inicio),('oficina.html',oficina),('guia-pratico.html',guia),('exercicios-praticos.html',laboratorio),('referencias.html',pagina_referencias)]:
         (ROOT/name).write_text(fn(),encoding='utf-8')
     (ROOT/DOCUMENTOS['questao886']['pagina']).write_text(pagina_questao886(),encoding='utf-8')
-    (ROOT/'conteudos/programa.json').write_text(json.dumps({k:getattr(c,k) for k in ['FERRAMENTAS','MULTIMIDIA','CHECKLIST','MODULOS','RECURSOS','EXERCICIOS','TRILHAS','EXEMPLO_PLANO','ETAPAS_MEDIACAO','CONCEITO_MEDIACAO','REVISAO_PLANEJAMENTO','CHECKLIST_PLANEJAMENTO','PROJETO','PROJETO_CONFIG','HISTORICO_IA']},ensure_ascii=False,indent=2),encoding='utf-8')
+    (ROOT/'conteudos/programa.json').write_text(json.dumps({k:getattr(c,k) for k in ['FERRAMENTAS','MULTIMIDIA','CHECKLIST','MODULOS','RECURSOS','EXERCICIOS','TRILHAS','EXEMPLO_PLANO','ETAPAS_MEDIACAO','CONCEITO_MEDIACAO','REVISAO_PLANEJAMENTO','CHECKLIST_PLANEJAMENTO','IMAGEM_INTERVALO','PROJETO','PROJETO_CONFIG','HISTORICO_IA']},ensure_ascii=False,indent=2),encoding='utf-8')
     print('HTMLs gerados. Exercícios:',len(c.EXERCICIOS),'| prompts de recursos:',len(c.RECURSOS))
 if __name__=='__main__':gerar()
