@@ -222,6 +222,51 @@ const resultados=[];async function test(nome,fn){try{await fn();resultados.push(
   mudar('observacoes','<script>texto de teste</script>');assert.ok(p('prompt').textContent.includes('<script>texto de teste</script>'));
   assert.deepEqual(storage,{});
  });
+ await test('Ficha de personagem: cinco listas de 15 opções atualizam prompt e resumo',async()=>{
+  const t=setup('oficina.html'),form=t.get('personagem-form');
+  const card=t.doc.querySelector('.personagem-cartao');
+  assert.equal(t.get('personagem-cartao-titulo').textContent,'Características do personagem');
+  assert.equal(card.getAttribute('aria-labelledby'),'personagem-cartao-titulo');
+  assert.equal(card.querySelector('.personagem-avatar').getAttribute('aria-hidden'),'true');
+  assert.equal(card.querySelector('svg').getAttribute('focusable'),'false');
+  assert.equal(t.get('personagem-resumo-nome').parentElement.classList.contains('personagem-nome'),true);
+  assert.equal(card.querySelectorAll('dt').length,8);assert.equal(card.querySelectorAll('dd').length,8);
+  const iniciais={aparencia:'Menina negra, cabelo cacheado preso',roupas:'Camiseta amarela, jardineira verde e tênis branco',cores:'Amarelo, verde e branco',estilo:'Desenho infantil',poses:'Observar, oferecer ajuda e conversar'};
+  for(const nome of Object.keys(iniciais)){
+   const select=t.get('personagem-'+nome),opcoes=select.querySelectorAll('option');
+   assert.equal(select.tagName,'SELECT');assert.equal(opcoes.length,15);
+   assert.equal(new Set(opcoes.map(n=>n.value)).size,15);assert.equal(select.value,iniciais[nome]);
+   for(const opcao of opcoes){
+    select.value=opcao.value;form.emit('change');
+    assert.equal(t.get('personagem-resumo-'+nome).textContent,opcao.value);
+    assert.ok(t.get('m6-personagem').textContent.includes(opcao.value));
+   }
+  }
+  t.get('personagem-nome').value='Lia';t.get('personagem-idade').value='14 anos';t.get('personagem-detalhes').value='Óculos com armação azul';form.emit('input');
+  assert.match(t.get('m6-personagem').textContent,/Nome: Lia; Idade: 14 anos/);
+  assert.equal(t.get('personagem-resumo-detalhes').textContent,'Óculos com armação azul');
+  // Ao reabrir a página, o navegador pode restaurar escolhas depois da inicialização.
+  t.get('personagem-estilo').value='Aquarela suave';t.get('personagem-nome').value='Lucas';
+  t.event('pageshow',{persisted:true});
+  assert.equal(t.get('personagem-resumo-estilo').textContent,'Aquarela suave');
+  assert.equal(t.get('personagem-resumo-nome').textContent,'Lucas');
+  assert.match(t.get('m6-personagem').textContent,/Nome: Lucas/);
+  t.get('personagem-nome').value='Personagem fictícia com nome longo para conferir a atualização completa';
+  t.get('personagem-detalhes').value='';form.emit('input');
+  assert.equal(t.get('personagem-resumo-nome').textContent,t.get('personagem-nome').value);
+  assert.equal(t.get('personagem-resumo-detalhes').textContent,'Não informado');
+  await t.ctx.copiar('m6-personagem');assert.equal(t.clips.at(-1),t.get('m6-personagem').textContent);
+ });
+ await test('Slides: referência em opções Sim e Não atualiza o prompt',()=>{
+  const t=setup('oficina.html'),sim=t.get('apres-referencia'),nao=t.get('apres-referencia-nao'),form=t.get('apres-form');
+  assert.equal(sim.type,'radio');assert.equal(nao.type,'radio');assert.equal(sim.name,nao.name);
+  assert.equal(nao.checked,true);assert.equal(sim.checked,false);
+  assert.doesNotMatch(t.get('m6-apresentacao').textContent,/O usuário deseja anexar/);
+  sim.checked=true;nao.checked=false;form.emit('change');
+  assert.match(t.get('m6-apresentacao').textContent,/O usuário deseja anexar um arquivo de referência/);
+  sim.checked=false;nao.checked=true;form.emit('change');
+  assert.doesNotMatch(t.get('m6-apresentacao').textContent,/O usuário deseja anexar/);
+ });
  await test('Inicialização das páginas do projeto',()=>{for(const f of Object.keys(fixtures))setup(f);});
  await test('Logotipos: dica no foco, Escape e limites geométricos em telas estreitas',()=>{
   for(const largura of [320,360,768,1440]){
