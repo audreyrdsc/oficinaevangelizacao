@@ -239,13 +239,13 @@
         "Defina tema, público, conhecimentos prévios, objetivo, recursos e duração real do encontro.",
         "Confira a fonte doutrinária escolhida; mantenha pendências identificadas.",
         "Use o formulário para gerar um comando completo e envie à ferramenta externa.",
-        "Compare o roteiro com o modelo e o exemplo do guia.",
+        "Compare o roteiro com o modelo original e consulte a explicação das etapas da Mediação Dialógica.",
         "Em dupla, revise perguntas, participação, inclusão, soma dos tempos e fontes; decida e registre as alterações."
       ],
       "prompt": "Atue como assistente pedagógico da Evangelização Espírita. Elabore um roteiro didático-pedagógico segundo a Mediação Dialógica, tomando como referência o modelo Afetividade na Família, de 16/08/2025, quando anexado. Se não houver anexo, use somente a estrutura descrita abaixo e declare essa limitação.\nTema: Lei de justiça, amor e caridade. Subtema: Caridade no cotidiano. Público: 12 crianças de 7 a 9 anos. Participantes: 12. Características e conhecimentos prévios: Grupo com experiências variadas; perguntar como ajudam sem solicitar relatos íntimos. Duração: 60 minutos. Objetivo de aprendizagem: Reconhecer uma atitude de caridade e explicar como praticá-la sem humilhar alguém. Fundamentação a conferir: Allan Kardec, O Livro dos Espíritos, parte terceira, capítulo XI, questão 886; conferir no original. Recursos: Papel, lápis, cartões e cartolina; expressão oral ou por desenho. Data e facilitadores: a definir.\nPreserve esta sequência, sem substituí-la por um plano de aula genérico:\n1. MOMENTO INICIAL: acolhimento e sensibilização; objetivo, materiais e procedimentos.\n2. RESGATE: perguntas abertas para ouvir experiências e conhecimentos prévios; escuta ativa, sem impor respostas.\n3. PROBLEMATIZAÇÃO: situação significativa e diálogo antes da confecção de um recurso; pergunta inicial, exploração, ligação doutrinária e desafio reflexivo. Indique objetivo, materiais e passos.\n4. SISTEMATIZAÇÃO: organizar coletivamente o conhecimento à luz da fonte doutrinária, distinguindo a explicação do evangelizador de uma citação literal.\n5. SÍNTESE: expressão, registro e aplicação; pode conter dois momentos, como no modelo. Descreva objetivos, materiais, passos e indicadores observáveis.\n6. MOMENTO FINAL: agradecimentos e prece de encerramento, com participação acolhedora.\nDistribua o tempo total e confira a soma. Acrescente avaliação formativa e um encaminhamento de replanejamento. Use português do Brasil, alternativas inclusivas e perguntas que acolham diferentes respostas. Não obrigue relatos pessoais nem classifique a espiritualidade. Não invente referências nem reproduza textos protegidos. Diferencie claramente suas sugestões do conteúdo do documento original. Entregue uma proposta para revisão humana, com fontes pendentes sinalizadas.",
-      "exemplo": "O exemplo completo de 60 minutos abaixo é uma criação pedagógica do guia sobre caridade; não é transcrição do modelo de afetividade nem duração desta etapa da oficina.",
+      "exemplo": "O roteiro elaborado para o tema escolhido é uma proposta a revisar; use o modelo original como referência de estrutura e consulte a explicação das etapas da Mediação Dialógica.",
       "revisao": "Confira seis momentos e suas finalidades, pergunta inicial e desafio reflexivo, construção coletiva, objetivo observável, tempo total, materiais e todas as referências.",
-      "alternativa": "Sem anexo, o prompt descreve os seis momentos e declara que o original não foi enviado. Sem geração, adapte o exemplo do guia e revise em dupla.",
+      "alternativa": "Para usar o prompt principal, anexe o modelo original. Sem anexo, use o formulário Planejamento personalizado, que descreve a estrutura dos seis momentos. Sem acesso à IA, elabore o roteiro manualmente com apoio do modelo e da explicação das etapas e revise em dupla.",
       "sintese": "O evangelizador decide o roteiro final; a IA ajuda a organizar uma proposta que exige revisão pedagógica e doutrinária.",
       "facilitador": "5 min de leitura do modelo; 5 min de definição do encontro; 15 min de elaboração; 8 min de revisão em dupla; 2 min para salvar e organizar o retorno.",
       "recursos": [
@@ -524,7 +524,7 @@
     {
       "id": "perguntas",
       "categoria": "Mediação dialógica",
-      "titulo": "Perguntas que abrem diálogo",
+      "titulo": "Perguntas que abrem diálogo e interação do grupo",
       "prompt": "Escreva em português do Brasil. Contexto: evangelização espírita de 12 crianças de 7 a 9 anos; tema caridade no cotidiano; objetivo reconhecer atitudes de auxílio sem humilhar ninguém. Crie oito perguntas abertas sobre ajudar sem humilhar, para resgate, problematização e síntese. Para cada uma, indique intenção, possível pergunta de aprofundamento e cuidado com exposição pessoal. Não sugira resposta certa única. Não invente citações ou referências. Diferencie criação autoral de conteúdo doutrinário e sinalize o que exige conferência humana.",
       "exemplo": "Pergunta editorial: “Como podemos saber se uma ajuda é bem-vinda?” Aprofundamento: “O que muda se a pessoa disser que não precisa?”",
       "passos": [
@@ -2154,28 +2154,73 @@
   "EXEMPLO_PLANO": [
     [
       "Momento inicial — 5 min",
-      "Objetivo: acolher e perceber gestos de cuidado. Materiais: nenhum. Em roda, convide cada participante a dizer uma palavra gentil, fazer um gesto sem contato ou passar a vez. Pergunte como desejam participar. Não exija abraços."
+      "Atividade: Roda do Cuidado. Objetivo: acolher e perceber gestos de cuidado. Materiais: nenhum. Dê as boas-vindas e forme uma roda. Convide cada participante a dizer uma palavra gentil, fazer um gesto sem contato ou passar a vez. Pergunte como desejam participar. Não exija abraços. Ligação com o Espiritismo: converse brevemente sobre como a gentileza expressa a caridade e o amor ao próximo no cotidiano."
     ],
     [
       "Resgate — 8 min",
-      "Objetivo: ouvir ideias prévias. Pergunte: o que significa ajudar? É possível ajudar sem dar dinheiro? Anote diferentes respostas em cartolina, sem corrigir imediatamente nem solicitar relatos íntimos."
+      "Objetivo: ouvir ideias prévias. Materiais: cartolina e lápis. Pergunte: o que significa ajudar? De que maneiras podemos ajudar sem dar dinheiro? Acolha e registre as ideias; retome-as na sistematização para esclarecer dúvidas. Não solicite relatos íntimos."
     ],
     [
       "Problematização — 15 min",
-      "Objetivo: refletir sobre ajuda respeitosa. Materiais: três cartões fictícios e livros. Apresente Lucas com livros caídos e Ana com pressa. Pergunta inicial: o que Ana poderia fazer? Exploração: toda ajuda é desejada? Ligação doutrinária: como relacionar as escolhas à caridade estudada na questão 886? Desafio reflexivo: como oferecer ajuda se Lucas disser que prefere tentar sozinho? Ouça alternativas antes de propor um recurso."
+      "Objetivo: refletir sobre ajuda respeitosa. Atividade: O que podemos fazer? Materiais: três cartões preparados com situações fictícias, escritas e lidas em voz alta pelo facilitador: 1) Lucas deixa cair seus livros e Ana está com pressa; 2) uma criança erra em um jogo e outra ri dela; 3) uma criança diz algo que magoa um colega e depois pede desculpas. Passos: apresente um cartão por vez e ouça o grupo antes de propor qualquer atividade prática. Pergunta inicial: o que cada pessoa poderia fazer? Exploração: como descobrir se a ajuda é bem-vinda? Como podemos tratar alguém que errou? Ligação com a Doutrina Espírita: como essas escolhas se relacionam com as ideias de caridade trazidas pelo grupo e com o amor ao próximo? Desafio reflexivo: como Ana pode respeitar Lucas se ele preferir tentar sozinho? Após o diálogo, convide duplas a escolher uma situação e mostrar ou contar uma resposta respeitosa, sem contato físico obrigatório. A participação é voluntária."
     ],
     [
       "Sistematização — 10 min",
-      "Objetivo: organizar coletivamente as ideias. Materiais: questão 886 conferida, em edição autorizada. Leia a pergunta e a resposta na obra; relacione benevolência, indulgência e perdão às falas da turma. Diferencie a fonte da aplicação pedagógica. Retome e reorganize o registro inicial com o grupo."
+      "Objetivo: organizar coletivamente as ideias à luz da questão 886. Materiais: trecho de O Livro dos Espíritos e registro inicial do grupo. Leia a pergunta e a resposta da questão 886. Explique em linguagem acessível: benevolência é querer e procurar fazer o bem a todos; indulgência é compreender as imperfeições dos outros, sem humilhar quem erra; perdão é não alimentar rancor nem desejar vingança por uma ofensa. Perdoar não obriga a aceitar novas agressões: é possível buscar proteção e ajuda de um adulto de confiança. Retome os cartões e pergunte como essas ideias podem orientar as escolhas das personagens. Diferencie o texto da obra das explicações e situações criadas para a atividade. Reorganize o registro inicial com o grupo e esclareça dúvidas."
     ],
     [
       "Síntese — 17 min",
-      "Objetivo: expressar e aplicar. Momento 1, 10 min: cada pessoa desenha ou escreve em um cartão uma ação possível; pode ditá-la ou apontar uma opção. Momento 2, 7 min: monte mural coletivo e convide explicações voluntárias. Indicador: identifica uma atitude de auxílio e explica como respeita o outro. Não avalie qualidade do desenho ou espiritualidade."
+      "Momento 1 — 10 min. Objetivo: aplicar o que foi discutido a uma atitude possível no cotidiano. Materiais: cartões em branco e lápis. Passos: convide cada criança a desenhar ou escrever uma ação de cuidado, compreensão diante de um erro ou perdão; ela também pode ditar sua ideia ou apontar uma opção apresentada pelo facilitador. Peça que indique como essa ação respeita a outra pessoa. Momento 2 — 7 min. Objetivo: reunir e compartilhar as aprendizagens. Materiais: cartões produzidos, cartolina e cola ou fita adesiva. Passos: monte com o grupo um mural e convide explicações voluntárias; acolha também a participação por apontamento ou com apoio do facilitador. Retome o que as ações mostram sobre a caridade. Indicador: reconhece uma atitude de caridade e explica ou indica como ela respeita o outro. Não avalie a qualidade do desenho ou a espiritualidade."
     ],
     [
       "Momento final — 5 min",
-      "Retome uma ideia e agradeça as diferentes contribuições. Convide à prece de encerramento de modo acolhedor. Avaliação do evangelizador: registrar apenas observações agregadas, como dificuldades em explicar escolhas, e planejar retomada com situações mais concretas. Total: 60 minutos."
+      "Retome uma ideia e agradeça as diferentes contribuições. Convide à prece de encerramento de modo acolhedor, com participação voluntária; quem preferir pode acompanhar em silêncio. Avaliação do evangelizador: registrar apenas observações agregadas, como dificuldades em explicar escolhas, e planejar retomada com situações mais concretas. Total: 60 minutos."
     ]
+  ],
+  "ETAPAS_MEDIACAO": [
+    [
+      "Momento inicial",
+      "É o acolhimento e a preparação do grupo para o encontro. Abrange boas-vindas, integração e sensibilização para o tema. Faça uma atividade breve, como uma roda de conversa, um gesto ou uma dinâmica, respeitando as formas de participação de cada pessoa."
+    ],
+    [
+      "Resgate",
+      "É a escuta do que o grupo já sabe, pensa e vivencia sobre o tema. Abrange ideias, dúvidas e experiências prévias. Faça perguntas abertas, acolha diferentes respostas e registre o que surgir, sem exigir relatos pessoais."
+    ],
+    [
+      "Problematização",
+      "É o momento de provocar reflexão e ampliar as ideias iniciais. Abrange situações, desafios e perguntas que mobilizam o diálogo. Apresente uma situação significativa, explore diferentes escolhas e suas consequências e relacione a discussão ao Evangelho e à Doutrina Espírita, antes de iniciar uma confecção ou atividade prática."
+    ],
+    [
+      "Sistematização",
+      "É a organização do conhecimento construído no diálogo. Abrange leitura, reflexão e esclarecimento das ideias à luz do Evangelho e da Doutrina Espírita. Consulte uma fonte pertinente, retome as contribuições do grupo e organize com ele os principais aprendizados."
+    ],
+    [
+      "Síntese",
+      "É a expressão e a aplicação do que foi aprendido. Abrange produção, registro e compartilhamento, em um ou mais momentos. Proponha desenho, escrita, dramatização, colagem ou outra atividade em que o grupo mostre o que compreendeu e como pode aplicar no cotidiano."
+    ],
+    [
+      "Momento final",
+      "É o encerramento acolhedor do encontro. Abrange a retomada de uma ideia central, os agradecimentos e a prece. Valorize as contribuições do grupo e convide à prece com participação voluntária."
+    ]
+  ],
+  "CONCEITO_MEDIACAO": "A mediação dialógica é uma prática educativa em que o conhecimento é construído por meio do diálogo, da escuta e da reflexão conjunta. O educador acolhe os saberes e as experiências do grupo, propõe perguntas e situações e orienta a elaboração de novas compreensões. Na Evangelização Espírita, esse processo articula as vivências dos participantes ao Evangelho e à Doutrina Espírita, favorecendo sua aplicação no cotidiano.",
+  "REVISAO_PLANEJAMENTO": [
+    "As perguntas são abertas, acolhem diferentes experiências e permitem participar sem expor situações pessoais?",
+    "Há diálogo antes da confecção ou atividade prática? A sistematização retoma as ideias do grupo e as relaciona à fonte estudada?",
+    "A síntese permite mostrar o que foi compreendido e como aplicar no cotidiano? As seis etapas cabem no tempo disponível?",
+    "Observe se os participantes reconhecem uma atitude relacionada ao tema e explicam sua escolha. Aceite respostas por fala, escrita, desenho ou apontamento, com apoio quando necessário.",
+    "Registre observações reais sobre o grupo, sem identificar participantes: o que compreenderam, quais dúvidas apareceram e o que precisa ser retomado. Não faça diagnósticos nem classifique a evolução espiritual.",
+    "Use essas observações para ajustar perguntas, atividades, recursos e tempos do próximo encontro."
+  ],
+  "CHECKLIST_PLANEJAMENTO": [
+    "Conferi as afirmações doutrinárias nas obras de referência e registrei onde encontrá-las (obra, capítulo, questão ou página, conforme o caso).",
+    "Identifiquei citações, resumos, criações autorais e sugestões da IA, sem apresentar conteúdo gerado como trecho de uma obra.",
+    "Removi dos dados enviados à IA nomes, imagens, vozes e outros elementos que permitam identificar participantes, inclusive em relatos pessoais.",
+    "Conferi os créditos e as condições de uso e compartilhamento dos materiais, considerando as autorizações já registradas no projeto.",
+    "Revisei a linguagem e possíveis preconceitos; adaptei as atividades à faixa etária e às necessidades de participação e acessibilidade do grupo.",
+    "Verifiquei se o roteiro favorece diálogo e participação voluntária, sem constranger, rotular ou exigir relatos pessoais.",
+    "Conferi a soma dos tempos, preparei os materiais e testei os recursos que serão usados, incluindo legibilidade, áudio e impressão, quando aplicáveis.",
+    "Revisei o planejamento e os conteúdos doutrinários antes de usar ou compartilhar; a decisão final permanece com o responsável pelo encontro."
   ],
   "PROJETO": {
     "titulo": "Meu encontro de evangelização com apoio da Inteligência Artificial",

@@ -173,3 +173,9 @@ li>.plataforma-link{margin:6px 8px 6px 0}
 .comparar-ferramentas .btn:hover { background: #104a75; color: #fff; }
 
 .acoes-prompt>button.acao-trecho{display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;min-height:44px;padding:9px;margin:0;border:1px solid #a7b9d2;border-radius:10px;background:#fff;color:#263b5b;box-shadow:none}.acoes-prompt>button.acao-trecho:hover{background:#eef3fa;border-color:#62789c;color:#172b49}.acao-trecho svg{display:block;flex:none;width:24px;height:24px}
+
+.etapas-mediacao>p{text-align:justify}
+
+#m4-principal,#g4-principal,#personalizado,#m4-perguntas{text-align:justify}
+
+.revisao-planejamento li,.revisao-planejamento .checklist label,.revisao-planejamento .checklist p{text-align:justify}

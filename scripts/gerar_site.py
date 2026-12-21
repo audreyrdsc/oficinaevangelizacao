@@ -126,8 +126,10 @@ def pagina_referencias():
 def quadro():
     rows=''.join('<tr><th scope="row">'+externo(f['nome'],f['url'])+'</th><td>'+E(f['uso'])+'<br><strong>Exemplo:</strong> '+E(f['exemplo'])+'</td><td>'+E(f['limite'])+'</td><td>'+E(f['alternativa'])+'<br>'+externo('Fonte oficial',f['fonte'])+'</td></tr>' for f in c.FERRAMENTAS)
     return '<section id="ferramentas" class="panel"><h2>Conheça e compare as sete ferramentas</h2>'+p('Consulte as fontes oficiais. A disponibilidade muda por data, conta e região. O quadro é um ponto de partida; não garante acesso gratuito a todo recurso. Clique no logotipo para abrir a ferramenta. Passe o mouse ou use a tecla Tab para uma descrição breve.')+'<div class="tabela-rolagem" tabindex="0" role="region" aria-label="Comparativo de ferramentas; role horizontalmente se necessário"><table><caption>Ferramentas, aplicações, limites e alternativas</caption><thead><tr><th scope="col">Ferramenta</th><th scope="col">Características e aplicação</th><th scope="col">Conta gratuita e cuidados</th><th scope="col">Alternativa e fonte</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+detalhe('Primeiro acesso e dificuldades frequentes',lista(['Abra o endereço oficial; use sua própria conta ou, se desejar, cadastre-se antecipadamente na opção gratuita. Não é preciso criar sete contas durante a oficina.','No celular, use navegador ou aplicativo oficial. Nova conversa inicia outro contexto; o campo de mensagem recebe o prompt; o anexo pode estar no botão + ou clipe, quando disponível.','Não informe cartão para esta oficina. Se a tela oferecer assinatura, procure a opção gratuita ou outra ferramenta já acessível.','Limite atingido: guarde o prompt e faça revisão manual, use alternativa ou acompanhe em dupla sem compartilhar credenciais.','Referência ausente: a IA deve pedir o arquivo ou trecho, não inventar o que ele contém.','A ferramenta não entrega arquivo: peça conteúdo ou roteiro e monte no editor. Texto que descreve um PDF não é PDF exportado.']))+'</section>'
-def checklist(id='etica'):
-    return '<fieldset class="checklist" data-checklist><legend>Checklist de revisão humana</legend>'+''.join(f'<label><input type="checkbox" id="{id}-{i}"> {E(t)}</label>' for i,t in enumerate(c.CHECKLIST))+'<p data-check-status role="status">0 de 8 itens conferidos. Marque somente o que verificou.</p></fieldset>'
+def checklist(id='etica',itens=None):
+    itens = c.CHECKLIST if itens is None else itens
+    return '<fieldset class="checklist" data-checklist><legend>Checklist de revisão humana</legend>'+''.join(f'<label><input type="checkbox" id="{id}-{i}"> {E(t)}</label>' for i,t in enumerate(itens))+f'<p data-check-status role="status">0 de {len(itens)} itens conferidos. Marque somente o que verificou.</p></fieldset>'
+
 def formulario(guia=False):
     from planejamento_modulo4 import TEMPLATE
     labels={'tema':'Tema','subtema':'Subtema','publico':'Público / faixa etária','numero':'Quantidade de participantes','contexto':'Características do grupo e conhecimentos prévios','tempo':'Duração do encontro (minutos)','objetivo':'Objetivo de aprendizagem','fonte':'Fundamentação doutrinária a conferir','recursos':'Recursos e alternativas de participação'}
@@ -145,7 +147,7 @@ def formulario(guia=False):
         fields+='<fieldset class="plano-referencia"><legend>Deseja anexar arquivo de referência</legend><label><input type="radio" id="plano-ref-sim" name="referencia" value="sim"> Sim</label><label><input type="radio" id="plano-ref-nao" name="referencia" value="nao" checked> Não</label></fieldset>'
     plano = c.PLANO_PROMPT if guia else TEMPLATE
     valores = {**c.PADRAO_PLANO, 'publico':'Infância — '+il.FAIXAS['Infância'][4], 'modalidade':'INFANTIL', 'data':'A definir', 'facilitadores':'A definir'}
-    return '<section class="formulario" aria-labelledby="planejar-titulo"><h3 id="planejar-titulo">Personalize seu planejamento</h3>'+p('Os campos montam um prompt no seu navegador. Nada é enviado a uma IA por este formulário. Informe apenas dados gerais, sem identificação de participantes.')+'<form id="planejamento"><div class="form-grid">'+fields+'</div>'+('<button type="submit">Atualizar prompt</button>' if guia else '')+'<p id="form-aviso" role="status"></p></form>'+prompt('personalizado',plano.format(**valores)+('' if guia else '\n\nNão há arquivo de referência anexado; use apenas os dados informados e não afirme ter consultado um arquivo.'),'Prompt personalizado de planejamento',ferramentas_extras=() if guia else ('ChatGPT','Gemini','Claude'))+'<script type="application/json" id="plano-faixas">'+json.dumps(il.FAIXAS,ensure_ascii=False)+'</script><script type="application/json" id="plano-template">'+json.dumps(plano,ensure_ascii=False).replace('<','\\u003c')+'</script></section>'
+    return '<details class="planejamento-personalizado"><summary id="planejar-titulo">Planejamento personalizado</summary><section class="formulario" aria-labelledby="planejar-titulo">'+p('Os campos montam um prompt no seu navegador. Nada é enviado a uma IA por este formulário. Informe apenas dados gerais, sem identificação de participantes.')+'<form id="planejamento"><div class="form-grid">'+fields+'</div>'+('<button type="submit">Atualizar prompt</button>' if guia else '')+'<p id="form-aviso" role="status"></p></form>'+prompt('personalizado',plano.format(**valores)+('' if guia else '\n\nNão há arquivo de referência anexado; use apenas os dados informados e não afirme ter consultado um arquivo.'),'Prompt personalizado de planejamento',ferramentas_extras=() if guia else ('ChatGPT','Gemini','Claude'))+'<script type="application/json" id="plano-faixas">'+json.dumps(il.FAIXAS,ensure_ascii=False)+'</script><script type="application/json" id="plano-template">'+json.dumps(plano,ensure_ascii=False).replace('<','\\u003c')+'</script></section></details>'
 def construtor_projeto():
     grupos=''
     for i,g in enumerate(c.PROJETO_CONFIG['grupos']):
@@ -321,6 +323,7 @@ def modulo(m,guia=False):
     body+=detalhe('Conheça algumas ferramentas de IA',ferramentas_modulo) if n==1 and not guia else ferramentas_modulo
     body+=detalhe('Demonstração do facilitador',p(m['demo']),'demonstracao')
     body+='<section class="pratica"><h3>Atividade prática presencial</h3>'+lista(m['pratica'],True)+'</section>'
+    if n==4:body+=detalhe('Etapas da Mediação Dialógica',p(c.CONCEITO_MEDIACAO)+''.join('<h4>'+E(t)+'</h4>'+p(s) for t,s in c.ETAPAS_MEDIACAO),'etapas-mediacao')
     from planejamento_modulo4 import PRINCIPAL
     body+=prompt(base+'-principal',PRINCIPAL if n==4 and not guia else m['prompt'],'Prompt principal — '+m['titulo']+(' (Testando as opções)' if n==1 and not guia else ''),ferramenta='Gemini' if n==6 and not guia else None,ferramentas_extras=(('ChatGPT','Claude','Gemini') if n==1 else ('ChatGPT','Gemini','Claude')) if n in (1,4) and not guia else ('ChatGPT','Claude') if n==2 and not guia else ('Perplexity','NotebookLM') if n==3 and not guia else (),modelos=1 if n==4 and not guia else 0)
     if n==1 and guia:body+=quadro()
@@ -330,7 +333,7 @@ def modulo(m,guia=False):
     if n==2 and not guia:body+=detalhe('Construindo seu prompt',construtor(atalhos=True))
     if n==3:body+=referencias_estudo(base)
     if n==4:
-        body+=('<p><a class="btn acao-modelo" href="materiais/referencias/modelo.pdf">Abrir o modelo pedagógico original (PDF)</a></p>' if guia else '')+formulario(guia)+detalhe('Exemplo completo: encontro de 60 minutos sobre caridade',p('Sugestão autoral do guia, distinta do modelo de Afetividade na Família. Público: 12 crianças de 7 a 9 anos. Objetivo: reconhecer uma atitude de caridade e explicar como praticá-la. Fonte: questão 886, conferida no original. Recursos: cartões, papel, lápis e cartolina.')+''.join('<h4>'+E(t)+'</h4>'+p(s) for t,s in c.EXEMPLO_PLANO))+detalhe('Revisão pedagógica, avaliação e replanejamento',lista(['As perguntas acolhem diferentes experiências e respeitam o direito de não relatar situações pessoais?','Há diálogo antes da confecção? A sistematização organiza contribuições e relaciona a fonte?','A síntese expressa e aplica o que foi construído? Os seis momentos cabem no tempo?','Observe se participantes identificam uma ação e explicam sua escolha; ofereça oralidade, apontamento ou desenho.','Registre dados agregados ou fictícios para replanejar. Não diagnostique nem classifique evolução espiritual.'])+checklist(base+'-doutrina'))
+        body+=('<p><a class="btn acao-modelo" href="materiais/referencias/modelo.pdf">Abrir o modelo pedagógico original (PDF)</a></p>' if guia else '')+formulario(guia)+detalhe('Revisão pedagógica, avaliação e replanejamento',lista(c.REVISAO_PLANEJAMENTO)+checklist(base+'-doutrina',c.CHECKLIST_PLANEJAMENTO),'revisao-planejamento')
     if n==6 and guia:body+=visual()
     if n==7:body+=midia()
     if n==8:body+=detalhe('Estudo de caso fictício e comentário',p('Um evangelizador envia fotos e relatos identificáveis de crianças, pede imitação da voz de uma pessoa real, aceita uma citação sem localizar a obra e publica uma imagem com estereótipos. Quais riscos aparecem? O que precisa corrigir?')+p(m['exemplo']))+checklist(base+'-etica')
@@ -344,7 +347,7 @@ def modulo(m,guia=False):
     complementares=''
     if m['recursos'] and (guia or n!=2):
         recursos=[r for r in c.RECURSOS if r['id'] in m['recursos'] and (guia or n!=6 or r['id']!='editar') and (guia or n!=5 or r['id']!='carta-juvenil')]
-        tutoriais=''.join(detalhe('Análise crítica do planejamento elaborado' if base=='m4' and r['id']=='revisao' else 'Papel de carta A4' if base=='m5' and r['id']=='carta' else 'História em quadrinhos' if base=='m6' and r['id']=='quadrinhos' else 'Apresentação em slides' if base=='m6' and r['id']=='slides' else r['titulo'],recurso_html(r,base)) for r in recursos)
+        tutoriais=''.join(detalhe('Análise crítica do planejamento elaborado' if base=='m4' and r['id']=='revisao' else 'Perguntas que abrem diálogo e interação do grupo' if base=='m4' and r['id']=='perguntas' else 'Papel de carta A4' if base=='m5' and r['id']=='carta' else 'História em quadrinhos' if base=='m6' and r['id']=='quadrinhos' else 'Apresentação em slides' if base=='m6' and r['id']=='slides' else r['titulo'],recurso_html(r,base)) for r in recursos)
         if n==2:tutoriais=visual()+tutoriais
         complementares=detalhe('Tutoriais e prompts complementares por finalidade',tutoriais)
     if n==6 and not guia:
@@ -352,7 +355,7 @@ def modulo(m,guia=False):
         atividade=detalhe('Tutoriais e prompts complementares por finalidade',visual()+detalhe(editar['titulo'],recurso_html(editar,base))+tutoriais)
         body+=atividade
     else:
-        body+=exemplo_revisao+complementares
+        body+=(exemplo_revisao if n!=4 else '')+complementares
     body+='<aside class="atencao"><strong>Se houver limitação técnica</strong>'+p(m['alternativa'])+'</aside><p class="orientacao-recurso sintese-aprendizado"><strong>Síntese:</strong> '+E(m['sintese'])+'</p>'+detalhe('Orientação exclusiva ao facilitador — distribuição do tempo',p(m['facilitador']),'facilitador')
     return f'<div class="modulo-grupo'+(' etapa' if not guia else '')+f'" id="{"guia" if guia else "modulo"}-{n}"'+(' data-etapa' if not guia else '')+'><section class="panel'+(' tutorial' if guia else '')+'">'+body+'</section>'+continuar_trilha(n,base)+'</div>'
 def cronograma():
@@ -429,6 +432,6 @@ def gerar():
     for name,fn in [('index.html',inicio),('oficina.html',oficina),('guia-pratico.html',guia),('exercicios-praticos.html',laboratorio),('referencias.html',pagina_referencias)]:
         (ROOT/name).write_text(fn(),encoding='utf-8')
     (ROOT/DOCUMENTOS['questao886']['pagina']).write_text(pagina_questao886(),encoding='utf-8')
-    (ROOT/'conteudos/programa.json').write_text(json.dumps({k:getattr(c,k) for k in ['FERRAMENTAS','MULTIMIDIA','CHECKLIST','MODULOS','RECURSOS','EXERCICIOS','TRILHAS','EXEMPLO_PLANO','PROJETO','PROJETO_CONFIG','HISTORICO_IA']},ensure_ascii=False,indent=2),encoding='utf-8')
+    (ROOT/'conteudos/programa.json').write_text(json.dumps({k:getattr(c,k) for k in ['FERRAMENTAS','MULTIMIDIA','CHECKLIST','MODULOS','RECURSOS','EXERCICIOS','TRILHAS','EXEMPLO_PLANO','ETAPAS_MEDIACAO','CONCEITO_MEDIACAO','REVISAO_PLANEJAMENTO','CHECKLIST_PLANEJAMENTO','PROJETO','PROJETO_CONFIG','HISTORICO_IA']},ensure_ascii=False,indent=2),encoding='utf-8')
     print('HTMLs gerados. Exercícios:',len(c.EXERCICIOS),'| prompts de recursos:',len(c.RECURSOS))
 if __name__=='__main__':gerar()

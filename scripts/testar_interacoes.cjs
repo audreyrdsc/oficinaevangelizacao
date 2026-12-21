@@ -38,7 +38,12 @@ const resultados=[];async function test(nome,fn){try{await fn();resultados.push(
   assert.match(t.get('personalizado').textContent,/Não há arquivo de referência anexado/);
   t.get('plano-ref-sim').checked=true;t.get('plano-ref-nao').checked=false;t.get('planejamento').emit('change');
   assert.match(t.get('personalizado').textContent,/deseja anexar um arquivo de referência/);
-  assert.match(t.get('personalizado').textContent,/aguarde antes de elaborar/);
+  assert.match(t.get('personalizado').textContent,/É obrigatório que o arquivo esteja anexado e acessível/);
+  assert.match(t.get('personalizado').textContent,/solicite o anexo e aguarde antes de elaborar/);
+  assert.match(t.get('personalizado').textContent,/use seu conteúdo pertinente como base/);
+  assert.match(t.get('personalizado').textContent,/Baixar cenário em PDF/);
+  assert.match(t.get('personalizado').textContent,/Baixar cenário em PNG/);
+  assert.match(t.get('personalizado').textContent,/HTML completo com o cenário diagramado/);
   t.get('plano-ref-sim').checked=false;t.get('plano-ref-nao').checked=true;t.get('planejamento').emit('change');
   assert.match(t.get('personalizado').textContent,/Não há arquivo de referência anexado/);
   const texto=t.get('personalizado').textContent;
