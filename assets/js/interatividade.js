@@ -570,3 +570,28 @@ if (apresForm && apresPrompt) {
   apresForm.addEventListener('submit', evento => evento.preventDefault());
   atualizarApres();
 }
+
+// Modal de dicas por etapas para a produção da história narrada.
+$$('[data-open-modal]').forEach(botao=>{
+ const dialog=document.getElementById(botao.dataset.openModal);
+ if(!dialog)return;
+ let origem=null;
+ const restaurarFoco=()=>origem?.focus({preventScroll:true});
+ const fechar=()=>{
+  if(dialog.open&&typeof dialog.close==='function')dialog.close();
+  else{dialog.removeAttribute('open');dialog.classList.remove('modal-fallback');restaurarFoco();}
+ };
+ const abrir=()=>{
+  origem=botao;
+  if(typeof dialog.showModal==='function'){
+   if(!dialog.open)dialog.showModal();
+  }else{dialog.setAttribute('open','');dialog.classList.add('modal-fallback');}
+  dialog.querySelector('[data-close-modal],a.plataforma-link')?.focus({preventScroll:true});
+ };
+ botao.addEventListener('click',abrir);
+ dialog.querySelectorAll('[data-close-modal]').forEach(fecharBotao=>fecharBotao.addEventListener('click',fechar));
+ dialog.addEventListener('click',evento=>{if(evento.target===dialog)fechar();});
+ dialog.addEventListener('cancel',evento=>{evento.preventDefault();fechar();});
+ dialog.addEventListener('keydown',evento=>{if(evento.key==='Escape'&&dialog.classList.contains('modal-fallback')){evento.preventDefault();fechar();}});
+ dialog.addEventListener('close',restaurarFoco);
+});
