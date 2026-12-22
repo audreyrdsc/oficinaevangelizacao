@@ -62,6 +62,60 @@
       "limite": "Plano gratuito com créditos limitados; acesso à geração de slides e exportação pode variar por conta e plano. Consulte as condições antes de usar. Fonte consultada em 20/12/2026.",
       "alternativa": "Monte os slides em editor de apresentações a partir de um roteiro revisado.",
       "fonte": "https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus"
+    },
+    {
+      "nome": "ElevenLabs",
+      "url": "https://elevenlabs.io",
+      "uso": "Narração sintética a partir de roteiro aprovado; use voz autorizada.",
+      "exemplo": "Transformar uma história revisada em narração clara, com transcrição.",
+      "limite": "Plano, licença e exigências de atribuição variam; não clone pessoas nem distribua sem conferir as condições.",
+      "alternativa": "Gravação da própria voz ou leitura ao vivo.",
+      "fonte": "https://elevenlabs.io/pricing"
+    },
+    {
+      "nome": "Suno",
+      "url": "https://suno.com",
+      "uso": "Criação de música a partir de letra aprovada.",
+      "exemplo": "Criar uma canção autoral curta sobre ouvir antes de ajudar.",
+      "limite": "Créditos, plano e licença variam; não presuma direitos comerciais.",
+      "alternativa": "Cantar letra original com melodia própria.",
+      "fonte": "https://suno.com/pricing"
+    },
+    {
+      "nome": "Udio",
+      "url": "https://www.udio.com",
+      "uso": "Criação de música como opção complementar.",
+      "exemplo": "Testar uma melodia para uma letra educativa já revisada.",
+      "limite": "Confira créditos, download e condições de uso; não dependa da ferramenta no encontro.",
+      "alternativa": "Cantar letra original com melodia própria.",
+      "fonte": "https://help.udio.com/en/"
+    },
+    {
+      "nome": "CapCut",
+      "url": "https://www.capcut.com/pt-br/",
+      "uso": "Edição de vídeo com imagens, voz e legendas.",
+      "exemplo": "Montar uma sequência de imagens com narração, legendas e descrição textual.",
+      "limite": "Recursos e exportações gratuitos variam; use somente elementos liberados na conta.",
+      "alternativa": "Sequência de imagens com leitura ao vivo.",
+      "fonte": "https://www.capcut.com/tools/online-video-editor"
+    },
+    {
+      "nome": "Flow",
+      "url": "https://labs.google/fx/tools/flow",
+      "uso": "Geração ou edição de vídeo, quando disponível.",
+      "exemplo": "Criar uma cena breve a partir de um storyboard aprovado.",
+      "limite": "Acesso, créditos, recursos e condições de uso variam; confira a conta antes de planejar a atividade.",
+      "alternativa": "Storyboard ou sequência de imagens com narração ao vivo.",
+      "fonte": "https://support.google.com/flow/"
+    },
+    {
+      "nome": "Canva",
+      "url": "https://www.canva.com/pt_br/",
+      "uso": "Diagramação de slides, imagens e materiais.",
+      "exemplo": "Montar um cartaz ou uma folha A4 com texto editável e bom contraste.",
+      "limite": "Prefira elementos gratuitos e confira se a exportação exige pagamento; recursos de IA têm condições próprias.",
+      "alternativa": "Editor local já disponível; exportar em PDF, quando suportado.",
+      "fonte": "https://www.canva.com/pricing/"
     }
   ],
   "MULTIMIDIA": [
@@ -77,6 +131,7 @@
       "nome": "ElevenLabs",
       "url": "https://elevenlabs.io",
       "uso": "Narração sintética a partir de roteiro aprovado; use voz autorizada.",
+      "exemplo": "Transformar uma história revisada em narração clara, com transcrição.",
       "limite": "Plano, licença e exigências de atribuição variam; não clone pessoas nem distribua sem conferir as condições.",
       "alternativa": "Gravação da própria voz ou leitura ao vivo.",
       "fonte": "https://elevenlabs.io/pricing"
@@ -85,6 +140,7 @@
       "nome": "Suno",
       "url": "https://suno.com",
       "uso": "Criação de música a partir de letra aprovada.",
+      "exemplo": "Criar uma canção autoral curta sobre ouvir antes de ajudar.",
       "limite": "Créditos, plano e licença variam; não presuma direitos comerciais.",
       "alternativa": "Cantar letra original com melodia própria.",
       "fonte": "https://suno.com/pricing"
@@ -93,6 +149,7 @@
       "nome": "Udio",
       "url": "https://www.udio.com",
       "uso": "Criação de música como opção complementar.",
+      "exemplo": "Testar uma melodia para uma letra educativa já revisada.",
       "limite": "Confira créditos, download e condições de uso; não dependa da ferramenta no encontro.",
       "alternativa": "Cantar letra original com melodia própria.",
       "fonte": "https://help.udio.com/en/"
@@ -101,6 +158,7 @@
       "nome": "CapCut",
       "url": "https://www.capcut.com/pt-br/",
       "uso": "Edição de vídeo com imagens, voz e legendas.",
+      "exemplo": "Montar uma sequência de imagens com narração, legendas e descrição textual.",
       "limite": "Recursos e exportações gratuitos variam; use somente elementos liberados na conta.",
       "alternativa": "Sequência de imagens com leitura ao vivo.",
       "fonte": "https://www.capcut.com/tools/online-video-editor"
@@ -109,6 +167,7 @@
       "nome": "Canva",
       "url": "https://www.canva.com/pt_br/",
       "uso": "Diagramação de slides, imagens e materiais.",
+      "exemplo": "Montar um cartaz ou uma folha A4 com texto editável e bom contraste.",
       "limite": "Prefira elementos gratuitos e confira se a exportação exige pagamento; recursos de IA têm condições próprias.",
       "alternativa": "Editor local já disponível; exportar em PDF, quando suportado.",
       "fonte": "https://www.canva.com/pricing/"
@@ -117,6 +176,7 @@
       "nome": "Flow",
       "url": "https://labs.google/fx/tools/flow",
       "uso": "Geração ou edição de vídeo, quando disponível.",
+      "exemplo": "Criar uma cena breve a partir de um storyboard aprovado.",
       "limite": "Acesso, créditos, recursos e condições de uso variam; confira a conta antes de planejar a atividade.",
       "alternativa": "Storyboard ou sequência de imagens com narração ao vivo.",
       "fonte": "https://support.google.com/flow/"
@@ -281,6 +341,7 @@
       "facilitador": "4 min de demonstração; 3 min de escolha; 12 min de produção; 4 min de revisão; 2 min de compartilhamento.",
       "recursos": [
         "historia",
+        "colorir",
         "dinamica",
         "brincadeira",
         "jogo",
@@ -358,10 +419,7 @@
         "audio",
         "musica",
         "storyboard",
-        "video",
-        "impressao",
-        "cartaz",
-        "colorir"
+        "video"
       ]
     },
     {
@@ -849,14 +907,14 @@
       "categoria": "Impressão",
       "titulo": "História ilustrada e atividade de colorir",
       "prompt": "Escreva em português do Brasil. Contexto: evangelização espírita de 12 crianças de 7 a 9 anos; tema caridade no cotidiano; objetivo reconhecer atitudes de auxílio sem humilhar ninguém. Proponha história autoral de três cenas sobre solidariedade e descreva artes em contorno preto, sem texto embutido, para colorir em A4. Inclua legenda editável, espaço para uma resposta por desenho e alternativa oral. Evite excesso de detalhes e não transforme a atividade em avaliação da pintura. Não invente citações ou referências. Diferencie criação autoral de conteúdo doutrinário e sinalize o que exige conferência humana.",
-      "exemplo": "Sequência editorial: perceber os livros; perguntar; recolher juntos. Contornos largos, fundo simples, legenda montada no editor e pergunta final sobre escolhas.",
+      "exemplo": "Exemplo: três cenas em contorno preto mostram Lucas percebendo os livros, Ana perguntando se ele quer ajuda e os dois recolhendo juntos. Cada cena traz legenda editável, espaço para desenhar ou responder e uma pergunta final.",
       "passos": [
         "Selecione as três cenas.",
         "Gere contornos ou desenhe manualmente; revise arte e legenda.",
         "Imprima uma prova e ofereça alternativa de leitura e diálogo."
       ],
-      "revisao": "As linhas são nítidas e a tarefa tem finalidade além de decorar?",
-      "campos": "Tema, faixa etária, duração e materiais",
+      "revisao": "As três cenas são nítidas, têm poucos detalhes e favorecem conversa além de colorir? A legenda é legível, há alternativa oral e a impressão mantém bom contraste?",
+      "campos": "Tema, público, faixa etária, número de cenas, legenda, espaço de resposta e materiais",
       "ferramenta": "ChatGPT",
       "alternativas": "Gemini ou Claude"
     },

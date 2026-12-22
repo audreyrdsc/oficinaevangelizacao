@@ -134,7 +134,7 @@ def pagina_referencias():
     return shell('referencias.html','Referências e fontes',body,'Obras doutrinárias, modelo pedagógico e fontes de IA para conferência e estudo na oficina FEAP.')
 
 def quadro():
-    rows=''.join('<tr><th scope="row">'+externo(f['nome'],f['url'])+'</th><td>'+E(f['uso'])+'<br><strong>Exemplo:</strong> '+E(f['exemplo'])+'</td><td>'+E(f['limite'])+'</td><td>'+E(f['alternativa'])+'<br>'+externo('Fonte oficial',f['fonte'])+'</td></tr>' for f in c.FERRAMENTAS)
+    rows=''.join('<tr><th scope="row">'+externo(f['nome'],f['url'])+'</th><td>'+E(f['uso'])+('<br><strong>Exemplo:</strong> '+E(f['exemplo']) if f.get('exemplo') else '')+'</td><td>'+E(f['limite'])+'</td><td>'+E(f['alternativa'])+'<br>'+externo('Fonte oficial',f['fonte'])+'</td></tr>' for f in c.FERRAMENTAS)
     return '<section id="ferramentas" class="panel"><h2>Conheça e compare as sete ferramentas</h2>'+p('Consulte as fontes oficiais. A disponibilidade muda por data, conta e região. O quadro é um ponto de partida; não garante acesso gratuito a todo recurso. Clique no logotipo para abrir a ferramenta. Passe o mouse ou use a tecla Tab para uma descrição breve.')+'<div class="tabela-rolagem" tabindex="0" role="region" aria-label="Comparativo de ferramentas; role horizontalmente se necessário"><table><caption>Ferramentas, aplicações, limites e alternativas</caption><thead><tr><th scope="col">Ferramenta</th><th scope="col">Características e aplicação</th><th scope="col">Conta gratuita e cuidados</th><th scope="col">Alternativa e fonte</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+detalhe('Primeiro acesso e dificuldades frequentes',lista(['Abra o endereço oficial; use sua própria conta ou, se desejar, cadastre-se antecipadamente na opção gratuita. Não é preciso criar sete contas durante a oficina.','No celular, use navegador ou aplicativo oficial. Nova conversa inicia outro contexto; o campo de mensagem recebe o prompt; o anexo pode estar no botão + ou clipe, quando disponível.','Não informe cartão para esta oficina. Se a tela oferecer assinatura, procure a opção gratuita ou outra ferramenta já acessível.','Limite atingido: guarde o prompt e faça revisão manual, use alternativa ou acompanhe em dupla sem compartilhar credenciais.','Referência ausente: a IA deve pedir o arquivo ou trecho, não inventar o que ele contém.','A ferramenta não entrega arquivo: peça conteúdo ou roteiro e monte no editor. Texto que descreve um PDF não é PDF exportado.']))+'</section>'
 def checklist(id='etica',itens=None):
     itens = c.CHECKLIST if itens is None else itens
@@ -379,7 +379,7 @@ def personalizar_publico_modulo5(html_recurso,id,participantes=False):
     formulario+=p(NOTA)+'<script type="application/json" id="'+id+'-publico-dados">'+json.dumps(dados,ensure_ascii=False).replace('<','\\u003c')+'</script>'
     return html_recurso[:encontrado.start()]+formulario+encontrado.group(1)+E(contexto_inicial(base))+encontrado.group(3)+html_recurso[encontrado.end():]
 
-def recursos_criativos_modulo5():
+def recursos_criativos_modulo5(extra=None):
     from recursos_criativos_modulo5 import RECURSOS
     cards=''
     for recurso in RECURSOS:
@@ -397,6 +397,8 @@ def recursos_criativos_modulo5():
         corpo+='<p class="orientacao-recurso"><strong>Adaptação:</strong> '+E(recurso['adaptacao'])+'</p>'
         corpo+='<p class="orientacao-recurso revisao-recurso"><strong>Revisão:</strong> '+E(recurso['revisao'])+'</p>'
         cards+=detalhe(recurso['titulo'],personalizar_publico_modulo5(corpo,'m5-'+recurso['id'],participantes=recurso.get('participantes',False)),'recurso-criativo')
+        if extra and recurso['id']=='historia-caminhos':
+            cards+=detalhe(extra['titulo'],recurso_html(extra,'m5'))
     return cards
 
 def recurso_html(r,prefix='r'):
@@ -423,14 +425,17 @@ def recurso_html(r,prefix='r'):
     if r['id']=='slides' and prefix=='m6':return apresentacao_personalizada()
     ferramenta_atalho={'editar':'Gemini','pesquisa':'Perplexity','estudo':'NotebookLM','texto-voz':'ChatGPT' if prefix=='m7' else None,'audio':'ElevenLabs' if prefix=='m7' else None}.get(r['id'])
     orientacoes=p('Personalize: '+r['campos']+'.')+p('Revisão: '+r['revisao'])
-    if r['id'] in ('editar','pesquisa','estudo','audio','texto-voz','podcast','musica'):
+    if r['id'] in ('editar','pesquisa','estudo','audio','texto-voz','podcast','musica','colorir'):
         orientacoes=''.join('<p class="orientacao-recurso '+classe+'"><strong>'+rotulo+':</strong> '+E(texto)+'</p>' for rotulo,texto,classe in [('Personalize',r['campos']+'.','personalize-recurso'),('Revisão',r['revisao'],'revisao-recurso')])
     texto_sugerido='Qual o verdadeiro sentido da palavra caridade, como a entendia Jesus?\n“Benevolência para com todos, indulgência para as imperfeições\ndos outros, perdão das ofensas.”'
     descricao_musical='Canção infantil autoral em português do Brasil, alegre, acolhedora e educativa, sobre ouvir antes de ajudar e praticar a caridade com respeito. Estilo acústico leve, com violão, palmas suaves, percussão discreta e melodia fácil de cantar em grupo. Voz clara e acolhedora, sem imitar artistas ou vozes reais. Andamento moderado, aproximadamente 90–100 BPM. Duração total máxima de 60 segundos, incluindo introdução e encerramento. Não acrescentar versos, repetições ou solos instrumentais além da letra abaixo.\n\n[Verso 1]\nAntes de ajudar, vou perguntar:\n“Como você quer que eu possa colaborar?”\nCom carinho e atenção,\nRespeito a sua decisão.\n\n[Refrão]\nOuvir, cuidar, compartilhar,\nA caridade começa ao perguntar.\n\n[Verso 2]\nUm gesto pequeno pode transformar:\nUma palavra, um sorriso, um olhar.\nAjudar sem constranger,\nCaminhar junto é aprender.\n\n[Refrão final]\nOuvir, cuidar, compartilhar,\nA caridade começa ao perguntar.\n\nUse exatamente esta letra. Confira a duração real, a clareza da voz e a licença de uso antes de divulgar.'
-    comando=prompt(prefix+'-'+r['id'],r['prompt'],'Prompt para alterar um elemento da imagem' if r['id']=='editar' else r['titulo'],ferramenta=None if prefix=='m7' and r['id']=='texto-voz' else ferramenta_atalho,ferramentas_extras=('ElevenLabs','Suno','NotebookLM') if prefix=='m7' and r['id']=='texto-voz' else ('NotebookLM','ElevenLabs','Suno') if prefix=='m7' and r['id']=='podcast' else ('Suno','NotebookLM') if prefix=='m7' and r['id']=='audio' else ('Gemini','ElevenLabs','Suno','Udio') if prefix=='m7' and r['id']=='musica' else (),arquivo='questao886' if r['id']=='estudo' else None,copiar_questao=r['id']=='estudo' and prefix=='m3',botao_texto=('texto-voz-sugerido',texto_sugerido) if prefix=='m7' and r['id']=='texto-voz' else ('musica-descricao',descricao_musical,'clave') if prefix=='m7' and r['id']=='musica' else None,botao_antes_de='Suno' if prefix=='m7' and r['id']=='musica' else None)
+    atalhos_colorir=('ChatGPT','Gemini','Claude') if prefix=='m5' and r['id']=='colorir' else ()
+    comando=prompt(prefix+'-'+r['id'],r['prompt'],'Prompt para alterar um elemento da imagem' if r['id']=='editar' else r['titulo'],ferramenta=None if prefix=='m7' and r['id']=='texto-voz' else ferramenta_atalho,ferramentas_extras=('ElevenLabs','Suno','NotebookLM') if prefix=='m7' and r['id']=='texto-voz' else ('NotebookLM','ElevenLabs','Suno') if prefix=='m7' and r['id']=='podcast' else ('Suno','NotebookLM') if prefix=='m7' and r['id']=='audio' else ('Gemini','ElevenLabs','Suno','Udio') if prefix=='m7' and r['id']=='musica' else atalhos_colorir,arquivo='questao886' if r['id']=='estudo' else None,copiar_questao=r['id']=='estudo' and prefix=='m3',botao_texto=('texto-voz-sugerido',texto_sugerido) if prefix=='m7' and r['id']=='texto-voz' else ('musica-descricao',descricao_musical,'clave') if prefix=='m7' and r['id']=='musica' else None,botao_antes_de='Suno' if prefix=='m7' and r['id']=='musica' else None)
     if prefix=='m7' and r['id']=='texto-voz':
         comando=comando.replace('href="'+LINKS['ElevenLabs']+'"','href="https://elevenlabs.io/app/speech-synthesis/text-to-speech"',1)
-    body='<p class="tag">'+E(r['categoria'])+'</p><h3>'+E(r['titulo'])+'</h3>'+p('Finalidade: criar uma narrativa curta que favoreça a escuta e a reflexão sobre ajuda respeitosa, com áudio de até 1 minuto e transcrição.' if r['id']=='audio' else 'Finalidade: transformar um texto aprovado em voz clara, com transcrição e revisão de duração.' if r['id']=='texto-voz' else 'Finalidade: criar um podcast educativo dialogado, com roteiro aprovado, falas alternadas e duração máxima de 1 minuto.' if r['id']=='podcast' else 'Finalidade: criar uma canção educativa autoral, com letra aprovada, melodia compreensível e duração máxima de 1 minuto.' if r['id']=='musica' else 'Finalidade: editar uma imagem com mudanças específicas, preservando as demais características.' if r['id']=='editar' else 'Finalidade: localizar uma passagem doutrinária e conferir sua identificação e seu contexto na obra original.' if r['id']=='pesquisa' else 'Finalidade: elaborar uma síntese fundamentada no trecho autorizado, distinguindo as ideias da obra das sugestões pedagógicas e conferindo as evidências.' if r['id']=='estudo' else 'Finalidade: '+r['exemplo'])+p('Ferramenta principal: '+r['ferramenta']+'. Alternativas: '+r['alternativas']+'.')+lista(r['passos'],True)+comando+'<aside class="exemplo"><strong>Exemplo editorial / resultado de referência</strong>'+p(r['exemplo'])+'</aside>'+orientacoes
+    finalidades={'audio':'Finalidade: criar uma narrativa curta que favoreça a escuta e a reflexão sobre ajuda respeitosa, com áudio de até 1 minuto e transcrição.','texto-voz':'Finalidade: transformar um texto aprovado em voz clara, com transcrição e revisão de duração.','podcast':'Finalidade: criar um podcast educativo dialogado, com roteiro aprovado, falas alternadas e duração máxima de 1 minuto.','musica':'Finalidade: criar uma canção educativa autoral, com letra aprovada, melodia compreensível e duração máxima de 1 minuto.','editar':'Finalidade: editar uma imagem com mudanças específicas, preservando as demais características.','pesquisa':'Finalidade: localizar uma passagem doutrinária e conferir sua identificação e seu contexto na obra original.','estudo':'Finalidade: elaborar uma síntese fundamentada no trecho autorizado, distinguindo as ideias da obra das sugestões pedagógicas e conferindo as evidências.','colorir':'Finalidade: criar uma história ilustrada em três cenas, com contornos simples para colorir, legendas editáveis e espaço para a criança responder ou desenhar.'}
+    finalidade=finalidades.get(r['id'],'Finalidade: '+r['exemplo'])
+    body='<p class="tag">'+E(r['categoria'])+'</p><h3>'+E(r['titulo'])+'</h3>'+p(finalidade)+p('Ferramenta principal: '+r['ferramenta']+'. Alternativas: '+r['alternativas']+'.')+lista(r['passos'],True)+comando+'<aside class="exemplo"><strong>Exemplo editorial / resultado de referência</strong>'+p(r['exemplo'])+'</aside>'+orientacoes
     return body
 def modulo(m,guia=False):
     n=m['n']; base=('g' if guia else 'm')+str(n)
@@ -463,7 +468,7 @@ def modulo(m,guia=False):
         if not guia:
             audios=[next(r for r in c.RECURSOS if r['id']==id) for id in ('texto-voz','podcast','audio','musica')]
             tutoriais_audio=detalhe('Tutoriais e prompts para criação com áudio',''.join(detalhe(r['titulo'],recurso_html(r,base)) for r in audios))
-            visuais=[next(r for r in c.RECURSOS if r['id']==id) for id in ('storyboard','video','impressao','cartaz','colorir')]
+            visuais=[next(r for r in c.RECURSOS if r['id']==id) for id in ('storyboard','video')]
             tutoriais_visuais=detalhe('Tutoriais e prompts para criação com imagens e vídeos',''.join(detalhe(r['titulo'],recurso_html(r,base)) for r in visuais))
         if guia:body+=midia(tutoriais_audio)
     if n==8:body+=detalhe('Estudo de caso fictício e comentário',p('Um evangelizador envia fotos e relatos identificáveis de crianças, pede imitação da voz de uma pessoa real, aceita uma citação sem localizar a obra e publica uma imagem com estereótipos. Quais riscos aparecem? O que precisa corrigir?')+p(m['exemplo']))+checklist(base+'-etica')
@@ -480,8 +485,12 @@ def modulo(m,guia=False):
         recursos=[r for r in c.RECURSOS if r['id'] in m['recursos'] and (guia or n!=6 or r['id']!='editar') and (guia or n!=5 or r['id']!='carta-juvenil')]
         tutoriais=''
         for r in recursos:
+            if base=='m5' and r['id']=='colorir':
+                continue
             tutoriais+=detalhe('Análise crítica do planejamento elaborado' if base=='m4' and r['id']=='revisao' else 'Perguntas que abrem diálogo e interação do grupo' if base=='m4' and r['id']=='perguntas' else 'Papel de carta A4' if base=='m5' and r['id']=='carta' else 'História em quadrinhos' if base=='m6' and r['id']=='quadrinhos' else 'Apresentação em slides' if base=='m6' and r['id']=='slides' else r['titulo'],recurso_html(r,base))
-            if base=='m5' and r['id']=='historia':tutoriais+=recursos_criativos_modulo5()
+            if base=='m5' and r['id']=='historia':
+                colorir=next(recurso for recurso in c.RECURSOS if recurso['id']=='colorir')
+                tutoriais+=recursos_criativos_modulo5(colorir)
         if n==2:tutoriais=visual()+tutoriais
         if n==7 and not guia:
             grupos=[]
