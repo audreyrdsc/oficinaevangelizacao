@@ -186,6 +186,7 @@ li>.plataforma-link{margin:6px 8px 6px 0}
 .comparar-ferramentas .btn:hover { background: #104a75; color: #fff; }
 
 .acoes-prompt>button.acao-trecho{display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;min-height:44px;padding:9px;margin:0;border:1px solid #a7b9d2;border-radius:10px;background:#fff;color:#263b5b;box-shadow:none}.acoes-prompt>button.acao-trecho:hover{background:#eef3fa;border-color:#62789c;color:#172b49}.acao-trecho svg{display:block;flex:none;width:24px;height:24px}
+.acoes-prompt>button.acao-musica{background:#fff4c7;border-color:#d09b22;color:#6b4b00;box-shadow:0 2px 7px rgba(140,98,0,.2);transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}.acoes-prompt>button.acao-musica img{display:block;width:24px;height:24px;object-fit:contain}.acoes-prompt>button.acao-musica:hover{background:#ffe58a;border-color:#a87500;color:#4d3500;transform:translateY(-2px) scale(1.06);box-shadow:0 6px 14px rgba(140,98,0,.32)}.acoes-prompt>button.acao-musica:focus-visible{outline:3px solid #8066d8;outline-offset:2px}
 
 .etapas-mediacao>p{text-align:justify}
 
@@ -200,3 +201,5 @@ li>.plataforma-link{margin:6px 8px 6px 0}
 .quadro-comparacao>.legenda-comparacao{padding:10px 14px;border-left:4px solid #37348b;border-radius:6px;background:#efeffb;color:#302d76;font-weight:700;line-height:1.5}
 
 #apres-form .apres-referencia-grupo{border:0;padding:0;margin:18px 0 0}.formulario #apres-form fieldset.apres-referencia-grupo>legend{padding:0;font-family:inherit;font-size:.9rem;font-weight:400;line-height:1.6;color:var(--ink)}#apres-form .apres-referencia-opcoes{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px}#apres-form .apres-referencia-opcoes label{display:inline-flex;align-items:center;gap:6px;margin:0;font-family:inherit;font-size:.9rem;font-weight:400;line-height:1.6;color:var(--ink);cursor:pointer}#apres-form .apres-referencia-opcoes input{width:auto;min-height:0;margin:0;accent-color:#2563eb}
+
+.descricao-video{padding:14px 18px;border:1px solid #b6d1e3;border-left:4px solid #2378a0;border-radius:10px;background:#edf6fb;color:#17253c}.descricao-video strong{color:#155f91}

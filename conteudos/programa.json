@@ -68,56 +68,56 @@
     {
       "nome": "NotebookLM",
       "url": "https://notebooklm.google.com",
-      "uso": "Sínteses e recursos de áudio a partir das fontes, se disponíveis.",
-      "limite": "Revisar o conteúdo e não tratar o áudio como fonte doutrinária. A disponibilidade dos recursos deve ser conferida na conta.",
+      "uso": "Estudo de fontes e, quando disponível, sínteses em áudio.",
+      "limite": "Leia e confira a fonte original; a disponibilidade e os limites dos recursos variam por conta.",
       "alternativa": "Leitura das fontes e narração ao vivo.",
       "fonte": "https://support.google.com/gemininotebook/answer/16213268?hl=pt-BR"
     },
     {
       "nome": "ElevenLabs",
       "url": "https://elevenlabs.io",
-      "uso": "Narração sintética. Usar voz de catálogo, sem clonar pessoas.",
-      "limite": "Plano gratuito limitado; conferir licença e exigências de atribuição antes de distribuir.",
+      "uso": "Narração sintética a partir de roteiro aprovado; use voz autorizada.",
+      "limite": "Plano, licença e exigências de atribuição variam; não clone pessoas nem distribua sem conferir as condições.",
       "alternativa": "Gravação da própria voz ou leitura ao vivo.",
       "fonte": "https://elevenlabs.io/pricing"
     },
     {
       "nome": "Suno",
       "url": "https://suno.com",
-      "uso": "Criação de músicas a partir de uma letra revisada.",
-      "limite": "Música sujeita a créditos, plano e licença; não presumir direitos comerciais.",
+      "uso": "Criação de música a partir de letra aprovada.",
+      "limite": "Créditos, plano e licença variam; não presuma direitos comerciais.",
       "alternativa": "Cantar letra original com melodia própria.",
       "fonte": "https://suno.com/pricing"
     },
     {
       "nome": "Udio",
       "url": "https://www.udio.com",
-      "uso": "Ferramenta de música avaliada como opção complementar.",
-      "limite": "Verificar créditos, disponibilidade de download e condições atuais. Não depender dela no encontro.",
+      "uso": "Criação de música como opção complementar.",
+      "limite": "Confira créditos, download e condições de uso; não dependa da ferramenta no encontro.",
       "alternativa": "Cantar letra original com melodia própria.",
       "fonte": "https://help.udio.com/en/"
     },
     {
       "nome": "CapCut",
       "url": "https://www.capcut.com/pt-br/",
-      "uso": "Editor para montar imagens, voz e legendas.",
-      "limite": "Recursos e exportações gratuitos variam. Escolher apenas elementos liberados na conta.",
+      "uso": "Edição de vídeo com imagens, voz e legendas.",
+      "limite": "Recursos e exportações gratuitos variam; use somente elementos liberados na conta.",
       "alternativa": "Sequência de imagens com leitura ao vivo.",
       "fonte": "https://www.capcut.com/tools/online-video-editor"
     },
     {
       "nome": "Canva",
       "url": "https://www.canva.com/pt_br/",
-      "uso": "Diagramação, slides e montagem de materiais.",
-      "limite": "Escolher elementos gratuitos e conferir se a exportação pede pagamento. IA e recursos premium têm condições próprias.",
+      "uso": "Diagramação de slides, imagens e materiais.",
+      "limite": "Prefira elementos gratuitos e confira se a exportação exige pagamento; recursos de IA têm condições próprias.",
       "alternativa": "Editor local já disponível; exportar em PDF, quando suportado.",
       "fonte": "https://www.canva.com/pricing/"
     },
     {
       "nome": "Flow",
       "url": "https://labs.google/fx/tools/flow",
-      "uso": "Vídeo generativo opcional.",
-      "limite": "Acesso, créditos e recursos variam. ChatGPT, Gemini e Grok também não garantem vídeo gratuito a toda conta.",
+      "uso": "Geração ou edição de vídeo, quando disponível.",
+      "limite": "Acesso, créditos, recursos e condições de uso variam; confira a conta antes de planejar a atividade.",
       "alternativa": "Storyboard ou sequência de imagens com narração ao vivo.",
       "fonte": "https://support.google.com/flow/"
     }
@@ -180,8 +180,8 @@
         "Leia a resposta, identifique uma inadequação e peça uma melhoria específica.",
         "Na demonstração de anexo, compare a descrição com a imagem real; sem suporte, descreva a cena em texto."
       ],
-      "prompt": "Atue como assistente pedagógico. Proponha uma atividade dialógica sobre cooperação para 12 crianças de 7 a 9 anos, em 15 minutos, com papel e lápis. Objetivo: reconhecer como oferecer ajuda sem impor. Entregue objetivo, passos, perguntas abertas e alternativa oral. Não invente citações, não exija relato pessoal e escreva em português do Brasil.",
-      "exemplo": "Genérico: “Crie uma atividade”. Contextualizado: informar turma e objetivo. Estruturado: acrescentar passos, duração e restrições. Refinado: pedir que uma tarefa escrita seja substituída por expressão oral, preservando o objetivo.",
+      "prompt": "Atue como assistente pedagógico. Proponha uma atividade dialógica sobre caridade no cotidiano para 12 crianças de 7 a 9 anos, em 15 minutos, com papel e lápis. Objetivo: reconhecer como oferecer ajuda sem impor. Entregue objetivo, passos, perguntas abertas e alternativa oral. Não invente citações, não exija relato pessoal e escreva em português do Brasil.",
+      "exemplo": "Genérico: informa a tarefa e o tema. Contextualizado: acrescenta público, duração e materiais. Estruturado: define também o objetivo, a organização da resposta e os cuidados. Refinamento de uma resposta: modifica uma atividade já produzida, preservando tema, objetivo, público e duração. Um comando mais longo, por si só, não garante um resultado melhor.",
       "revisao": "A resposta atende público, objetivo, tempo e formato? O refinamento resolveu a dificuldade sem criar outra?",
       "alternativa": "Se anexo ou imagem estiver bloqueado, descreva livros caídos e duas crianças no pátio. Se houver limite, revise a última resposta manualmente.",
       "sintese": "Um bom comando pode melhorar por meio de leitura crítica e diálogo.",
@@ -328,31 +328,32 @@
     },
     {
       "n": 7,
-      "titulo": "Produção multimídia e materiais para impressão",
+      "titulo": "Produção multimídia de áudios e vídeos",
       "tempo": 20,
-      "objetivo": "Experimentar brevemente um recurso de áudio, vídeo ou impressão com alternativa gratuita viável.",
-      "conceito": "Há duas seções independentes: A, multimídia; B, impressão. O percurso de mídia é roteiro, cenas ou voz, montagem, revisão e transcrição. Para impressão, configure o tamanho real e faça uma prova. Recursos de IA, exportação e licenças variam; não é necessário produzir todos os formatos na oficina.",
+      "objetivo": "Planejar e experimentar um recurso de áudio ou vídeo, com alternativa acessível e viável.",
+      "conceito": "Áudios e vídeos começam com um roteiro, uma letra ou um storyboard aprovado. Defina público, objetivo e duração; use vozes, imagens e músicas autorizadas, ofereça transcrição ou descrição e revise o arquivo completo antes de compartilhar. Recursos de IA, exportação e licenças variam; se a ferramenta não gerar o arquivo, use leitura ao vivo, gravação própria ou sequência de imagens.",
       "ferramentas": [
         "NotebookLM",
         "ElevenLabs",
         "Suno",
         "Udio",
         "CapCut",
+        "Flow",
         "Canva"
       ],
-      "demo": "A: apresente storyboard e vídeo local, identificado como esquemático e sem áudio; demonstre voz de catálogo ou leitura ao vivo. B: mostre um modelo A4, margens e visualização de impressão; exporte apenas se o editor da conta permitir sem pagamento.",
+      "demo": "Apresente o storyboard e o vídeo ilustrado de Lucas e Pedro; demonstre uma narração autorizada ou leitura ao vivo. Mostre como conferir duração, volume, legendas, descrição e créditos antes de utilizar o resultado.",
       "pratica": [
-        "Escolha uma opção: narração breve, storyboard, sequência ilustrada ou folha A4.",
-        "Use o prompt da opção e revise o texto antes de produzir.",
-        "Faça uma experimentação curta; se faltar recurso, use leitura ao vivo ou montagem manual.",
-        "Confira licença, compreensão sem áudio, transcrição ou espaço de escrita e legibilidade."
+        "Escolha uma opção: narração breve, canção original, storyboard ou sequência ilustrada.",
+        "Use o prompt correspondente e revise o roteiro, a letra ou as falas antes de produzir.",
+        "Faça uma experimentação curta; se faltar recurso, use leitura ao vivo, gravação própria ou montagem manual.",
+        "Confira licença, compreensão sem áudio, transcrição, descrição e coerência entre as cenas."
       ],
-      "prompt": "Planeje uma folha A4 vertical para evangelização de 7 a 9 anos sobre oferecer ajuda: título, duas situações fictícias, áreas amplas para desenhar ou escrever e uma pergunta final. Margens de 15 mm, alto contraste e pouca tinta. Dê alternativa oral, instruções para exportar PDF e lista de revisão. Sem dados pessoais ou citações inventadas. Use português do Brasil.",
-      "exemplo": "Storyboard autoral: 0–3 s livros caídos; 3–7 s convite; 7–11 s recolhem juntos; 11–15 s agradecimento. Alternativa equivalente: dois quadros com leitura ao vivo e pergunta aberta.",
-      "revisao": "O material tem licença adequada? Falas e legendas estão corretas? Existe alternativa textual? A impressão A4 não corta texto e deixa margens?",
-      "alternativa": "Grave a própria voz ou leia ao vivo; use imagens estáticas em vez de vídeo; monte A4 em editor de texto e use Imprimir → Salvar como PDF.",
-      "sintese": "Um recurso simples, revisado e acessível pode cumprir o mesmo objetivo de uma produção complexa.",
-      "facilitador": "4 min de multimídia; 4 min de impressão; 9 min de uma experimentação; 3 min de revisão e orientação para prática em casa.",
+      "prompt": "Planeje uma narrativa audiovisual breve para evangelização de 7 a 9 anos sobre oferecer ajuda: roteiro de até 1 minuto, duas situações fictícias, uma pergunta final, descrição das cenas, alternativa oral e lista de revisão. Use alto contraste, linguagem simples e nenhuma informação pessoal ou citação inventada. Escreva em português do Brasil.",
+      "exemplo": "Roteiro audiovisual autoral: 0–3 s livros caídos; 3–7 s convite; 7–11 s recolhem juntos; 11–15 s agradecimento. Inclua narração breve ou leitura ao vivo, uma pergunta aberta e descrição das imagens.",
+      "revisao": "O roteiro, a letra ou o storyboard foram aprovados antes da geração? A duração, as falas, o volume, as legendas e a descrição estão corretos? Há continuidade visual, alternativa acessível e licenças conferidas?",
+      "alternativa": "Grave a própria voz ou leia ao vivo; use imagens estáticas em vez de vídeo e monte a sequência manualmente.",
+      "sintese": "Um recurso audiovisual simples, revisado e acessível pode cumprir o mesmo objetivo de uma produção complexa.",
+      "facilitador": "4 min para escolher e revisar o roteiro; 8 min para experimentar áudio ou vídeo; 5 min para conferir acessibilidade e licenças; 3 min para compartilhar decisões.",
       "recursos": [
         "audio",
         "musica",
@@ -715,18 +716,51 @@
       "alternativas": "Gemini para roteiro; Canva ou editor de apresentações"
     },
     {
+      "id": "texto-voz",
+      "categoria": "Áudios",
+      "titulo": "Transformar texto em voz",
+      "prompt": "Questão 886 de O Livro dos Espíritos. Qual o verdadeiro sentido da palavra caridade, como a entendia Jesus? “Benevolência para com todos, indulgência para as imperfeições dos outros, perdão das ofensas.”",
+      "exemplo": "Exemplo de texto para narração: o trecho deve ser preservado literalmente e lido em velocidade normal.",
+      "passos": [
+        "Revise a redação e a pronúncia antes de aprovar.",
+        "Use voz autorizada e velocidade normal.",
+        "Ouça o áudio e confira a transcrição."
+      ],
+      "revisao": "O texto foi preservado literalmente? A voz está clara, autorizada e em velocidade normal?",
+      "campos": "Texto, público, voz e velocidade de reprodução",
+      "ferramenta": "IA com síntese de voz",
+      "alternativas": "Outra IA compatível ou gravação da própria voz"
+    },
+    {
+      "id": "podcast",
+      "categoria": "Áudios",
+      "titulo": "Podcast",
+      "prompt": "Crie um podcast educativo sobre a questão 886 de O Livro dos Espíritos: “Qual o verdadeiro sentido da palavra caridade, como a entendia Jesus? Benevolência para com todos, indulgência para as imperfeições dos outros, perdão das ofensas.” Toda a produção, incluindo abertura, falas, pausas, pergunta e encerramento, deve durar no máximo 1 minuto. Use dois personagens fictícios, apresente título, objetivo, pauta e falas claramente identificadas, com linguagem simples e sem solicitar relatos pessoais. Forneça a transcrição completa. Apresente primeiro o roteiro para revisão e pergunte: “O roteiro do podcast está aprovado ou deseja algum ajuste?”. Aguarde minha resposta e revise se necessário. Somente após a aprovação explícita, pergunte: “Posso gerar o podcast com as falas dos personagens usando este roteiro aprovado?”. Aguarde autorização explícita antes de gerar o áudio. Depois da autorização, use somente o roteiro aprovado, preserve a alternância entre os personagens, mantenha a velocidade normal e confira a duração real; se ultrapassar 1 minuto, proponha uma versão mais curta e peça nova aprovação. Confira clareza, volume, licenças e transcrição. Se não puder gerar o áudio, entregue o roteiro aprovado para leitura ao vivo ou gravação própria, sem afirmar que criou um arquivo.",
+      "exemplo": "Exemplo de pauta: abertura; pergunta sobre o sentido da caridade; explicação dialogada da benevolência, indulgência e perdão; pergunta final e encerramento. O roteiro completo deve caber em 1 minuto.",
+      "passos": [
+        "Defina a pauta e distribua as falas entre os dois personagens.",
+        "Revise o roteiro, cronometre e peça aprovação antes de gerar.",
+        "Peça autorização separada para gerar o podcast.",
+        "Garanta transcrição, velocidade normal e alternativa sem áudio."
+      ],
+      "revisao": "O podcast aborda a questão 886, preserva o texto da fonte, tem falas compreensíveis e não ultrapassa 1 minuto?",
+      "campos": "Questão 886, público, objetivo, roteiro, duração máxima de 1 minuto, falas, vozes e transcrição",
+      "ferramenta": "IA para roteiro e edição de áudio",
+      "alternativas": "Gravação própria, leitura ao vivo ou texto ilustrado"
+    },
+    {
       "id": "audio",
       "categoria": "Áudios",
       "titulo": "História narrada",
-      "prompt": "Escreva em português do Brasil. Contexto: evangelização espírita de 12 crianças de 7 a 9 anos; tema caridade no cotidiano; objetivo reconhecer atitudes de auxílio sem humilhar ninguém. Escreva roteiro autoral de narração de até 60 segundos: Ana percebe livros caídos, oferece ajuda e Lucas escolhe como participar. Indique pausas, voz acolhedora, descrição breve da cena e duas perguntas após a narrativa. Forneça transcrição. Não imite voz de pessoa real. Não invente citações ou referências. Diferencie criação autoral de conteúdo doutrinário e sinalize o que exige conferência humana.",
-      "exemplo": "Narração editorial: “No pátio, Lucas olhou os livros espalhados. Ana parou: quer ajuda? Lucas sorriu e explicou como poderiam recolher juntos.” Pausa. “Como você faria esse convite?”.",
+      "prompt": "Escreva em português do Brasil. Contexto: evangelização espírita de 12 crianças de 7 a 9 anos; tema caridade no cotidiano; objetivo reconhecer atitudes de auxílio sem humilhar ninguém. Escreva um roteiro autoral para uma produção narrada com duração total máxima de 1 minuto (60 segundos), incluindo toda a fala, a descrição da cena, as pausas e as duas perguntas finais. Ana percebe livros caídos, oferece ajuda e Lucas escolhe como participar. Use voz acolhedora, pausas breves e texto conciso, com cerca de 80 a 100 palavras no total como referência, ajustando ao ritmo de leitura. Após a narrativa, inclua duas perguntas curtas dentro do mesmo limite de tempo. Informe a duração estimada; se gerar áudio, confira sua duração real e encurte o texto ou as pausas até que o arquivo tenha no máximo 60 segundos, sem acelerar a voz a ponto de prejudicar a compreensão. Forneça transcrição. Apresente primeiro o roteiro completo e pergunte: “O roteiro da narrativa está de acordo ou deseja algum ajuste?”. Aguarde minha resposta e não gere áudio nessa etapa. Se eu solicitar alterações, revise o roteiro e peça nova aprovação. Somente após minha aprovação explícita do roteiro, pergunte: “Posso gerar o áudio com esta narrativa aprovada?”. Aguarde uma autorização explícita antes de gerar o áudio; a aprovação do roteiro, por si só, não autoriza a geração. Após a autorização, use exatamente o texto aprovado e respeite o limite total de 60 segundos. Se for necessário alterar o texto para cumprir esse limite, apresente a revisão e solicite novamente minha aprovação e autorização antes de gerar. Se a ferramenta não puder gerar áudio, informe a limitação e entregue o roteiro aprovado e orientações para narrá-lo na ElevenLabs ou gravá-lo, sem afirmar que criou um arquivo. Não imite voz de pessoa real. Não invente citações ou referências. Diferencie criação autoral de conteúdo doutrinário e sinalize o que exige conferência humana.",
+      "exemplo": "Trecho ilustrativo do roteiro: “No pátio, Lucas olhou os livros espalhados. Ana perguntou: quer ajuda? Lucas explicou como poderiam recolher juntos.” Após uma pausa breve: “Como você faria esse convite?”. O roteiro completo deve incluir duas perguntas e caber em até 1 minuto.",
       "passos": [
-        "Revise e cronometre o texto.",
-        "Use voz de catálogo autorizada se a conta permitir, ou grave sua própria voz.",
-        "Ouça, ajuste volume e disponibilize transcrição."
+        "Revise o roteiro, peça os ajustes necessários e aprove o texto antes de autorizar a geração do áudio.",
+        "Use uma voz de catálogo autorizada, quando disponível, ou grave sua própria voz. A narração completa, incluindo pausas e perguntas, deve durar no máximo 1 minuto.",
+        "Ouça o resultado, confira a fidelidade ao roteiro aprovado e a duração real. Ajuste o volume e disponibilize a transcrição."
       ],
-      "revisao": "A fala está inteligível, respeita licença e tem alternativa textual?",
-      "campos": "Tema, faixa etária, duração e materiais",
+      "revisao": "O áudio segue o roteiro aprovado e dura no máximo 1 minuto? Confira a clareza da voz, o volume, a autorização de uso e a transcrição.",
+      "campos": "Tema, público, roteiro, voz e ritmo de narração, respeitando o limite de 1 minuto",
       "ferramenta": "ElevenLabs",
       "alternativas": "Gravador do celular ou leitura ao vivo"
     },
@@ -734,17 +768,17 @@
       "id": "musica",
       "categoria": "Músicas",
       "titulo": "Canção educativa original",
-      "prompt": "Escreva em português do Brasil. Contexto: evangelização espírita de 12 crianças de 7 a 9 anos; tema caridade no cotidiano; objetivo reconhecer atitudes de auxílio sem humilhar ninguém. Crie letra autoral curta, duas estrofes de quatro versos e refrão, sobre ouvir antes de ajudar, para crianças de 7 a 9 anos. Linguagem simples, sem citar ou imitar artista ou canção. Sugira acompanhamento leve e explique que a licença da geração musical precisa ser conferida antes da divulgação. Não invente citações ou referências. Diferencie criação autoral de conteúdo doutrinário e sinalize o que exige conferência humana.",
-      "exemplo": "Refrão autoral: “Posso ouvir, posso cuidar / Antes de agir, vou perguntar”. É texto de exemplo para composição própria, não arquivo de áudio.",
+      "prompt": "Escreva em português do Brasil. Contexto: evangelização espírita de 12 crianças de 7 a 9 anos; tema caridade no cotidiano; objetivo reconhecer atitudes de auxílio sem humilhar ninguém. Crie uma canção autoral curta sobre ouvir antes de ajudar, para crianças de 7 a 9 anos, com linguagem simples. Limite toda a produção a 1 minuto, incluindo introdução, canto, pausas e encerramento. Apresente a letra completa e a duração estimada; não gere música ainda. Pergunte se aprovo a letra ou desejo ajustes e aguarde. Após a aprovação, peça autorização separada para gerar a canção. Use exatamente a letra aprovada, confira a duração real, a clareza e a licença; se ultrapassar 1 minuto, proponha ajuste e peça nova aprovação. Não imite artistas, canções ou vozes reais. Se não puder gerar áudio, entregue a letra aprovada e instruções de composição, sem afirmar que criou um arquivo. Não invente citações ou referências. Diferencie criação autoral de conteúdo doutrinário e sinalize o que exige conferência humana.",
+      "exemplo": "Refrão autoral: “Posso ouvir, posso cuidar / Antes de agir, vou perguntar”. Use como referência para revisão, não como arquivo de áudio.",
       "passos": [
-        "Revise a letra e a adequação ao objetivo.",
-        "Experimente Suno ou Udio apenas se houver acesso e licença adequados.",
-        "Sem acesso, leia ritmadamente ou use melodia original própria e registre autoria."
+        "Apresente e revise a letra antes de gerar.",
+        "Peça aprovação da letra e autorização separada para gerar.",
+        "Confira duração, clareza, licença e transcrição."
       ],
-      "revisao": "O conteúdo é original, compreensível e a distribuição é permitida?",
-      "campos": "Tema, faixa etária, duração e materiais",
-      "ferramenta": "Suno",
-      "alternativas": "Udio conforme acesso ou composição própria"
+      "revisao": "A letra foi aprovada? A canção é clara, autoral, adequada ao público e dura até 1 minuto?",
+      "campos": "Tema, público, letra, andamento, duração máxima e licença",
+      "ferramenta": "IA para composição musical",
+      "alternativas": "Outra IA musical ou melodia própria"
     },
     {
       "id": "storyboard",
@@ -1787,20 +1821,20 @@
       "titulo": "Criar roteiro de história narrada",
       "objetivo": "Escrever narrativa curta e transcrição.",
       "passos": [
-        "Revise e cronometre o texto.",
-        "Use voz de catálogo autorizada se a conta permitir, ou grave sua própria voz.",
-        "Ouça, ajuste volume e disponibilize transcrição."
+        "Revise o roteiro, peça os ajustes necessários e aprove o texto antes de autorizar a geração do áudio.",
+        "Use uma voz de catálogo autorizada, quando disponível, ou grave sua própria voz. A narração completa, incluindo pausas e perguntas, deve durar no máximo 1 minuto.",
+        "Ouça o resultado, confira a fidelidade ao roteiro aprovado e a duração real. Ajuste o volume e disponibilize a transcrição."
       ],
-      "prompt": "Escreva em português do Brasil. Contexto: evangelização espírita de 12 crianças de 7 a 9 anos; tema caridade no cotidiano; objetivo reconhecer atitudes de auxílio sem humilhar ninguém. Escreva roteiro autoral de narração de até 60 segundos: Ana percebe livros caídos, oferece ajuda e Lucas escolhe como participar. Indique pausas, voz acolhedora, descrição breve da cena e duas perguntas após a narrativa. Forneça transcrição. Não imite voz de pessoa real. Não invente citações ou referências. Diferencie criação autoral de conteúdo doutrinário e sinalize o que exige conferência humana.",
-      "esperado": "Narração editorial: “No pátio, Lucas olhou os livros espalhados. Ana parou: quer ajuda? Lucas sorriu e explicou como poderiam recolher juntos.” Pausa. “Como você faria esse convite?”.",
-      "criterios": "A fala está inteligível, respeita licença e tem alternativa textual?",
+      "prompt": "Escreva em português do Brasil. Contexto: evangelização espírita de 12 crianças de 7 a 9 anos; tema caridade no cotidiano; objetivo reconhecer atitudes de auxílio sem humilhar ninguém. Escreva um roteiro autoral para uma produção narrada com duração total máxima de 1 minuto (60 segundos), incluindo toda a fala, a descrição da cena, as pausas e as duas perguntas finais. Ana percebe livros caídos, oferece ajuda e Lucas escolhe como participar. Use voz acolhedora, pausas breves e texto conciso, com cerca de 80 a 100 palavras no total como referência, ajustando ao ritmo de leitura. Após a narrativa, inclua duas perguntas curtas dentro do mesmo limite de tempo. Informe a duração estimada; se gerar áudio, confira sua duração real e encurte o texto ou as pausas até que o arquivo tenha no máximo 60 segundos, sem acelerar a voz a ponto de prejudicar a compreensão. Forneça transcrição. Apresente primeiro o roteiro completo e pergunte: “O roteiro da narrativa está de acordo ou deseja algum ajuste?”. Aguarde minha resposta e não gere áudio nessa etapa. Se eu solicitar alterações, revise o roteiro e peça nova aprovação. Somente após minha aprovação explícita do roteiro, pergunte: “Posso gerar o áudio com esta narrativa aprovada?”. Aguarde uma autorização explícita antes de gerar o áudio; a aprovação do roteiro, por si só, não autoriza a geração. Após a autorização, use exatamente o texto aprovado e respeite o limite total de 60 segundos. Se for necessário alterar o texto para cumprir esse limite, apresente a revisão e solicite novamente minha aprovação e autorização antes de gerar. Se a ferramenta não puder gerar áudio, informe a limitação e entregue o roteiro aprovado e orientações para narrá-lo na ElevenLabs ou gravá-lo, sem afirmar que criou um arquivo. Não imite voz de pessoa real. Não invente citações ou referências. Diferencie criação autoral de conteúdo doutrinário e sinalize o que exige conferência humana.",
+      "esperado": "Trecho ilustrativo do roteiro: “No pátio, Lucas olhou os livros espalhados. Ana perguntou: quer ajuda? Lucas explicou como poderiam recolher juntos.” Após uma pausa breve: “Como você faria esse convite?”. O roteiro completo deve incluir duas perguntas e caber em até 1 minuto.",
+      "criterios": "O áudio segue o roteiro aprovado e dura no máximo 1 minuto? Confira a clareza da voz, o volume, a autorização de uso e a transcrição.",
       "reflexao": "Que alteração você decidiu fazer após revisar? Como ela melhora a aprendizagem?",
       "nivel": "Intermediário",
       "tempo": 25,
       "tipo": "Áudio",
       "ferramenta": "ElevenLabs",
       "alternativas": "Gravador do celular ou leitura ao vivo",
-      "campos": "Tema, faixa etária, duração e materiais",
+      "campos": "Tema, público, roteiro, voz e ritmo de narração, respeitando o limite de 1 minuto",
       "necessarios": "Leitura do módulo correspondente; uma conta própria acessível ou a alternativa manual indicada.",
       "desafio": "Adapte o resultado a outra faixa etária e justifique uma decisão.",
       "limite": "Se atingir a cota, guarde o comando e continue com leitura, desenho ou revisão manual. Use a ferramenta alternativa se já tiver conta; não compartilhe senhas nem contrate plano para concluir. Anexos: envie somente arquivo autorizado; sem suporte, cole um trecho permitido ou descreva a referência."
@@ -1811,20 +1845,20 @@
       "titulo": "Produzir narração em áudio",
       "objetivo": "Gravar ou gerar voz autorizada e revisar escuta.",
       "passos": [
-        "Revise e cronometre o texto.",
-        "Use voz de catálogo autorizada se a conta permitir, ou grave sua própria voz.",
-        "Ouça, ajuste volume e disponibilize transcrição."
+        "Revise o roteiro, peça os ajustes necessários e aprove o texto antes de autorizar a geração do áudio.",
+        "Use uma voz de catálogo autorizada, quando disponível, ou grave sua própria voz. A narração completa, incluindo pausas e perguntas, deve durar no máximo 1 minuto.",
+        "Ouça o resultado, confira a fidelidade ao roteiro aprovado e a duração real. Ajuste o volume e disponibilize a transcrição."
       ],
-      "prompt": "Escreva em português do Brasil. Contexto: evangelização espírita de 12 crianças de 7 a 9 anos; tema caridade no cotidiano; objetivo reconhecer atitudes de auxílio sem humilhar ninguém. Escreva roteiro autoral de narração de até 60 segundos: Ana percebe livros caídos, oferece ajuda e Lucas escolhe como participar. Indique pausas, voz acolhedora, descrição breve da cena e duas perguntas após a narrativa. Forneça transcrição. Não imite voz de pessoa real. Não invente citações ou referências. Diferencie criação autoral de conteúdo doutrinário e sinalize o que exige conferência humana. Inclua instruções para gravar ou gerar e revisar o áudio, sem afirmar que produziu um arquivo se apenas escreveu o roteiro.",
-      "esperado": "Narração editorial: “No pátio, Lucas olhou os livros espalhados. Ana parou: quer ajuda? Lucas sorriu e explicou como poderiam recolher juntos.” Pausa. “Como você faria esse convite?”.",
-      "criterios": "A fala está inteligível, respeita licença e tem alternativa textual?",
+      "prompt": "Escreva em português do Brasil. Contexto: evangelização espírita de 12 crianças de 7 a 9 anos; tema caridade no cotidiano; objetivo reconhecer atitudes de auxílio sem humilhar ninguém. Escreva um roteiro autoral para uma produção narrada com duração total máxima de 1 minuto (60 segundos), incluindo toda a fala, a descrição da cena, as pausas e as duas perguntas finais. Ana percebe livros caídos, oferece ajuda e Lucas escolhe como participar. Use voz acolhedora, pausas breves e texto conciso, com cerca de 80 a 100 palavras no total como referência, ajustando ao ritmo de leitura. Após a narrativa, inclua duas perguntas curtas dentro do mesmo limite de tempo. Informe a duração estimada; se gerar áudio, confira sua duração real e encurte o texto ou as pausas até que o arquivo tenha no máximo 60 segundos, sem acelerar a voz a ponto de prejudicar a compreensão. Forneça transcrição. Apresente primeiro o roteiro completo e pergunte: “O roteiro da narrativa está de acordo ou deseja algum ajuste?”. Aguarde minha resposta e não gere áudio nessa etapa. Se eu solicitar alterações, revise o roteiro e peça nova aprovação. Somente após minha aprovação explícita do roteiro, pergunte: “Posso gerar o áudio com esta narrativa aprovada?”. Aguarde uma autorização explícita antes de gerar o áudio; a aprovação do roteiro, por si só, não autoriza a geração. Após a autorização, use exatamente o texto aprovado e respeite o limite total de 60 segundos. Se for necessário alterar o texto para cumprir esse limite, apresente a revisão e solicite novamente minha aprovação e autorização antes de gerar. Se a ferramenta não puder gerar áudio, informe a limitação e entregue o roteiro aprovado e orientações para narrá-lo na ElevenLabs ou gravá-lo, sem afirmar que criou um arquivo. Não imite voz de pessoa real. Não invente citações ou referências. Diferencie criação autoral de conteúdo doutrinário e sinalize o que exige conferência humana. Inclua instruções para gravar ou gerar e revisar o áudio, sem afirmar que produziu um arquivo se apenas escreveu o roteiro.",
+      "esperado": "Trecho ilustrativo do roteiro: “No pátio, Lucas olhou os livros espalhados. Ana perguntou: quer ajuda? Lucas explicou como poderiam recolher juntos.” Após uma pausa breve: “Como você faria esse convite?”. O roteiro completo deve incluir duas perguntas e caber em até 1 minuto.",
+      "criterios": "O áudio segue o roteiro aprovado e dura no máximo 1 minuto? Confira a clareza da voz, o volume, a autorização de uso e a transcrição.",
       "reflexao": "Que alteração você decidiu fazer após revisar? Como ela melhora a aprendizagem?",
       "nivel": "Intermediário",
       "tempo": 25,
       "tipo": "Áudio",
       "ferramenta": "ElevenLabs",
       "alternativas": "Gravador do celular ou leitura ao vivo",
-      "campos": "Tema, faixa etária, duração e materiais",
+      "campos": "Tema, público, roteiro, voz e ritmo de narração, respeitando o limite de 1 minuto",
       "necessarios": "Leitura do módulo correspondente; uma conta própria acessível ou a alternativa manual indicada.",
       "desafio": "Adapte o resultado a outra faixa etária e justifique uma decisão.",
       "limite": "Se atingir a cota, guarde o comando e continue com leitura, desenho ou revisão manual. Use a ferramenta alternativa se já tiver conta; não compartilhe senhas nem contrate plano para concluir. Anexos: envie somente arquivo autorizado; sem suporte, cole um trecho permitido ou descreva a referência."
@@ -1835,20 +1869,20 @@
       "titulo": "Criar música educativa",
       "objetivo": "Produzir letra original e avaliar licença de áudio.",
       "passos": [
-        "Revise a letra e a adequação ao objetivo.",
-        "Experimente Suno ou Udio apenas se houver acesso e licença adequados.",
-        "Sem acesso, leia ritmadamente ou use melodia original própria e registre autoria."
+        "Apresente e revise a letra antes de gerar.",
+        "Peça aprovação da letra e autorização separada para gerar.",
+        "Confira duração, clareza, licença e transcrição."
       ],
-      "prompt": "Escreva em português do Brasil. Contexto: evangelização espírita de 12 crianças de 7 a 9 anos; tema caridade no cotidiano; objetivo reconhecer atitudes de auxílio sem humilhar ninguém. Crie letra autoral curta, duas estrofes de quatro versos e refrão, sobre ouvir antes de ajudar, para crianças de 7 a 9 anos. Linguagem simples, sem citar ou imitar artista ou canção. Sugira acompanhamento leve e explique que a licença da geração musical precisa ser conferida antes da divulgação. Não invente citações ou referências. Diferencie criação autoral de conteúdo doutrinário e sinalize o que exige conferência humana.",
-      "esperado": "Refrão autoral: “Posso ouvir, posso cuidar / Antes de agir, vou perguntar”. É texto de exemplo para composição própria, não arquivo de áudio.",
-      "criterios": "O conteúdo é original, compreensível e a distribuição é permitida?",
+      "prompt": "Escreva em português do Brasil. Contexto: evangelização espírita de 12 crianças de 7 a 9 anos; tema caridade no cotidiano; objetivo reconhecer atitudes de auxílio sem humilhar ninguém. Crie uma canção autoral curta sobre ouvir antes de ajudar, para crianças de 7 a 9 anos, com linguagem simples. Limite toda a produção a 1 minuto, incluindo introdução, canto, pausas e encerramento. Apresente a letra completa e a duração estimada; não gere música ainda. Pergunte se aprovo a letra ou desejo ajustes e aguarde. Após a aprovação, peça autorização separada para gerar a canção. Use exatamente a letra aprovada, confira a duração real, a clareza e a licença; se ultrapassar 1 minuto, proponha ajuste e peça nova aprovação. Não imite artistas, canções ou vozes reais. Se não puder gerar áudio, entregue a letra aprovada e instruções de composição, sem afirmar que criou um arquivo. Não invente citações ou referências. Diferencie criação autoral de conteúdo doutrinário e sinalize o que exige conferência humana.",
+      "esperado": "Refrão autoral: “Posso ouvir, posso cuidar / Antes de agir, vou perguntar”. Use como referência para revisão, não como arquivo de áudio.",
+      "criterios": "A letra foi aprovada? A canção é clara, autoral, adequada ao público e dura até 1 minuto?",
       "reflexao": "Que alteração você decidiu fazer após revisar? Como ela melhora a aprendizagem?",
       "nivel": "Intermediário",
       "tempo": 25,
       "tipo": "Música",
-      "ferramenta": "Suno",
-      "alternativas": "Udio conforme acesso ou composição própria",
-      "campos": "Tema, faixa etária, duração e materiais",
+      "ferramenta": "IA para composição musical",
+      "alternativas": "Outra IA musical ou melodia própria",
+      "campos": "Tema, público, letra, andamento, duração máxima e licença",
       "necessarios": "Leitura do módulo correspondente; uma conta própria acessível ou a alternativa manual indicada.",
       "desafio": "Adapte o resultado a outra faixa etária e justifique uma decisão.",
       "limite": "Se atingir a cota, guarde o comando e continue com leitura, desenho ou revisão manual. Use a ferramenta alternativa se já tiver conta; não compartilhe senhas nem contrate plano para concluir. Anexos: envie somente arquivo autorizado; sem suporte, cole um trecho permitido ou descreva a referência."
