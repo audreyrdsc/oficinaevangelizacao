@@ -20,19 +20,26 @@ report={'tipo':'análise estática de HTML e SVG, sem navegador','paginas':{},'p
 for p in plataformas:
     arquivo=ROOT/'assets/imagens/plataformas'/p['icone']
     try:
-        svg=ET.fromstring(arquivo.read_text(encoding='utf-8'))
-        assert svg.tag.endswith('svg') and svg.get('viewBox'), 'SVG sem viewBox'
-        for node in svg.iter():
-            assert node.tag.split('}')[-1] not in ['script','foreignObject','image'], 'SVG com conteúdo ativo ou imagem externa'
-            for k,v in node.attrib.items():
-                assert not k.lower().startswith('on'), 'Evento incorporado no SVG'
-                assert not(k.endswith('href') and not v.startswith('#')), 'Referência externa no SVG'
+        if arquivo.suffix.lower()=='.svg':
+            svg=ET.fromstring(arquivo.read_text(encoding='utf-8'))
+            assert svg.tag.endswith('svg') and svg.get('viewBox'), 'SVG sem viewBox'
+            for node in svg.iter():
+                assert node.tag.split('}')[-1] not in ['script','foreignObject','image'], 'SVG com conteúdo ativo ou imagem externa'
+                for k,v in node.attrib.items():
+                    assert not k.lower().startswith('on'), 'Evento incorporado no SVG'
+                    assert not(k.endswith('href') and not v.startswith('#')), 'Referência externa no SVG'
+        elif arquivo.suffix.lower()=='.png':
+            assert arquivo.read_bytes()[:8]==b'\x89PNG\r\n\x1a\n', 'PNG inválido'
+        else:
+            raise ValueError('Formato de ícone não suportado')
     except Exception as e:report['erros'].append(f'{arquivo.name}: {e}')
 for pagina in ROOT.glob('*.html'):
     parser=Links();parser.feed(pagina.read_text(encoding='utf-8'));total=0;nomes=set()
     for link in parser.links:
         a=link['attrs'];p=por_url.get(a.get('href','').rstrip('/'))
         if not p:continue
+        if 'fonte-oficial' in a.get('class','').split():
+            continue
         total+=1;nomes.add(p['nome'])
         try:
             assert 'plataforma-link' in a.get('class','').split(), 'Acesso sem ícone'

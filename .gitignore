@@ -1,6 +1,12 @@
 /recuperacao/
 /validacao/
 /referencias/designs/
+AGENTS.md
+PLANO_IMPLEMENTACAO.md
+REGISTRO_ALTERACOES.md
+RELATORIO_IMPLEMENTACAO.md
+/conteudos/origem-anterior.json
+/referencias/interatividade-original.js
 *.zip
 __pycache__/
 *.py[cod]

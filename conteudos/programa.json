@@ -116,6 +116,33 @@
       "limite": "Prefira elementos gratuitos e confira se a exportação exige pagamento; recursos de IA têm condições próprias.",
       "alternativa": "Editor local já disponível; exportar em PDF, quando suportado.",
       "fonte": "https://www.canva.com/pricing/"
+    },
+    {
+      "nome": "Google Vids",
+      "url": "https://workspace.google.com/products/vids/",
+      "uso": "Criação e edição de vídeos com recursos de IA, quando disponíveis.",
+      "exemplo": "Montar um vídeo curto a partir de um storyboard revisado.",
+      "limite": "Acesso, recursos, créditos e condições de uso variam conforme a conta e o plano.",
+      "alternativa": "Flow, CapCut ou sequência de imagens com leitura ao vivo.",
+      "fonte": "https://workspace.google.com/products/vids/"
+    },
+    {
+      "nome": "Every Pixel",
+      "url": "https://app.everypixel.com/",
+      "uso": "Busca e exploração de referências visuais para planejar cenas.",
+      "exemplo": "Pesquisar referências visuais sem substituir a revisão de direitos de uso.",
+      "limite": "Resultados, licenças e acesso variam; confira a origem e as condições de cada imagem.",
+      "alternativa": "Biblioteca autorizada ou criação manual de referências.",
+      "fonte": "https://app.everypixel.com/"
+    },
+    {
+      "nome": "VidoGrid",
+      "url": "https://vidogrid.ai/",
+      "uso": "Ferramenta de vídeo para experimentar uma sequência a partir do planejamento.",
+      "exemplo": "Testar uma animação curta usando o storyboard aprovado.",
+      "limite": "Recursos, créditos, exportação e condições de uso variam conforme a conta.",
+      "alternativa": "Google Vids, Flow, CapCut ou montagem manual.",
+      "fonte": "https://vidogrid.ai/"
     }
   ],
   "MULTIMIDIA": [
@@ -180,6 +207,33 @@
       "limite": "Acesso, créditos, recursos e condições de uso variam; confira a conta antes de planejar a atividade.",
       "alternativa": "Storyboard ou sequência de imagens com narração ao vivo.",
       "fonte": "https://support.google.com/flow/"
+    },
+    {
+      "nome": "Google Vids",
+      "url": "https://workspace.google.com/products/vids/",
+      "uso": "Criação e edição de vídeos com recursos de IA, quando disponíveis.",
+      "exemplo": "Montar um vídeo curto a partir de um storyboard revisado.",
+      "limite": "Acesso, recursos, créditos e condições de uso variam conforme a conta e o plano.",
+      "alternativa": "Flow, CapCut ou sequência de imagens com leitura ao vivo.",
+      "fonte": "https://workspace.google.com/products/vids/"
+    },
+    {
+      "nome": "Every Pixel",
+      "url": "https://app.everypixel.com/",
+      "uso": "Busca e exploração de referências visuais para planejar cenas.",
+      "exemplo": "Pesquisar referências visuais sem substituir a revisão de direitos de uso.",
+      "limite": "Resultados, licenças e acesso variam; confira a origem e as condições de cada imagem.",
+      "alternativa": "Biblioteca autorizada ou criação manual de referências.",
+      "fonte": "https://app.everypixel.com/"
+    },
+    {
+      "nome": "VidoGrid",
+      "url": "https://vidogrid.ai/",
+      "uso": "Ferramenta de vídeo para experimentar uma sequência a partir do planejamento.",
+      "exemplo": "Testar uma animação curta usando o storyboard aprovado.",
+      "limite": "Recursos, créditos, exportação e condições de uso variam conforme a conta.",
+      "alternativa": "Google Vids, Flow, CapCut ou montagem manual.",
+      "fonte": "https://vidogrid.ai/"
     }
   ],
   "CHECKLIST": [
@@ -412,14 +466,15 @@
       "prompt": "Planeje uma narrativa audiovisual breve para evangelização de 7 a 9 anos sobre oferecer ajuda: roteiro de até 1 minuto, duas situações fictícias, uma pergunta final, descrição das cenas, alternativa oral e lista de revisão. Use alto contraste, linguagem simples e nenhuma informação pessoal ou citação inventada. Escreva em português do Brasil.",
       "exemplo": "Roteiro audiovisual autoral: 0–3 s livros caídos; 3–7 s convite; 7–11 s recolhem juntos; 11–15 s agradecimento. Inclua narração breve ou leitura ao vivo, uma pergunta aberta e descrição das imagens.",
       "revisao": "O roteiro, a letra ou o storyboard foram aprovados antes da geração? A duração, as falas, o volume, as legendas e a descrição estão corretos? Há continuidade visual, alternativa acessível e licenças conferidas?",
-      "alternativa": "Grave a própria voz ou leia ao vivo; use imagens estáticas em vez de vídeo e monte a sequência manualmente.",
-      "sintese": "Um recurso audiovisual simples, revisado e acessível pode cumprir o mesmo objetivo de uma produção complexa.",
+      "alternativa": "Se faltar geração de áudio, use leitura ao vivo ou gravação própria do roteiro ou da letra aprovados. Se faltar vídeo, apresente o storyboard ou uma sequência de imagens estáticas com narração, legendas e descrição. Revise duração, licenças e acessibilidade antes do uso.",
+      "sintese": "Narrativa, música, podcast ou vídeo só cumprem sua função quando o conteúdo aprovado é respeitado, a duração e a clareza são conferidas e há transcrição, descrição e licença. Uma alternativa simples também pode atender ao objetivo.",
       "facilitador": "4 min para escolher e revisar o roteiro; 8 min para experimentar áudio ou vídeo; 5 min para conferir acessibilidade e licenças; 3 min para compartilhar decisões.",
       "recursos": [
         "audio",
         "musica",
         "storyboard",
-        "video"
+        "video",
+        "animacao-storyboard"
       ]
     },
     {
@@ -841,34 +896,51 @@
     {
       "id": "storyboard",
       "categoria": "Vídeos",
-      "titulo": "Storyboard de 15 segundos",
-      "prompt": "Escreva em português do Brasil. Contexto: evangelização espírita de 12 crianças de 7 a 9 anos; tema caridade no cotidiano; objetivo reconhecer atitudes de auxílio sem humilhar ninguém. Elabore um storyboard de 15 segundos em quatro cenas: 0–3 s, livros no chão; 3–7 s, Ana oferece ajuda; 7–11 s, os dois recolhem juntos; 11–15 s, Lucas agradece. Para cada cena, informe duração, quadro, ação, personagens, enquadramento, fala, som e transição. Antes das cenas, escolha e registre um único estilo visual para todo o projeto — por exemplo, aquarela, cartoon ou outro estilo definido pelo usuário — incluindo técnica, traço, textura, acabamento e paleta. Exija o uso exatamente desse mesmo estilo em todas as imagens dos personagens, do cenário e dos elementos; não misture estilos, técnicas, traços, texturas ou paletas e não altere o meio visual entre cenas. Antes das cenas, crie uma ficha de continuidade com as características fixas de cada personagem — fisionomia, cabelo, pele, roupas, cores, acessórios e proporções — e do cenário — local, iluminação, paleta, perspectiva, objetos e posições. Repita a descrição do estilo único e da ficha de continuidade em cada cena e no prompt final para a ferramenta de vídeo. Preserve exatamente essas características, o estilo visual e os elementos recorrentes em todas as cenas; não troque roupas, cores, objetos, arquitetura ou disposição do cenário sem solicitar e justificar a mudança. Varie apenas pose, expressão e ação quando o roteiro indicar. Inclua transcrição e alternativa sem áudio. Primeiro apresente apenas o storyboard para revisão e pergunte se está aprovado ou se desejo ajustes. Depois da aprovação, crie uma seção “Prompt para produção do vídeo” com um texto completo e pronto para colar em uma ferramenta de vídeo, contendo exatamente o storyboard aprovado, a ficha de continuidade, o estilo visual único, duração, formato, cenário, personagens, ações, falas, sons, enquadramentos, transições, legendas, transcrição e alternativa acessível. Ao final, se a interface permitir, apresente um botão ou link funcional chamado “Copiar prompt para produção do vídeo” que copie somente esse novo prompt. Caso não permita, mostre o texto em um bloco selecionável e instrua o usuário a copiá-lo. Não simule controles clicáveis que não funcionem. Não gere o vídeo nesta etapa nem afirme que o storyboard é um arquivo de vídeo. Não invente citações ou referências. Diferencie criação autoral de conteúdo doutrinário e sinalize o que exige conferência humana.",
-      "exemplo": "Storyboard editorial: plano aberto dos livros; plano médio com convite; mãos recolhendo; ambos lado a lado. Falas: “Quer ajuda?” e “Obrigado!”.",
+      "titulo": "Criação de Storyboard",
+      "prompt": "Escreva em português do Brasil. Contexto: encontro de Evangelização Espírita com 12 participantes; público: Infância; faixa etária: 7 e 8 anos — 1º Ciclo da Infância; tema: caridade no cotidiano; objetivo: reconhecer atitudes de auxílio sem humilhar ninguém. Elabore um storyboard de 15 segundos em quatro cenas: 0–3 s, livros no chão; 3–7 s, Ana oferece ajuda; 7–11 s, os dois recolhem juntos; 11–15 s, Lucas agradece. Personagens: Ana e Lucas, fictícios. Cenário: pátio escolar acolhedor. Estilo visual único: aquarela, com técnica, traço, textura, acabamento e paleta coerentes. Formato: horizontal 16:9.\n\nPara cada cena, informe duração, quadro, ação, personagens, enquadramento, fala, som e transição. Antes das cenas, registre um único estilo visual para todo o projeto, incluindo técnica, traço, textura, acabamento e paleta. Use exatamente esse mesmo estilo em todas as imagens dos personagens, do cenário e dos elementos; não misture estilos, técnicas, traços, texturas ou paletas. Crie uma ficha de continuidade com as características fixas de cada personagem — fisionomia, cabelo, pele, roupas, cores, acessórios e proporções — e do cenário — local, iluminação, paleta, perspectiva, objetos e posições. Repita o estilo único e a ficha de continuidade em cada cena e no prompt final para a ferramenta de vídeo. Preserve essas características e varie apenas pose, expressão e ação quando o roteiro indicar. Inclua transcrição, legendas e alternativa sem áudio. Primeiro apresente apenas o storyboard para revisão e pergunte se está aprovado ou se desejo ajustes. Depois da aprovação, crie uma seção “Prompt para produção do vídeo” com texto completo e pronto para colar, contendo exatamente o storyboard aprovado, a ficha de continuidade, o estilo visual único, duração, formato, cenário, personagens, ações, falas, sons, enquadramentos, transições, legendas, transcrição e alternativa acessível. Limite essa seção a no máximo 9.500 caracteres, contando espaços; se exceder, compacte a redação sem omitir requisitos essenciais. Ao final, se a interface permitir, apresente um botão ou link funcional chamado “Copiar prompt para produção do vídeo” que copie somente esse novo prompt. Caso não permita, mostre o texto em um bloco selecionável e instrua o usuário a copiá-lo. Não simule controles clicáveis que não funcionem. Não gere o vídeo nesta etapa nem afirme que o storyboard é um arquivo de vídeo. Não invente citações ou referências. Diferencie criação autoral de conteúdo doutrinário e sinalize o que exige conferência humana.",
+      "exemplo": "Storyboard de referência: quatro cenas em 15 segundos — livros no chão; convite para ajudar; recolha conjunta; agradecimento. Cada cena registra tempo, quadro, ação, personagens, enquadramento, fala, som e transição, mantendo o mesmo estilo visual e a continuidade dos personagens, do cenário e dos elementos. É uma referência para revisão, não um vídeo gerado.",
       "passos": [
-        "Escreva as quatro cenas com tempos.",
-        "Use os quadros início e fim como apoio esquemático.",
-        "Compare ações, falas e continuidade antes de animar."
+        "Descreva as quatro cenas com tempos e registre o estilo visual único.",
+        "Crie a ficha de continuidade dos personagens, do cenário e dos elementos recorrentes.",
+        "Compare ações, falas, transições e continuidade antes de produzir o vídeo."
       ],
-      "revisao": "Os tempos somam 15 segundos e a ação é compreensível sem áudio?",
+      "revisao": "Os tempos somam 15 segundos? O storyboard é compreensível sem áudio e preserva o mesmo estilo e as características em todas as cenas?",
       "campos": "Tema, faixa etária, duração e materiais",
       "ferramenta": "ChatGPT",
       "alternativas": "Gemini ou Claude"
+    },
+    {
+      "id": "animacao-storyboard",
+      "categoria": "Vídeos",
+      "titulo": "Animação a partir do Storyboard",
+      "prompt": "Escreva em português do Brasil. Contexto: evangelização espírita de 12 crianças de 7 a 9 anos; tema caridade no cotidiano; objetivo reconhecer atitudes de auxílio sem humilhar ninguém. Envie à IA de vídeo escolhida o storyboard aprovado e gerado na atividade anterior; se o arquivo ou texto não estiver presente e legível, solicite-o e aguarde. Transforme-o em um plano para animação de até 15 segundos, em quatro cenas, mantendo exatamente a ficha de continuidade, o estilo visual único, a fisionomia, as roupas, as proporções, o cenário, a iluminação, a paleta e os elementos recorrentes. Não misture estilos nem invente personagens, falas, objetos ou acontecimentos. Para cada cena, informe duração, movimento dos personagens e objetos, câmera e enquadramento, fala, som, transição, legenda e descrição acessível. Preserve a ordem do storyboard e faça a soma dos tempos. Primeiro apresente apenas o plano de animação para revisão e pergunte: “O plano de animação está aprovado ou deseja algum ajuste?”. Aguarde minha resposta e revise se necessário. Depois da aprovação, crie uma seção “Prompt para produção do vídeo” pronta para colar na ferramenta escolhida, com no máximo 9.500 caracteres, contando espaços; se exceder, compacte a redação sem omitir os requisitos essenciais, a ficha de continuidade, o estilo visual, a acessibilidade e as falas aprovadas. Pergunte se autorizo a geração do vídeo e aguarde autorização explícita, separada da aprovação do plano. Somente depois das duas confirmações, use exatamente o plano aprovado, sem acrescentar cenas ou alterar características. Confira duração, continuidade, áudio, legendas, transcrição, descrição acessível, créditos e licença. Se não puder gerar o vídeo, entregue o prompt aprovado e uma alternativa com sequência de imagens ou edição manual, sem afirmar que criou um arquivo. Não invente citações ou referências. Diferencie criação autoral de conteúdo doutrinário e sinalize o que exige conferência humana. Não invente citações ou referências. Diferencie criação autoral de conteúdo doutrinário e sinalize o que exige conferência humana.",
+      "exemplo": "Plano editorial: envie à IA escolhida o storyboard aprovado na atividade anterior e transforme-o em quatro cenas curtas, com movimentos discretos, continuidade visual, legendas e descrição acessível. O plano deve ser revisado antes da geração e não é um vídeo pronto.",
+      "passos": [
+        "Envie à IA escolhida o storyboard aprovado na atividade anterior e confirme a duração total.",
+        "Descreva movimentos, câmera, áudio e transições sem alterar estilo, cenário, personagens ou elementos recorrentes.",
+        "Revise o plano, a acessibilidade e a soma dos tempos; peça aprovação antes de produzir o vídeo.",
+        "Após a aprovação e a autorização separada, produza o vídeo e compare o resultado com o storyboard aprovado."
+      ],
+      "revisao": "A IA recebeu o storyboard aprovado? O vídeo segue seu estilo e ficha de continuidade? A duração, as falas, as legendas, a transcrição e a descrição acessível estão corretas?",
+      "campos": "Storyboard aprovado da atividade anterior, IA escolhida, público, duração, formato, estilo visual, continuidade, áudio, legendas e acessibilidade",
+      "ferramenta": "IA de vídeo escolhida, como Flow ou Google Vids",
+      "alternativas": "CapCut, Canva ou sequência de imagens com leitura ao vivo"
     },
     {
       "id": "video",
       "categoria": "Vídeos",
       "titulo": "Animação com imagem de referência",
       "prompt": "Escreva em português do Brasil. Contexto: evangelização espírita de 12 crianças de 7 a 9 anos; tema caridade no cotidiano; objetivo reconhecer atitudes de auxílio sem humilhar ninguém. Usando imagens autorizadas que eu anexar, planeje ou gere vídeo de até 15 segundos sobre solidariedade. Se não houver imagens, peça-as. Preserve rostos, roupas, cenário, luz e 16:9. Ana oferece ajuda, ambos recolhem livros e Lucas agradece. Use quadro final apenas se suportado; se o limite for menor, simplifique a ação. Áudio e sincronização são opcionais. Não declare arquivo pronto se apenas entregar roteiro. Não invente citações ou referências. Diferencie criação autoral de conteúdo doutrinário e sinalize o que exige conferência humana.",
-      "exemplo": "O vídeo local demonstracao.mp4 é montagem esquemática sem áudio. Alternativa válida: apresentar os dois quadros em sequência e fazer leitura ao vivo.",
+      "exemplo": "Use o mesmo storyboard aprovado na atividade anterior como base para orientar a IA de vídeo. Anexe as imagens de referência, preserve a continuidade e revise o resultado antes de compartilhar.",
       "passos": [
-        "Verifique acesso e duração antes de tentar gerar.",
-        "Anexe imagem autorizada, descreva movimento e preservações.",
-        "Revise resultado ou monte sequência no editor com legendas e transcrição."
+        "Use o mesmo storyboard aprovado na atividade anterior; verifique acesso, imagens autorizadas e duração.",
+        "Anexe as imagens e descreva movimentos e preservações; mantenha personagens, cenário, luz e proporção 16:9.",
+        "Revise o resultado, as legendas, a transcrição e a alternativa sem áudio."
       ],
-      "revisao": "Há continuidade? Nenhuma imagem real foi usada sem autorização? A fala está correta?",
-      "campos": "Tema, faixa etária, duração e materiais",
-      "ferramenta": "Grok ou Gemini com vídeo habilitado",
-      "alternativas": "CapCut, Canva ou sequência de imagens com leitura"
+      "revisao": "A IA recebeu o mesmo storyboard aprovado anteriormente? Há continuidade entre as imagens, personagens e cenário? A duração, as legendas, a transcrição e as autorizações foram conferidas?",
+      "campos": "Storyboard aprovado na atividade anterior, imagens autorizadas, público, duração, formato, continuidade, áudio, legendas e acessibilidade",
+      "ferramenta": "IA de vídeo escolhida, como Google Vids ou Flow",
+      "alternativas": "CapCut, Canva ou sequência de imagens com leitura ao vivo"
     },
     {
       "id": "impressao",
@@ -1951,13 +2023,13 @@
       "titulo": "Elaborar um storyboard",
       "objetivo": "Organizar cenas, ações e tempos.",
       "passos": [
-        "Escreva as quatro cenas com tempos.",
-        "Use os quadros início e fim como apoio esquemático.",
-        "Compare ações, falas e continuidade antes de animar."
+        "Descreva as quatro cenas com tempos e registre o estilo visual único.",
+        "Crie a ficha de continuidade dos personagens, do cenário e dos elementos recorrentes.",
+        "Compare ações, falas, transições e continuidade antes de produzir o vídeo."
       ],
-      "prompt": "Escreva em português do Brasil. Contexto: evangelização espírita de 12 crianças de 7 a 9 anos; tema caridade no cotidiano; objetivo reconhecer atitudes de auxílio sem humilhar ninguém. Elabore um storyboard de 15 segundos em quatro cenas: 0–3 s, livros no chão; 3–7 s, Ana oferece ajuda; 7–11 s, os dois recolhem juntos; 11–15 s, Lucas agradece. Para cada cena, informe duração, quadro, ação, personagens, enquadramento, fala, som e transição. Antes das cenas, escolha e registre um único estilo visual para todo o projeto — por exemplo, aquarela, cartoon ou outro estilo definido pelo usuário — incluindo técnica, traço, textura, acabamento e paleta. Exija o uso exatamente desse mesmo estilo em todas as imagens dos personagens, do cenário e dos elementos; não misture estilos, técnicas, traços, texturas ou paletas e não altere o meio visual entre cenas. Antes das cenas, crie uma ficha de continuidade com as características fixas de cada personagem — fisionomia, cabelo, pele, roupas, cores, acessórios e proporções — e do cenário — local, iluminação, paleta, perspectiva, objetos e posições. Repita a descrição do estilo único e da ficha de continuidade em cada cena e no prompt final para a ferramenta de vídeo. Preserve exatamente essas características, o estilo visual e os elementos recorrentes em todas as cenas; não troque roupas, cores, objetos, arquitetura ou disposição do cenário sem solicitar e justificar a mudança. Varie apenas pose, expressão e ação quando o roteiro indicar. Inclua transcrição e alternativa sem áudio. Primeiro apresente apenas o storyboard para revisão e pergunte se está aprovado ou se desejo ajustes. Depois da aprovação, crie uma seção “Prompt para produção do vídeo” com um texto completo e pronto para colar em uma ferramenta de vídeo, contendo exatamente o storyboard aprovado, a ficha de continuidade, o estilo visual único, duração, formato, cenário, personagens, ações, falas, sons, enquadramentos, transições, legendas, transcrição e alternativa acessível. Ao final, se a interface permitir, apresente um botão ou link funcional chamado “Copiar prompt para produção do vídeo” que copie somente esse novo prompt. Caso não permita, mostre o texto em um bloco selecionável e instrua o usuário a copiá-lo. Não simule controles clicáveis que não funcionem. Não gere o vídeo nesta etapa nem afirme que o storyboard é um arquivo de vídeo. Não invente citações ou referências. Diferencie criação autoral de conteúdo doutrinário e sinalize o que exige conferência humana.",
-      "esperado": "Storyboard editorial: plano aberto dos livros; plano médio com convite; mãos recolhendo; ambos lado a lado. Falas: “Quer ajuda?” e “Obrigado!”.",
-      "criterios": "Os tempos somam 15 segundos e a ação é compreensível sem áudio?",
+      "prompt": "Escreva em português do Brasil. Contexto: encontro de Evangelização Espírita com 12 participantes; público: Infância; faixa etária: 7 e 8 anos — 1º Ciclo da Infância; tema: caridade no cotidiano; objetivo: reconhecer atitudes de auxílio sem humilhar ninguém. Elabore um storyboard de 15 segundos em quatro cenas: 0–3 s, livros no chão; 3–7 s, Ana oferece ajuda; 7–11 s, os dois recolhem juntos; 11–15 s, Lucas agradece. Personagens: Ana e Lucas, fictícios. Cenário: pátio escolar acolhedor. Estilo visual único: aquarela, com técnica, traço, textura, acabamento e paleta coerentes. Formato: horizontal 16:9.\n\nPara cada cena, informe duração, quadro, ação, personagens, enquadramento, fala, som e transição. Antes das cenas, registre um único estilo visual para todo o projeto, incluindo técnica, traço, textura, acabamento e paleta. Use exatamente esse mesmo estilo em todas as imagens dos personagens, do cenário e dos elementos; não misture estilos, técnicas, traços, texturas ou paletas. Crie uma ficha de continuidade com as características fixas de cada personagem — fisionomia, cabelo, pele, roupas, cores, acessórios e proporções — e do cenário — local, iluminação, paleta, perspectiva, objetos e posições. Repita o estilo único e a ficha de continuidade em cada cena e no prompt final para a ferramenta de vídeo. Preserve essas características e varie apenas pose, expressão e ação quando o roteiro indicar. Inclua transcrição, legendas e alternativa sem áudio. Primeiro apresente apenas o storyboard para revisão e pergunte se está aprovado ou se desejo ajustes. Depois da aprovação, crie uma seção “Prompt para produção do vídeo” com texto completo e pronto para colar, contendo exatamente o storyboard aprovado, a ficha de continuidade, o estilo visual único, duração, formato, cenário, personagens, ações, falas, sons, enquadramentos, transições, legendas, transcrição e alternativa acessível. Limite essa seção a no máximo 9.500 caracteres, contando espaços; se exceder, compacte a redação sem omitir requisitos essenciais. Ao final, se a interface permitir, apresente um botão ou link funcional chamado “Copiar prompt para produção do vídeo” que copie somente esse novo prompt. Caso não permita, mostre o texto em um bloco selecionável e instrua o usuário a copiá-lo. Não simule controles clicáveis que não funcionem. Não gere o vídeo nesta etapa nem afirme que o storyboard é um arquivo de vídeo. Não invente citações ou referências. Diferencie criação autoral de conteúdo doutrinário e sinalize o que exige conferência humana.",
+      "esperado": "Storyboard de referência: quatro cenas em 15 segundos — livros no chão; convite para ajudar; recolha conjunta; agradecimento. Cada cena registra tempo, quadro, ação, personagens, enquadramento, fala, som e transição, mantendo o mesmo estilo visual e a continuidade dos personagens, do cenário e dos elementos. É uma referência para revisão, não um vídeo gerado.",
+      "criterios": "Os tempos somam 15 segundos? O storyboard é compreensível sem áudio e preserva o mesmo estilo e as características em todas as cenas?",
       "reflexao": "Que alteração você decidiu fazer após revisar? Como ela melhora a aprendizagem?",
       "nivel": "Intermediário",
       "tempo": 25,

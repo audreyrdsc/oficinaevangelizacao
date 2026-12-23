@@ -500,6 +500,136 @@ if (quadrinhosForm && quadrinhosPrompt) {
 }
 
 
+// Formulário local de Criação de Storyboard; escolhas somente em memória.
+$$('[data-storyboard-form]').forEach(form=>{
+ const promptId=form.dataset.storyboardPrompt;
+ const prompt=document.getElementById(promptId);
+ if(!prompt)return;
+ const prefix=form.dataset.storyboardPrefix;
+ const campo=nome=>form.querySelector(`[name="${nome}"]`);
+ const texto=nome=>campo(nome)?.value.trim()||'';
+ const faixa=form.querySelector('[name="faixa"]');
+ const publico=campo('publico');
+ const participantes=campo('participantes');
+ const quantidadePersonagens=campo('quantidade-personagens');
+ const quantidadeCenas=campo('quantidade-cenas');
+ const tempoTotal=campo('tempo-total');
+ const aviso=document.getElementById(promptId+'-aviso');
+ const copiarBotao=document.querySelector(`[data-copy="${promptId}"]`);
+ const faixas=JSON.parse(document.getElementById(promptId+'-faixas').textContent);
+ const instrucoes=JSON.parse(document.getElementById(promptId+'-instrucoes').textContent);
+ const cenario=campo('cenario');
+ const estilo=campo('estilo');
+ const grupoCenarioPersonalizado=document.getElementById(promptId+'-cenario-personalizado-grupo');
+ const grupoEstiloPersonalizado=document.getElementById(promptId+'-estilo-personalizado-grupo');
+ const elementosCenario=campo('elementos-cenario');
+ const tecnica=campo('tecnica');
+ const paletaEstilo=campo('paleta-estilo');
+ const grupoElementosPersonalizado=document.getElementById(promptId+'-elementos-cenario-personalizado-grupo');
+ const grupoTecnicaPersonalizada=document.getElementById(promptId+'-tecnica-personalizado-grupo');
+ const grupoPaletaPersonalizada=document.getElementById(promptId+'-paleta-estilo-personalizado-grupo');
+ let publicoAnterior=publico.value;
+ let cenasAnterior=Number(quantidadeCenas.value);
+ let tempoAnterior=Number(tempoTotal.value);
+ const valor=(elemento)=>elemento?.value.trim()||'';
+ const porId=sufixo=>document.getElementById(promptId+'-'+sufixo);
+ const atualizarFaixa=()=>{
+  if(publico.value===publicoAnterior)return;
+  const anterior=faixa.value, opcoes=faixas[publico.value]||[];
+  faixa.replaceChildren(...(opcoes.length?opcoes:['Não se aplica — público adulto']).map(opcaoTexto=>{
+   const opcao=document.createElement('option');opcao.value=opcoes.length?opcaoTexto:'';opcao.textContent=opcaoTexto;return opcao;
+  }));
+  if(opcoes.includes(anterior))faixa.value=anterior;
+  faixa.disabled=!opcoes.length;publicoAnterior=publico.value;
+ };
+ const linhasPersonagens=()=>Array.from(form.querySelectorAll('[data-storyboard-personagem]'));
+ const linhasCenas=()=>Array.from(form.querySelectorAll('[data-storyboard-cena]'));
+ const mostrarLinhas=()=>{
+  const quantidade=Math.max(1,Math.min(5,Number(quantidadePersonagens?.value)||1));
+  linhasPersonagens().forEach((linha,indice)=>{linha.hidden=indice>=quantidade;});
+  const cenas=Math.max(4,Math.min(20,Number(quantidadeCenas.value)||4));
+  linhasCenas().forEach((linha,indice)=>{linha.hidden=indice>=cenas;});
+ };
+ const distribuirTempos=()=>{
+  const linhas=linhasCenas().filter(linha=>!linha.hidden);
+  const total=Math.round((Number(tempoTotal.value)||15)*10);
+  const base=Math.floor(total/linhas.length), resto=total%linhas.length;
+  linhas.forEach((linha,indice)=>{
+   const duracao=linha.querySelector('[data-storyboard-cena-duracao]');
+   if(duracao)duracao.value=((base+(indice<resto?1:0))/10).toFixed(1).replace('.0','');
+  });
+ };
+ const atualizarCamposPersonalizados=()=>{
+  if(grupoCenarioPersonalizado)grupoCenarioPersonalizado.hidden=cenario.value!=='Personalizado';
+  if(grupoEstiloPersonalizado)grupoEstiloPersonalizado.hidden=estilo.value!=='Outro (personalizado)'&&estilo.value!=='Personalizado';
+  if(grupoElementosPersonalizado)grupoElementosPersonalizado.hidden=elementosCenario?.value!=='Outro (personalizado)';
+  if(grupoTecnicaPersonalizada)grupoTecnicaPersonalizada.hidden=tecnica?.value!=='Outro (personalizado)';
+  if(grupoPaletaPersonalizada)grupoPaletaPersonalizada.hidden=paletaEstilo?.value!=='Outro (personalizado)';
+ };
+ const personagens=()=>linhasPersonagens().filter(linha=>!linha.hidden).map((linha,indice)=>({
+  nome:valor(linha.querySelector('[data-storyboard-personagem-nome]'))||`Personagem ${indice+1}`,
+  caracteristicas:valor(linha.querySelector('[data-storyboard-personagem-caracteristicas]'))||'características a definir'
+ }));
+ const cenas=()=>linhasCenas().filter(linha=>!linha.hidden).map((linha,indice)=>{
+  const ler=seletor=>valor(linha.querySelector(seletor))||'a definir';
+  return {numero:indice+1,duracao:Number(linha.querySelector('[data-storyboard-cena-duracao]')?.value)||0,quadro:ler('[data-storyboard-cena-quadro]'),acao:ler('[data-storyboard-cena-acao]'),personagens:ler('[data-storyboard-cena-personagens]'),enquadramento:ler('[data-storyboard-cena-enquadramento]'),fala:ler('[data-storyboard-cena-fala]'),som:ler('[data-storyboard-cena-som]'),transicao:ler('[data-storyboard-cena-transicao]')};
+ });
+ const atualizar=()=>{
+  atualizarFaixa();
+  const quantidadeAtual=Math.max(4,Math.min(20,Number(quantidadeCenas.value)||4));
+  const tempoAtual=Math.max(5,Math.min(120,Number(tempoTotal.value)||15));
+  if(quantidadeAtual!==cenasAnterior||tempoAtual!==tempoAnterior){mostrarLinhas();distribuirTempos();cenasAnterior=quantidadeAtual;tempoAnterior=tempoAtual;}
+  mostrarLinhas();atualizarCamposPersonalizados();
+  const errors=[];
+  const participantesNumero=Number(participantes.value),personagensNumero=Number(quantidadePersonagens?.value),quantidadeNumero=Number(quantidadeCenas.value),tempoNumero=Number(tempoTotal.value);
+  const tema=texto('tema'),objetivo=texto('objetivo');
+  if(!tema)errors.push('informe o tema');
+  if(!objetivo)errors.push('informe o objetivo pedagógico');
+  if(publico.value==='Pais'?false:!faixa.value)errors.push('selecione a faixa etária');
+  if(!Number.isInteger(participantesNumero)||participantesNumero<1||participantesNumero>20)errors.push('a quantidade de participantes deve estar entre 1 e 20');
+  if(!Number.isInteger(personagensNumero)||personagensNumero<1||personagensNumero>5)errors.push('a quantidade de personagens deve estar entre 1 e 5');
+  if(!Number.isInteger(quantidadeNumero)||quantidadeNumero<4||quantidadeNumero>20)errors.push('a quantidade de cenas deve estar entre 4 e 20');
+  if(!Number.isInteger(tempoNumero)||tempoNumero<5||tempoNumero>120)errors.push('o tempo total deve estar entre 5 e 120 segundos');
+  if(!personagens().every(personagem=>personagem.nome&&personagem.caracteristicas))errors.push('preencha nome e características de cada personagem');
+  if(cenario.value==='Personalizado'&&!valor(porId('cenario-personalizado')))errors.push('descreva o cenário personalizado');
+  if((estilo.value==='Personalizado'||estilo.value==='Outro (personalizado)')&&!valor(porId('estilo-personalizado')))errors.push('descreva o estilo personalizado');
+  if(elementosCenario?.value==='Outro (personalizado)'&&!valor(porId('elementos-cenario-personalizado')))errors.push('descreva os elementos recorrentes e posições');
+  if(tecnica?.value==='Outro (personalizado)'&&!valor(porId('tecnica-personalizado')))errors.push('descreva a técnica, o traço, a textura e o acabamento');
+  if(paletaEstilo?.value==='Outro (personalizado)'&&!valor(porId('paleta-estilo-personalizado')))errors.push('descreva a paleta detalhada');
+  const listaCenas=cenas(), soma=listaCenas.reduce((total,cena)=>total+cena.duracao,0);
+  if(Math.abs(soma-tempoAtual)>0.05)errors.push(`as durações das cenas somam ${soma.toFixed(1)} s, mas o total é ${tempoAtual} s`);
+  const acesso=Array.from(form.querySelectorAll('[data-storyboard-acesso]:checked')).map(item=>item.dataset.storyboardAcesso);
+  const publicoTexto=publico.value==='Pais'?'Pais — público adulto':`${publico.value}, faixa etária ${faixa.value}`;
+  const cenarioTexto=cenario.value==='Personalizado'?valor(porId('cenario-personalizado')):cenario.value;
+  const estiloTexto=(estilo.value==='Personalizado'||estilo.value==='Outro (personalizado)')?valor(porId('estilo-personalizado')):estilo.value;
+  const elementosTexto=elementosCenario?.value==='Outro (personalizado)'?valor(porId('elementos-cenario-personalizado')):texto('elementos-cenario');
+  const tecnicaTexto=tecnica?.value==='Outro (personalizado)'?valor(porId('tecnica-personalizado')):texto('tecnica');
+  const paletaDetalhadaTexto=paletaEstilo?.value==='Outro (personalizado)'?valor(porId('paleta-estilo-personalizado')):texto('paleta-estilo');
+  const fichaPersonagens=personagens().map(personagem=>`${personagem.nome}: ${personagem.caracteristicas}`).join('; ');
+  const cenasTexto=listaCenas.map(cena=>`${cena.numero}. ${cena.duracao} s — quadro: ${cena.quadro}; ação: ${cena.acao}; personagens: ${cena.personagens}; enquadramento: ${cena.enquadramento}; fala: ${cena.fala}; som: ${cena.som}; transição: ${cena.transicao}.`).join('\n');
+  prompt.textContent=[
+   'Escreva em português do Brasil. Contexto: encontro de Evangelização Espírita.',
+   `Público: ${publicoTexto}. Participantes: ${Number(participantes.value)||12}. Tema: ${tema}. Objetivo: ${objetivo}.`,
+   `Elabore um storyboard de ${tempoAtual} segundos em ${listaCenas.length} cenas, no formato ${texto('formato')||'Horizontal 16:9'}.`,
+   `Ficha de personagens: ${fichaPersonagens}.`,
+   `Cenário e continuidade: local ${cenarioTexto}; iluminação ${texto('iluminacao')}; paleta ${texto('paleta')}; perspectiva ${texto('perspectiva')}; elementos recorrentes e posições: ${elementosTexto||'a definir'}; outros detalhes: ${texto('detalhes-cenario')||'nenhum'}.`,
+   `Estilo visual único: ${estiloTexto}; ${tecnicaTexto||'técnica, traço, textura e acabamento a definir'}; paleta detalhada: ${paletaDetalhadaTexto||'a definir'}. Evitar: ${texto('evitar')||'nada informado'}.`,
+   `Detalhes das cenas:\n${cenasTexto}`,
+   `Acessibilidade solicitada: ${acesso.length?acesso.join(', '):'revisão acessível geral'}.`,
+   porId('continuidade')?.checked?'Preserve fisionomia, roupas, proporções, cenário, objetos, cores e o mesmo estilo em todas as cenas.':'Confira a continuidade visual manualmente em todas as cenas.',
+   `Resumo da história: ${texto('resumo')||'a definir'}.`,
+   instrucoes
+  ].join('\n\n');
+  if(copiarBotao)copiarBotao.disabled=errors.length>0;
+  if(aviso)aviso.textContent=errors.length?'Revise: '+errors.join('; '):'Prompt atualizado. Revise o storyboard antes de copiar e enviar à ferramenta escolhida.';
+ };
+ const distribuir=form.querySelector('[data-storyboard-distribuir]');
+ distribuir?.addEventListener('click',()=>{mostrarLinhas();distribuirTempos();atualizar();});
+ form.addEventListener('input',atualizar);form.addEventListener('change',atualizar);form.addEventListener('submit',evento=>evento.preventDefault());
+ atualizar();
+});
+
+
 // Personalização local do infográfico com fontes.
 const infoForm = document.getElementById('info-form');
 const infoPrompt = document.getElementById('m6-infografico');
