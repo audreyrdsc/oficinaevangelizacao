@@ -12,9 +12,9 @@ exercicios-praticos.html        oito trilhas extraclasse
 referencias.html               bibliografia, fontes e orientação de uso responsável
 assets/css/                    estilos e identidade visual
 assets/js/                     interações, navegação e progresso local
-assets/imagens/                logo, capa e quadros originais
+assets/imagens/                logo, capa, referências visuais, fluxos e QR Code
 assets/imagens/plataformas/    símbolos das ferramentas, fontes e licenças
-assets/video/                  demonstração esquemática sem áudio
+assets/video/                  vídeos locais de demonstração
 materiais/referencias/         modelo pedagógico, PDF de apoio e página de consulta
 materiais/pdf/                 três materiais gerados
 conteudos/programa.py           fonte editorial compartilhada
@@ -44,7 +44,9 @@ py -3.13 -m http.server 8000 --bind 127.0.0.1
 
 Abra `http://127.0.0.1:8000/`. Encerre com Ctrl+C. O servidor é apenas local, não publica o site. Hospedagem HTTPS é preferível para recursos da área de transferência.
 
-Na oficina, selecione um módulo, leia os objetivos e faça somente a prática principal. O botão de orientações revela a distribuição do tempo para o facilitador. O guia e o laboratório aprofundam as alternativas posteriormente. O formulário apenas monta texto: copie para a ferramenta externa e revise o resultado. As imagens e o vídeo locais são exemplos esquemáticos; o vídeo tem 15 segundos e não possui áudio.
+O endereço web da oficina é **https://oficinaevangelizacao.audreyrdsc.workers.dev/**. Na página inicial, o card “Acesse pelo celular” usa `assets/imagens/qrcodesite.png`; ao lado, “Acesse pela web” exibe o endereço e um botão que abre o site em nova aba. Esses cards seguem a grade responsiva dos demais acessos.
+
+Na oficina, selecione um módulo, leia os objetivos e faça somente a prática principal. O botão de orientações revela a distribuição do tempo para o facilitador. O guia e o laboratório aprofundam as alternativas posteriormente. Os formulários montam texto: copie para a ferramenta externa e revise o resultado. O módulo 07 apresenta `assets/video/lucas_pedro_ajuda.mp4`, uma sequência ilustrada de aproximadamente 25 segundos, acompanhada de descrição textual. A atividade de animação com referência oferece duas imagens locais com controles individuais de cópia e download.
 
 Cada quadro de comparação “Antes” e “Depois” tem **Copiar imagem** e **Salvar PNG**, na oficina e no guia. O primeiro grava a imagem PNG na área de transferência quando o navegador permite; depois, cole na ferramenta ou documento desejado. Uma mensagem ao lado do quadro informa sucesso ou bloqueio. Se não houver suporte ou permissão, use Salvar PNG e anexe o arquivo; também é possível abrir as opções da imagem com o botão direito ou toque prolongado. Os PNGs são incorporados uma vez em cada HTML que utiliza esses quadros, evitando depender de busca de arquivos locais por JavaScript. O download continua disponível sem JavaScript. A cópia real depende do navegador e do contexto de segurança; a alternativa de download permanece disponível.
 
@@ -52,7 +54,7 @@ Esses controles usam ícones compactos: duas folhas para copiar e uma seta para 
 
 As confirmações de cópia de texto e imagem desaparecem após 5 segundos. Uma nova ação reinicia o prazo do respectivo aviso. A orientação para copiar texto manualmente permanece por 9 segundos, e os avisos de bloqueio de imagem por 12 segundos. A mensagem de processamento dura até a operação terminar. Mudanças de página ou módulo limpam os avisos temporários. Erros de preenchimento, contagens, progresso e informações de armazenamento permanecem junto aos controles enquanto forem relevantes.
 
-Os acessos às ferramentas usam logotipos clicáveis com o nome abaixo. Passe o mouse ou navegue com Tab para ler a descrição curta; Escape fecha a dica. No celular, toque no ícone para abrir a ferramenta. Os SVGs das ferramentas e catálogos estão no próprio projeto. Na seção de plataformas all-in-one, os ícones dos sites são obtidos do serviço de favicons do Google e exigem conexão; os nomes e links continuam disponíveis se as imagens não carregarem. Fontes e licenças estão em `assets/imagens/plataformas/`; os símbolos identificam serviços externos, sem indicar parceria com a FEAP. Flow utiliza o símbolo de seu provedor Google, explicitado na descrição.
+Os acessos às ferramentas usam logotipos clicáveis, com nome abaixo nas tabelas e modais ou em formato compacto junto aos prompts. Passe o mouse ou navegue com Tab para ler a descrição curta; Escape fecha a dica. No celular, toque no ícone para abrir a ferramenta. Os recursos visuais das ferramentas e catálogos estão no próprio projeto. Na seção de plataformas all-in-one, os ícones dos sites são obtidos do serviço de favicons do Google e exigem conexão; os nomes e links continuam disponíveis se as imagens não carregarem. Fontes e licenças estão em `assets/imagens/plataformas/`; os símbolos identificam serviços externos, sem indicar parceria com a FEAP.
 
 ## Construir o projeto final
 
@@ -65,6 +67,8 @@ Ao terminar, use **Copiar prompt**, abra sua IA e anexe `modelo.pdf` se tiver se
 ## Atualizar o conteúdo
 
 Edite `conteudos/programa.py`; as opções, os valores iniciais e o texto do construtor estão em `conteudos/projeto_integrador.py`. O card sanfona do módulo 01 usa `conteudos/historico_ia.py`, compartilhado com os PDFs. Para interações ou visual, edite os arquivos de `assets`. Não edite os HTMLs gerados como fonte principal, pois serão sobrescritos na próxima geração. A geração usa somente a biblioteca padrão do Python:
+
+Os cards da página inicial e o rodapé compartilhado são gerados em `scripts/gerar_site.py`; seus estilos estão em `assets/css/estilos.css`. O rodapé acompanha a largura do conteúdo e contém o título centralizado, a declaração de cessão e os links Referências e fontes, Informações do projeto e Sugestões de melhoria (`mailto:audreyrdsc@gmail.com`).
 
 ```powershell
 py -3.13 scripts/gerar_site.py
@@ -121,7 +125,7 @@ Abra todas as páginas renderizadas em tamanho legível e confira cortes, margen
 
 Desenvolvido por **Audrey Regison dos Santos Cardoso**.
 
-Todos os direitos patrimoniais sobre o desenvolvimento e os materiais autorais deste projeto foram cedidos à **Federação Espírita do Amapá — FEAP**, conforme declaração solicitada pela responsável pelo projeto. O crédito e a declaração constam do rodapé das páginas e das capas e metadados dos três PDFs.
+Todos os direitos patrimoniais sobre o desenvolvimento e os materiais autorais deste projeto foram cedidos à **Federação Espírita do Amapá — FEAP**, conforme declaração solicitada pela responsável pelo projeto. O rodapé das páginas exibe a declaração de cessão; a autoria permanece registrada neste README e nos materiais em PDF.
 
 A declaração refere-se à produção autoral do projeto. Fontes, obras doutrinárias, documentos pedagógicos, marcas, logotipos e materiais de terceiros conservam os direitos e condições de seus respectivos titulares; sua disponibilidade no projeto não comprova autorização de redistribuição. Este registro não representa garantia sobre direitos de terceiros.
 
@@ -141,7 +145,7 @@ A responsável autorizou a publicação dos materiais existentes e futuros, incl
 
 A pasta atual é a única raiz de desenvolvimento, versionamento e hospedagem. Não gere cópias de produção ou ZIPs. O ZIP histórico permanece apenas localmente. `.gitignore` exclui arquivos internos do versionamento; `.assetsignore` define os arquivos públicos. Novos materiais devem ficar em `materiais/`; novos recursos visuais, em `assets/`. Atualize as regras se forem usadas outras pastas, sem incluir credenciais ou backups.
 
-Futuramente, inicialize Git nesta pasta, revise `git status` e os arquivos incluídos, crie um único repositório no GitHub e envie-o por procedimento autorizado. No Cloudflare Workers, conecte esse repositório, escolha a raiz do projeto, sem comando de build, e use a configuração `wrangler.jsonc`. Configure a implantação automática pela integração. Antes de publicar, confira os arquivos selecionados e teste navegação e downloads. Nenhuma publicação foi realizada nesta preparação.
+O projeto já está versionado nesta pasta, com o remoto `https://github.com/audreyrdsc/oficinaevangelizacao.git`. A configuração `wrangler.jsonc` usa a raiz como diretório de arquivos estáticos e `404.html` para endereços inexistentes. Antes de cada commit ou envio autorizado, revise `git status`, os arquivos selecionados e `.assetsignore`; publique somente os arquivos públicos do site. Não envie credenciais, cópias de recuperação ou arquivos internos. Teste navegação e downloads antes de uma nova publicação. Commit, push e implantação devem seguir instrução explícita da responsável.
 
 ## Conferência de links e responsividade
 
