@@ -9,6 +9,7 @@ import ilustracao as il
 import infografico as info
 import apresentacao as apres
 import plataformas_allinone as allinone
+import modulo8_oficina as m8
 from acessos_trilhas import ACESSOS_TRILHAS
 E=lambda x:html.escape(str(x),quote=True)
 def p(s):return '<p>'+E(s)+'</p>'
@@ -545,8 +546,55 @@ def recurso_html(r,prefix='r'):
     referencia_video=imagens_video_referencia(prefix) if r['id']=='video' else ''
     body=referencia_video+'<p class="tag">'+E(r['categoria'])+'</p><h3>'+E(r['titulo'])+'</h3>'+p(finalidade)+p('Ferramenta principal: '+r['ferramenta']+'. Alternativas: '+r['alternativas']+'.')+lista(r['passos'],True)+ferramentas_video+titulo_ferramentas_video+comando+'<aside class="exemplo"><strong>Exemplo editorial / resultado de referência</strong>'+p(r['exemplo'])+'</aside>'+orientacoes
     return body
+def modulo8_orientativo():
+    """Apresentação exclusiva da oficina; não altera o módulo 8 do guia."""
+    icones=(
+        '<path d="M12 3 4 7v5c0 5 3.3 8 8 9 4.7-1 8-4 8-9V7l-8-4Z"/><path d="m9 12 2 2 4-4"/>',
+        '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+        '<circle cx="12" cy="8" r="3"/><path d="M5 21v-2a7 7 0 0 1 14 0v2M4 12l-2 2 2 2m16-4 2 2-2 2"/>',
+        '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8" cy="10" r="2"/><path d="m5 17 5-5 3 3 2-2 4 4"/>',
+        '<path d="M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1ZM12 5v15"/>',
+        '<path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 2M16 3h5v5"/>',
+        '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-3 3-4 6-4 9s1 6 4 9m0-18c3 3 4 6 4 9s-1 6-4 9"/>',
+        '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/>',
+        '<path d="M3 6h18M5 6v14h14V6M9 3h6M9 11h6m-6 4h4"/>',
+        '<path d="M6 3h9l4 4v14H6zM15 3v5h4M9 12h7m-7 4h7"/>',
+    )
+    def icone(i):
+        return '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+icones[i]+'</svg>'
+    def secao(identificador,titulo,corpo,classe=''):
+        return '<section class="m8-secao'+(' '+classe if classe else '')+'" id="'+identificador+'" aria-labelledby="'+identificador+'-titulo"><h3 id="'+identificador+'-titulo">'+E(titulo)+'</h3>'+corpo+'</section>'
+    body='<p class="tag">Módulo 08 • 10 min presenciais</p><h2 tabindex="-1">'+E(m8.TITULO)+'</h2><p class="objetivo"><strong>Objetivo:</strong> '+E(m8.OBJETIVO)+'</p>'
+    body+=secao('m8-principios','Princípios fundamentais','<div class="conceito">'+p(m8.INTRODUCAO)+'</div>')
+    eixos=''.join('<article class="m8-eixo"><span class="m8-icone">'+icone(i)+'</span><h4>'+E(titulo)+'</h4>'+p(descricao)+'<p><strong>Orientação:</strong> '+E(orientacao)+'</p><p><strong>Na evangelização:</strong> '+E(cuidado)+'</p></article>' for i,(titulo,descricao,orientacao,cuidado) in enumerate(m8.EIXOS))
+    body+=secao('m8-eixos','Os dez eixos do uso responsável','<div class="m8-grade">'+eixos+'</div>')
+    comparativo=''.join('<div class="m8-condutas m8-condutas--'+classe+'"><h4><span aria-hidden="true">'+simbolo+'</span> '+titulo+'</h4>'+lista(itens)+'</div>' for classe,simbolo,titulo,itens in [('pratique','✓','Pratique',m8.PRATIQUE),('evite','!','Evite',m8.EVITE)])
+    body+=secao('m8-boas-praticas','Boas práticas e o que deve ser evitado','<div class="m8-comparativo">'+comparativo+'</div>')
+    rotulos={'lei':'Legislação vigente','orientacao':'Orientação de autoridade competente','projeto':'Projeto de lei — não vigente'}
+    leis=''
+    for ref in m8.REFERENCIAS_LEGAIS:
+        leis+='<details class="m8-lei m8-lei--'+E(ref['tipo'])+'"><summary><span>'+E(ref['nome'])+'</span><span class="m8-status">'+E(rotulos[ref['tipo']])+'</span></summary><div class="m8-lei-conteudo"><p><strong>Finalidade:</strong> '+E(ref['finalidade'])+'</p><p><strong>Na evangelização:</strong> '+E(ref['aplicacao'])+'</p><p><strong>Orientação prática:</strong> '+E(ref['orientacao'])+'</p><p>'+externo('Consultar fonte oficial',ref['url'])+'</p></div></details>'
+    leis+='<p class="m8-nota"><strong>Boas práticas recomendadas:</strong> complementam a leitura das fontes oficiais e não são apresentadas aqui como novas obrigações legais.</p>'
+    leis+='<p class="m8-revisao">Última revisão legislativa: <time datetime="2026-12-27">'+E(m8.REVISAO_LEGISLATIVA)+'</time>. Confira a tramitação e os textos oficiais antes de reutilizar estas informações.</p>'
+    body+=secao('m8-legislacao','Legislação brasileira',leis)
+    dimensoes=''.join('<article class="m8-dimensao"><h4>'+E(titulo)+'</h4>'+lista(itens)+'</article>' for titulo,itens in m8.DIMENSOES)
+    body+=secao('m8-etica-espirita','Ética na evangelização espírita','<div class="m8-grade m8-grade--duas">'+dimensoes+'</div>')
+    recursos=''.join('<article class="m8-recurso"><h4>'+E(titulo)+'</h4>'+p(cuidado)+'</article>' for titulo,cuidado in m8.RECURSOS)
+    body+=secao('m8-recursos','Cuidados por tipo de recurso produzido','<div class="m8-grade m8-grade--duas">'+recursos+'</div>')
+    body+=secao('m8-regras','As dez regras de ouro','<div class="m8-destaque-regras">'+lista(m8.REGRAS,True)+'</div>')
+    fluxo='<ol class="m8-fluxo">'+''.join('<li><span class="m8-fluxo-numero" aria-hidden="true">'+str(i)+'</span><span>'+E(passo)+'</span></li>' for i,passo in enumerate(m8.FLUXO,1))+'</ol>'
+    body+=secao('m8-fluxo','Fluxo de utilização responsável',fluxo)
+    fontes='<ul class="m8-fontes">'+''.join('<li>'+externo(nome,url)+'</li>' for nome,url in m8.FONTES)+'</ul>'
+    body+=secao('m8-fontes','Fontes oficiais e referências',fontes)
+    encerramento='<div class="m8-encerramento"><h4>A tecnologia a serviço da educação e do bem</h4><p>A Inteligência Artificial amplia nossas possibilidades de aprender, criar e compartilhar. A ética orienta nossas escolhas, o conhecimento fundamenta nossas ações e o amor dá sentido à nossa tarefa.</p><p class="m8-mensagem">A IA é uma ferramenta. O evangelizador é o mediador. O ser humano é a finalidade.</p></div>'
+    body+=secao('m8-encerramento','Encerramento da oficina',encerramento)
+    facilitador=lista([tempo+' — '+orientacao for tempo,orientacao in m8.FACILITADOR],True)
+    body+=detalhe('Orientação exclusiva ao facilitador — distribuição do tempo',facilitador,'facilitador')
+    return '<div class="modulo-grupo etapa" id="modulo-8" data-etapa><section class="panel">'+body+'</section></div>'
+
 def modulo(m,guia=False):
     n=m['n']; base=('g' if guia else 'm')+str(n)
+    if n==8 and not guia:return modulo8_orientativo()
     body=f'<p class="tag">Módulo {n:02} • {m["tempo"]} min presenciais</p><h2 tabindex="-1">{E(m["titulo"])}</h2><p class="objetivo"><strong>Objetivo:</strong> {E(m["objetivo"])}</p>'
     if n==1:body+=historico_ia(base)
     body+=f'<div class="conceito"><h3>Conhecimentos essenciais</h3>{p(m["conceito"])}</div>'
@@ -622,7 +670,8 @@ def cronograma():
     for m in c.MODULOS:
         if m['n']==5:
             rows+=f'<tr><th scope="row">Intervalo</th><td>{elapsed}–{elapsed+15} min</td><td>15 min</td></tr>';elapsed+=15
-        rows+=f'<tr><th scope="row"><a href="#modulo-{m["n"]}">{m["n"]:02} — {E(m["titulo"])}</a></th><td>{elapsed}–{elapsed+m["tempo"]} min</td><td>{m["tempo"]} min</td></tr>';elapsed+=m['tempo']
+        titulo=m8.TITULO if m['n']==8 else m['titulo']
+        rows+=f'<tr><th scope="row"><a href="#modulo-{m["n"]}">{m["n"]:02} — {E(titulo)}</a></th><td>{elapsed}–{elapsed+m["tempo"]} min</td><td>{m["tempo"]} min</td></tr>';elapsed+=m['tempo']
     return detalhe('Cronograma presencial — 180 minutos','<div class="tabela-rolagem"><table><caption>165 minutos de módulos e 15 de intervalo; laboratório extraclasse</caption><thead><tr><th scope="col">Etapa</th><th scope="col">Tempo decorrido</th><th scope="col">Duração</th></tr></thead><tbody>'+rows+'</tbody></table></div>')
 def navegacao_laboratorio(destino,identificacao,titulo,descricao,icone,ritmo_id,variante=''):
     seta='<svg class="laboratorio-acesso__seta" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg>'
@@ -645,7 +694,8 @@ def oficina():
         if m['n']==5:
             nav+='<a href="#intervalo">Intervalo • 15 min</a>'
             sections+='<section class="panel etapa" id="intervalo" data-etapa><p class="tag">Pausa • 15 min</p><h2 tabindex="-1">Intervalo</h2>'+p('Antes da pausa, salve seu planejamento para retomá-lo depois. Aproveite os 15 minutos para descansar. Na volta, você usará o roteiro revisado como base para criar um recurso pedagógico para o encontro.')+f'<img class="imagem-intervalo" src="{E(c.IMAGEM_INTERVALO["caminho"])}" alt="{E(c.IMAGEM_INTERVALO["descricao"])}" width="{c.IMAGEM_INTERVALO["largura"]}" height="{c.IMAGEM_INTERVALO["altura"]}" decoding="async">'+'</section>'
-        nav+=f'<a href="#modulo-{m["n"]}">{m["n"]:02}. {E(m["titulo"])} • {m["tempo"]} min</a>'
+        rotulo='08. Ética, segurança e uso responsável da IA' if m['n']==8 else f'{m["n"]:02}. {m["titulo"]} • {m["tempo"]} min'
+        nav+=f'<a href="#modulo-{m["n"]}">{E(rotulo)}</a>'
         if m['n']==8:
             nav+='<a href="exercicios-praticos.html" aria-label="Abrir o Laboratório de Práticas">09. Laboratório</a>'
         sections+=modulo(m)
@@ -695,4 +745,34 @@ def gerar():
     (ROOT/DOCUMENTOS['questao886']['pagina']).write_text(pagina_questao886(),encoding='utf-8')
     (ROOT/'conteudos/programa.json').write_text(json.dumps({k:getattr(c,k) for k in ['FERRAMENTAS','MULTIMIDIA','CHECKLIST','MODULOS','RECURSOS','EXERCICIOS','TRILHAS','EXEMPLO_PLANO','ETAPAS_MEDIACAO','CONCEITO_MEDIACAO','REVISAO_PLANEJAMENTO','CHECKLIST_PLANEJAMENTO','IMAGEM_INTERVALO','PROJETO','PROJETO_CONFIG','HISTORICO_IA']},ensure_ascii=False,indent=2),encoding='utf-8')
     print('HTMLs gerados. Exercícios:',len(c.EXERCICIOS),'| prompts de recursos:',len(c.RECURSOS))
-if __name__=='__main__':gerar()
+
+def atualizar_oficina_modulo8():
+    """Atualiza só a etapa 8 e seus rótulos no HTML já existente da oficina."""
+    caminho=ROOT/'oficina.html'
+    atual=caminho.read_text(encoding='utf-8')
+    gerado=oficina()
+    inicio='<div class="modulo-grupo etapa" id="modulo-8"'
+    fim='<nav class="toolbar" aria-label="Anterior e próxima etapa">'
+    def limites(documento):
+        a=documento.index(inicio)
+        b=documento.index(fim,a)
+        return a,b
+    a,b=limites(atual)
+    c,d=limites(gerado)
+    atualizado=atual[:a]+gerado[c:d]+atual[b:]
+    padrao=r'<a href="#modulo-8">[^<]*</a>'
+    rotulos=re.findall(padrao,gerado)
+    if len(rotulos)!=2 or len(re.findall(padrao,atualizado))!=2:
+        raise ValueError('Esperados dois rótulos do Módulo 8: cronograma e menu.')
+    rotulos=iter(rotulos)
+    atualizado=re.sub(padrao,lambda _:next(rotulos),atualizado)
+    caminho.write_text(atualizado,encoding='utf-8')
+    print('Módulo 8 de oficina.html atualizado; demais conteúdos e páginas preservados.')
+
+if __name__=='__main__':
+    if sys.argv[1:]==['--oficina']:
+        atualizar_oficina_modulo8()
+    elif not sys.argv[1:]:
+        gerar()
+    else:
+        raise SystemExit('Uso: py -3.13 scripts/gerar_site.py [--oficina]')

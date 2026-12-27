@@ -285,9 +285,9 @@ const resultados=[];async function test(nome,fn){try{await fn();resultados.push(
  });
  await test('Oficina: acesso direto, intervalo, anterior/próxima e hashchange',()=>{const t=setup('oficina.html',{hash:'#modulo-4'});assert.equal(t.get('modulo-4').hidden,false);assert.equal(t.get('modulo-3').hidden,true);assert.equal(t.get('proxima').href,'#intervalo');t.ctx.location.hash='#intervalo';t.event('hashchange');assert.equal(t.get('intervalo').hidden,false);assert.equal(t.get('proxima').href,'#modulo-5');assert.equal(t.get('prog').value,5);t.ctx.location.hash='#modulo-8';t.event('hashchange');assert.equal(t.get('proxima').href,'exercicios-praticos.html');});
  await test('pageshow não força rolagem e preserva módulo',()=>{const t=setup('oficina.html',{hash:'#modulo-6'});t.event('pageshow');assert.equal(t.doc.scrolls,0);assert.equal(t.get('modulo-6').hidden,false);});
- await test('Trilhas: 16 destinos específicos, navegação nativa e cards acompanhando o módulo',()=>{
+ await test('Trilhas: sete cards na oficina, oito no guia e navegação nativa',()=>{
   for(const file of ['oficina.html','guia-pratico.html']){
-   const t=setup(file),links=t.doc.querySelectorAll('.laboratorio-acesso--trilha');assert.equal(links.length,8);
+   const t=setup(file),links=t.doc.querySelectorAll('.laboratorio-acesso--trilha');assert.equal(links.length,file==='oficina.html'?7:8);
    links.forEach((a,i)=>{
     const n=i+1;assert.equal(a.href,'exercicios-praticos.html#trilha-'+n);assert(t.get(a.getAttribute('aria-describedby')));let impedido=0;
     t.documentEvent('click',{target:a,preventDefault(){impedido++;}});assert.equal(impedido,0);
@@ -299,6 +299,15 @@ const resultados=[];async function test(nome,fn){try{await fn();resultados.push(
     }
    });
   }
+ });
+ await test('Módulo 8 da oficina: guia orientativo sem atividade nem checklist',()=>{
+  const t=setup('oficina.html',{hash:'#modulo-8'}),m=t.get('modulo-8');
+  assert.equal(m.hidden,false);assert.equal(m.querySelectorAll('.m8-secao').length,10);
+  assert.equal(m.querySelectorAll('.m8-eixo').length,10);assert.equal(m.querySelectorAll('.m8-lei').length,9);
+  assert.equal(m.querySelectorAll('.m8-dimensao').length,4);assert.equal(m.querySelectorAll('.m8-recurso').length,10);
+  assert.equal(m.querySelector('.m8-fluxo').querySelectorAll('li').length,8);assert.equal(m.querySelectorAll('.facilitador').length,1);
+  assert.equal(m.querySelectorAll('input,[data-copy],[data-checklist],.pratica,.laboratorio-acesso--trilha').length,0);
+  assert.equal(t.get('proxima').href,'exercicios-praticos.html');
  });
  await test('Formulário: personalização e bloqueio de duração inválida',()=>{const t=setup('oficina.html');t.get('f-tema').value='Amizade <script>';t.ctx.montar();assert.match(t.get('personalizado').textContent,/Amizade <script>/);t.get('f-tempo').value='-1';t.ctx.montar();assert.equal(t.doc.querySelector('[data-copy="personalizado"]').disabled,true);t.get('f-tempo').value='45';t.ctx.montar();assert.equal(t.doc.querySelector('[data-copy="personalizado"]').disabled,false);assert.match(t.get('personalizado').textContent,/duração: 45/i);});
  await test('Construtor: componentes e comando vazio',()=>{const t=setup('oficina.html');t.doc.querySelectorAll('.parte').forEach(e=>e.checked=false);t.ctx.compor();assert.equal(t.doc.querySelector('[data-copy="composto"]').disabled,true);t.doc.querySelector('.parte').checked=true;t.ctx.compor();assert.match(t.get('composto').textContent,/assistente pedagógico/);});
