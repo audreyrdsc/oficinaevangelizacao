@@ -312,7 +312,21 @@ if(exercicios.length){
  $('#expandir').addEventListener('click',()=>exercicios.filter(e=>!e.hidden).forEach(e=>{$('details',e).open=true;}));$('#recolher').addEventListener('click',()=>exercicios.filter(e=>!e.hidden).forEach(e=>{$('details',e).open=false;}));
  window.addEventListener('hashchange',()=>{const t=document.getElementById(location.hash.slice(1));if(t?.classList.contains('trilha')&&t.hidden){limpar();t.scrollIntoView();}});atualizar();filtrar();
 }
-$('#busca-prompts')?.addEventListener('input',e=>{const t=e.target.value.toLocaleLowerCase('pt-BR').trim();let n=0;$$('.prompt-item').forEach(a=>{a.hidden=!a.textContent.toLocaleLowerCase('pt-BR').includes(t);if(!a.hidden)n++;});$('#prompts-contagem').textContent=`${n} prompts encontrados.`;});
+if($('#busca-prompts')){
+ const normalizarPrompt=texto=>texto.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');
+ const filtrarPrompts=()=>{
+  const termo=normalizarPrompt($('#busca-prompts').value.trim()),categoria=$('#categoria-prompts')?.value||'';
+  let quantidade=0;
+  $$('.prompt-item').forEach(item=>{
+   item.hidden=!!((termo&&!normalizarPrompt(item.textContent).includes(termo))||(categoria&&item.dataset.categoria!==categoria));
+   if(!item.hidden)quantidade++;
+  });
+  $('#prompts-contagem').textContent=quantidade?`${quantidade} prompts encontrados.`:'Nenhum prompt encontrado. Tente outra palavra ou selecione todas as finalidades.';
+ };
+ $('#busca-prompts').addEventListener('input',filtrarPrompts);
+ $('#categoria-prompts')?.addEventListener('change',filtrarPrompts);
+ filtrarPrompts();
+}
 let estados=[];window.addEventListener('beforeprint',()=>{estados=$$('details').map(d=>[d,d.open]);estados.forEach(([d])=>{d.open=true;});});window.addEventListener('afterprint',()=>{estados.forEach(([d,a])=>{d.open=a;});estados=[];});$$('[data-print]').forEach(b=>b.addEventListener('click',()=>window.print()));
 
 // Personalização do papel de carta no módulo 5.

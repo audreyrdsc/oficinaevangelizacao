@@ -7,7 +7,9 @@ Guia estático em português do Brasil. Oito módulos presenciais somam 165 minu
 ```text
 index.html                     entrada e materiais
 oficina.html                   roteiro presencial
-guia-pratico.html              consulta, biblioteca e galeria
+guia-pratico.html              Guia de Orientação temático
+biblioteca-prompts.html         modelos de pedidos, busca e filtro por finalidade
+galeria-exemplos.html           exemplos visuais e vídeo local
 exercicios-praticos.html        oito trilhas extraclasse
 referencias.html               bibliografia, fontes e orientação de uso responsável
 assets/css/                    estilos e identidade visual
@@ -18,6 +20,7 @@ assets/video/                  vídeos locais de demonstração
 materiais/referencias/         modelo pedagógico, PDF de apoio e página de consulta
 materiais/pdf/                 três materiais gerados
 conteudos/programa.py           fonte editorial compartilhada
+conteudos/guia_orientacao.py    orientações exclusivas do Guia
 conteudos/programa.json         exportação legível da fonte editorial
 conteudos/projeto_integrador.py opções e prompt do construtor de planejamento
 conteudos/historico_ia.py       linha do tempo, tecnologias, diagrama e fontes
@@ -66,19 +69,20 @@ Ao terminar, use **Copiar prompt**, abra sua IA e anexe `modelo.pdf` se tiver se
 
 ## Atualizar o conteúdo
 
-Edite `conteudos/programa.py`; as opções, os valores iniciais e o texto do construtor estão em `conteudos/projeto_integrador.py`. O card sanfona do módulo 01 usa `conteudos/historico_ia.py`, compartilhado com os PDFs. Para interações ou visual, edite os arquivos de `assets`. Não edite os HTMLs gerados como fonte principal, pois serão sobrescritos na próxima geração. A geração usa somente a biblioteca padrão do Python:
+Edite `conteudos/programa.py`; o conteúdo temático do Guia está em `conteudos/guia_orientacao.py`. As opções, os valores iniciais e o texto do construtor estão em `conteudos/projeto_integrador.py`. O card sanfona do módulo 01 usa `conteudos/historico_ia.py`, compartilhado com os PDFs. Para interações ou visual, edite os arquivos de `assets`. Não edite os HTMLs gerados como fonte principal, pois serão sobrescritos na próxima geração. A geração usa somente a biblioteca padrão do Python:
 
 Os cards da página inicial e o rodapé compartilhado são gerados em `scripts/gerar_site.py`; seus estilos estão em `assets/css/estilos.css`. O rodapé acompanha a largura do conteúdo e contém o título centralizado, a declaração de cessão e os links Referências e fontes, Informações do projeto e Sugestões de melhoria (`mailto:audreyrdsc@gmail.com`).
 
 ```powershell
 py -3.13 scripts/gerar_site.py
+py -3.13 scripts/gerar_site.py --guia
 py -3.13 scripts/validar.py
 py -3.13 scripts/validar_logos.py
 node --check assets/js/interatividade.js
 node scripts/testar_interacoes.cjs
 ```
 
-`conteudos/programa.json` e as quatro páginas são gerados da mesma fonte. Revise os resultados antes de gerar PDFs. Os testes de DOM simulado verificam lógica; **não equivalem** a teste visual, navegador real, área de transferência do sistema ou leitor de tela. Consulte `validacao` e `REGISTRO_ALTERACOES.md` para os resultados efetivamente executados.
+Sem argumento, o gerador atualiza `conteudos/programa.json` e todas as páginas. Use `--guia` para atualizar somente `guia-pratico.html`, `biblioteca-prompts.html` e `galeria-exemplos.html`; a estrutura temática permanece após uma geração completa. O PDF do guia é uma edição anterior e não é atualizado por `--guia`. Revise os resultados antes de gerar PDFs. Os testes de DOM simulado verificam lógica; **não equivalem** a teste visual, navegador real, área de transferência do sistema ou leitor de tela. Consulte `validacao` e `REGISTRO_ALTERACOES.md` para os resultados efetivamente executados.
 
 Para atualizar acessos ou descrições dos ícones, edite `conteudos/plataformas.json` e regenere os HTMLs. Preserve os SVGs e os registros de origem; não altere o desenho das marcas. Os links de fontes, preços e documentação continuam identificados por texto para distinguir consulta de informações e acesso à ferramenta.
 
@@ -167,7 +171,7 @@ Antes de cada edição, guarde uma cópia de recuperação. Atualize fontes e co
 
 ## Cards das trilhas e cores institucionais
 
-Oficina e guia possuem oito cards “Continue em casa”, cada um separado do painel de conteúdo do seu módulo. O agrupamento externo conserva os endereços #modulo-1 a #modulo-8 e #guia-1 a #guia-8; na oficina, somente o agrupamento da etapa ativa fica visível. Cada acesso mantém exercicios-praticos.html#trilha-N e o título oficial de programa.TRILHAS. O componente de navegação é compartilhado com o card verde do Módulo 09, que foi preservado.
+A Oficina possui oito cards “Continue em casa”, cada um separado do painel de conteúdo do seu módulo. O Guia de Orientação usa seções temáticas e mantém #guia-1 a #guia-8 como âncoras de compatibilidade. Na oficina, somente o agrupamento da etapa ativa fica visível. Cada acesso mantém exercicios-praticos.html#trilha-N e o título oficial de programa.TRILHAS. O componente de navegação é compartilhado com o card verde do Módulo 09, que foi preservado.
 
 As descrições e os SVGs ficam em conteudos/acessos_trilhas.py. A variação usa laboratorio-acesso--trilha e variáveis --trilha-* em assets/css/estilos.css; não exige JavaScript adicional. Para alterar a apresentação, edite esses arquivos e scripts/gerar_site.py, regenere o HTML, execute as verificações e confira os arquivos públicos.
 

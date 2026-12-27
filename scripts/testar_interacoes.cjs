@@ -285,9 +285,9 @@ const resultados=[];async function test(nome,fn){try{await fn();resultados.push(
  });
  await test('Oficina: acesso direto, intervalo, anterior/próxima e hashchange',()=>{const t=setup('oficina.html',{hash:'#modulo-4'});assert.equal(t.get('modulo-4').hidden,false);assert.equal(t.get('modulo-3').hidden,true);assert.equal(t.get('proxima').href,'#intervalo');t.ctx.location.hash='#intervalo';t.event('hashchange');assert.equal(t.get('intervalo').hidden,false);assert.equal(t.get('proxima').href,'#modulo-5');assert.equal(t.get('prog').value,5);t.ctx.location.hash='#modulo-8';t.event('hashchange');assert.equal(t.get('proxima').href,'exercicios-praticos.html');});
  await test('pageshow não força rolagem e preserva módulo',()=>{const t=setup('oficina.html',{hash:'#modulo-6'});t.event('pageshow');assert.equal(t.doc.scrolls,0);assert.equal(t.get('modulo-6').hidden,false);});
- await test('Trilhas: sete cards na oficina, oito no guia e navegação nativa',()=>{
-  for(const file of ['oficina.html','guia-pratico.html']){
-   const t=setup(file),links=t.doc.querySelectorAll('.laboratorio-acesso--trilha');assert.equal(links.length,file==='oficina.html'?7:8);
+ await test('Trilhas: sete cards na oficina e navegação nativa',()=>{
+  for(const file of ['oficina.html']){
+   const t=setup(file),links=t.doc.querySelectorAll('.laboratorio-acesso--trilha');assert.equal(links.length,7);
    links.forEach((a,i)=>{
     const n=i+1;assert.equal(a.href,'exercicios-praticos.html#trilha-'+n);assert(t.get(a.getAttribute('aria-describedby')));let impedido=0;
     t.documentEvent('click',{target:a,preventDefault(){impedido++;}});assert.equal(impedido,0);
@@ -299,6 +299,34 @@ const resultados=[];async function test(nome,fn){try{await fn();resultados.push(
     }
    });
   }
+ });
+ await test('Guia temático: seções, âncoras antigas e comparativo preservados',()=>{
+  const t=setup('guia-pratico.html');
+  for(const id of ['quando-usar','ferramentas','bons-pedidos','publicos','fidelidade-doutrinaria','etica-seguranca','erros-frequentes','fluxos','modelos','biblioteca','galeria','consulta-rapida','referencias',...Array.from({length:8},(_,i)=>'guia-'+(i+1))])assert(t.get(id),id);
+  assert.equal(t.doc.querySelectorAll('.modulo-grupo').length,0);
+  assert.equal(t.doc.querySelectorAll('.laboratorio-acesso--trilha').length,0);
+  assert.equal(t.doc.querySelectorAll('.prompt-item').length,0);
+  assert(t.get('biblioteca').querySelectorAll('a').some(a=>a.href==='biblioteca-prompts.html'));
+  assert(t.get('galeria').querySelectorAll('a').some(a=>a.href==='galeria-exemplos.html'));
+  assert.equal(t.get('etica-seguranca').querySelectorAll('.m8-lei').length,0);
+  assert.equal(t.get('fidelidade-doutrinaria').querySelectorAll('.referencia-link').length,0);
+  assert.equal(t.get('ferramentas').querySelector('thead').querySelectorAll('th').length,4);
+  assert(t.get('ferramentas').querySelectorAll('.plataforma-link').length>=7);
+ });
+ await test('Biblioteca: busca e categoria combinadas, resultado vazio e cópia',async()=>{
+  const t=setup('biblioteca-prompts.html'),busca=t.get('busca-prompts'),categoria=t.get('categoria-prompts');
+  assert.equal(t.doc.querySelectorAll('.prompt-item').length,31);
+  busca.value='papel de carta';busca.emit('input');assert(t.doc.querySelectorAll('.prompt-item').some(e=>!e.hidden));
+  categoria.value='Vídeo';categoria.emit('change');assert(t.doc.querySelectorAll('.prompt-item').every(e=>e.hidden));assert.match(t.get('prompts-contagem').textContent,/Nenhum prompt/);
+  busca.value='';busca.emit('input');assert.equal(t.doc.querySelectorAll('.prompt-item').filter(e=>!e.hidden).length,3);
+  categoria.value='';categoria.emit('change');assert.equal(t.doc.querySelectorAll('.prompt-item').filter(e=>!e.hidden).length,31);
+  await t.ctx.copiar('bib-pesquisa');assert.equal(t.clips[0],t.get('bib-pesquisa').textContent);
+ });
+ await test('Galeria: exemplos visuais, vídeo e ações de imagem',()=>{
+  const t=setup('galeria-exemplos.html');
+  assert.equal(t.get('galeria').querySelectorAll('details').length,4);
+  assert.equal(t.get('galeria').querySelectorAll('video').length,1);
+  assert.equal(t.get('galeria').querySelectorAll('[data-copy-image]').length,2);
  });
  await test('Módulo 8 da oficina: guia orientativo sem atividade nem checklist',()=>{
   const t=setup('oficina.html',{hash:'#modulo-8'}),m=t.get('modulo-8');
@@ -349,19 +377,19 @@ const resultados=[];async function test(nome,fn){try{await fn();resultados.push(
   }
  });
  await test('Copiar imagens: API indisponível e permissão negada oferecem Salvar PNG',async()=>{
-  const t=setup('guia-pratico.html'),b=t.doc.querySelector('[data-copy-image="inicio"]'),status=b.closest('.quadro-comparacao').querySelector('[data-image-status]');
+  const t=setup('galeria-exemplos.html'),b=t.doc.querySelector('[data-copy-image="inicio"]'),status=b.closest('.quadro-comparacao').querySelector('[data-image-status]');
   t.ctx.navigator.clipboard=null;await t.ctx.copiarImagem('inicio',b);assert.match(status.textContent,/Salvar PNG/);assert.doesNotMatch(status.textContent,/Imagem copiada/);
   t.ctx.Blob=Blob;t.ctx.atob=s=>Buffer.from(s,'base64').toString('binary');t.ctx.ClipboardItem=class{constructor(dados){this.dados=dados;}};t.ctx.navigator.clipboard={write:async()=>{throw Error('permissão negada');}};
   await t.ctx.copiarImagem('inicio',b);assert.match(status.textContent,/bloqueou/);assert.match(status.textContent,/Salvar PNG/);assert.equal(b.disabled,false);assert.equal(b.attrs['aria-busy'],undefined);
  });
  await test('Avisos de imagem: duração por quadro, erro legível e processamento até concluir',async()=>{
-  const t=setup('guia-pratico.html'),a=t.doc.querySelector('[data-copy-image="inicio"]'),b=t.doc.querySelector('[data-copy-image="fim"]'),sa=a.closest('.quadro-comparacao').querySelector('[data-image-status]'),sb=b.closest('.quadro-comparacao').querySelector('[data-image-status]');t.ctx.Blob=Blob;t.ctx.atob=s=>Buffer.from(s,'base64').toString('binary');t.ctx.ClipboardItem=class{constructor(dados){this.dados=dados;}};t.ctx.navigator.clipboard.write=async()=>{};
+  const t=setup('galeria-exemplos.html'),a=t.doc.querySelector('[data-copy-image="inicio"]'),b=t.doc.querySelector('[data-copy-image="fim"]'),sa=a.closest('.quadro-comparacao').querySelector('[data-image-status]'),sb=b.closest('.quadro-comparacao').querySelector('[data-image-status]');t.ctx.Blob=Blob;t.ctx.atob=s=>Buffer.from(s,'base64').toString('binary');t.ctx.ClipboardItem=class{constructor(dados){this.dados=dados;}};t.ctx.navigator.clipboard.write=async()=>{};
   await t.ctx.copiarImagem('inicio',a);t.ctx.navigator.clipboard=null;await t.ctx.copiarImagem('fim',b);t.avancar(5000);assert.equal(sa.textContent,'');assert.match(sb.textContent,/Salvar PNG/);t.avancar(6999);assert.match(sb.textContent,/Salvar PNG/);t.avancar(1);assert.equal(sb.textContent,'');
   let concluir;t.ctx.navigator.clipboard={write:()=>new Promise(resolve=>{concluir=resolve;})};const pendente=t.ctx.copiarImagem('inicio',a);t.avancar(20000);assert.match(sa.textContent,/Copiando imagem/);assert.equal(a.disabled,true);concluir();await pendente;t.avancar(5000);assert.equal(sa.textContent,'');assert.equal(a.disabled,false);
-  t.get('f-tempo').value='-1';t.ctx.montar();t.avancar(60000);assert.match(t.get('form-aviso').textContent,/Preencha/);
+  t.avancar(60000);
  });
  await test('PDF: ícones abrem nova aba e cópia mantém bytes originais na página de apoio',async()=>{
-  for(const [file,total] of [['oficina.html',1],['guia-pratico.html',3],['materiais/referencias/questao-886.html',1]]){
+  for(const [file,total] of [['oficina.html',1],['biblioteca-prompts.html',1],['materiais/referencias/questao-886.html',1]]){
    const t=setup(file),links=t.doc.querySelectorAll('.acao-pdf').filter(a=>a.href.endsWith('o-livro-dos-espiritos-questao-886.pdf'));assert.equal(links.length,total);let impedido=0,escritas=0;t.ctx.navigator.clipboard.write=async()=>escritas++;
    for(const a of links){assert.equal(a.getAttribute('target'),'_blank');assert.match(a.getAttribute('rel'),/noopener/);assert.match(a.getAttribute('rel'),/noreferrer/);assert.equal(a.getAttribute('download'),null);assert.equal(a.getAttribute('data-copy-pdf'),null);t.documentEvent('click',{target:a,preventDefault(){impedido++;}});}
    assert.equal(impedido,0);assert.equal(escritas,0);
