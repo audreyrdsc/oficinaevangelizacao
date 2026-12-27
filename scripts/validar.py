@@ -8,6 +8,7 @@ from collections import Counter
 import json,re,sys
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'conteudos'))
 import programa as c
+import laboratorio as lab
 VOID={'area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr'}
 class Parser(HTMLParser):
  def __init__(self):
@@ -29,6 +30,20 @@ class Parser(HTMLParser):
 def validar():
  (ROOT/'validacao').mkdir(exist_ok=True)
  report={'tipo':'análise estática, sem navegador','paginas':{},'erros':[],'exercicios_por_trilha':[sum(e['trilha']==n for e in c.EXERCICIOS)for n in range(1,9)],'total_minutos':sum(m['tempo']for m in c.MODULOS)+15}
+ por_trilha=[sum(m['trilha']==n for m in lab.MISSOES)for n in range(1,9)]
+ principais_por_trilha=[sum(m['trilha']==n and m.get('papel')=='principal' for m in lab.MISSOES)for n in range(1,9)]
+ papeis={p:sum(m.get('papel')==p for m in lab.MISSOES)for p in ['principal','opcional']}
+ report['laboratorio']={'versao':lab.VERSAO,'trilhas':len(lab.TRILHAS),'missoes':len(lab.MISSOES),'missoes_principais':papeis['principal'],'missoes_opcionais':papeis['opcional'],'missoes_por_trilha':por_trilha,'principais_por_trilha':principais_por_trilha,'niveis':[n['id'] for n in lab.NIVEIS]}
+ if len(lab.TRILHAS)!=8 or papeis!={'principal':16,'opcional':16} or por_trilha!=[4]*8 or principais_por_trilha!=[2]*8:report['erros'].append('Laboratório: esperado oito trilhas, duas missões principais e duas opcionais por trilha')
+ if [n['id'] for n in lab.NIVEIS]!=['Explorador','Criador','Investigador','Integrador']:report['erros'].append('Laboratório: níveis de aprendizagem divergentes do plano')
+ ids_missoes=[m['id']for m in lab.MISSOES]
+ if len(ids_missoes)!=len(set(ids_missoes)):report['erros'].append('Laboratório: IDs de missão duplicados')
+ campos_lab=['situacao','objetivo','competencias','modulos','nivel','tempo','tipo','dependencias','ferramentas','alternativa','materiais','passos','prompt','produto','criterios','exemplo','perguntas','desafio','proxima','criterios_revisao']
+ for m in lab.MISSOES:
+  if m.get('papel') not in {'principal','opcional'}:report['erros'].append(m['id']+': papel inválido')
+  for k in campos_lab:
+   if not m.get(k):report['erros'].append(m['id']+': campo ausente ou vazio '+k)
+  if any(not 1<=n<=8 for n in m.get('modulos',[])):report['erros'].append(m['id']+': módulo relacionado inválido')
  parsers={};fixtures={}
  for f in list(ROOT.glob('*.html'))+list((ROOT/'materiais').rglob('*.html')):
   name=f.relative_to(ROOT).as_posix();p=Parser();p.feed(f.read_text(encoding='utf-8'));parsers[name]=p;fixtures[name]=p.tree

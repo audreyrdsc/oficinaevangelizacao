@@ -2861,5 +2861,2122 @@
         "url": "https://www.ibm.com/br-pt/think/topics/agentic-ai"
       }
     ]
+  },
+  "LABORATORIO": {
+    "versao": 2,
+    "trilhas": [
+      {
+        "id": "trilha-1",
+        "titulo": "Investigação e comparação de IA",
+        "modulo": 1,
+        "pergunta": "Como descobrir qual ferramenta oferece a melhor resposta para cada necessidade?",
+        "selo": "Investigador de IA"
+      },
+      {
+        "id": "trilha-2",
+        "titulo": "Engenharia de prompts",
+        "modulo": 2,
+        "pergunta": "Como construir comandos reutilizáveis e controlar a evolução de uma resposta?",
+        "selo": "Criador de Prompts"
+      },
+      {
+        "id": "trilha-3",
+        "titulo": "Investigação doutrinária",
+        "modulo": 3,
+        "pergunta": "Como verificar se uma resposta da IA preserva o sentido das obras espíritas?",
+        "selo": "Investigador Doutrinário"
+      },
+      {
+        "id": "trilha-4",
+        "titulo": "Planejamento pedagógico adaptativo",
+        "modulo": 4,
+        "pergunta": "Como adaptar um encontro a diferentes públicos e condições?",
+        "selo": "Planejador Dialógico"
+      },
+      {
+        "id": "trilha-5",
+        "titulo": "Criação de recursos pedagógicos",
+        "modulo": 5,
+        "pergunta": "Como transformar uma ideia em um recurso completo e utilizável?",
+        "selo": "Criador de Recursos"
+      },
+      {
+        "id": "trilha-6",
+        "titulo": "Narrativas e produção visual",
+        "modulo": 6,
+        "pergunta": "Como preservar a coerência visual de uma história produzida com apoio da IA?",
+        "selo": "Narrador Visual"
+      },
+      {
+        "id": "trilha-7",
+        "titulo": "Estúdio multimídia e impressão",
+        "modulo": 7,
+        "pergunta": "Como transformar uma proposta educativa em diferentes formatos?",
+        "selo": "Produtor Multimídia"
+      },
+      {
+        "id": "trilha-8",
+        "titulo": "Revisão e uso responsável",
+        "modulo": 8,
+        "pergunta": "Como identificar e corrigir problemas antes de utilizar um material?",
+        "selo": "Responsabilidade e Revisão"
+      }
+    ],
+    "niveis": [
+      {
+        "id": "Explorador",
+        "descricao": "Descubra possibilidades em missões orientadas."
+      },
+      {
+        "id": "Criador",
+        "descricao": "Produza recursos completos com autonomia crescente."
+      },
+      {
+        "id": "Investigador",
+        "descricao": "Compare resultados, confira evidências e justifique revisões."
+      },
+      {
+        "id": "Integrador",
+        "descricao": "Combine competências em entregas pedagógicas completas."
+      }
+    ],
+    "principais": {
+      "trilha-1": [
+        "t1-m1",
+        "t1-m4"
+      ],
+      "trilha-2": [
+        "t2-m1",
+        "t2-m4"
+      ],
+      "trilha-3": [
+        "t3-m1",
+        "t3-m4"
+      ],
+      "trilha-4": [
+        "t4-m1",
+        "t4-m4"
+      ],
+      "trilha-5": [
+        "t5-m1",
+        "t5-m4"
+      ],
+      "trilha-6": [
+        "t6-m1",
+        "t6-m2"
+      ],
+      "trilha-7": [
+        "t7-m1",
+        "t7-m3"
+      ],
+      "trilha-8": [
+        "t8-m2",
+        "t8-m4"
+      ]
+    },
+    "missoes": [
+      {
+        "id": "t1-m1",
+        "titulo": "Respostas sob investigação",
+        "trilha": 1,
+        "situacao": "Duas ferramentas recebem o mesmo pedido e sugerem perguntas diferentes para uma roda de conversa.",
+        "objetivo": "Comparar respostas com critérios comuns e apontar evidências textuais.",
+        "competencias": [
+          "Comparação crítica",
+          "Leitura de evidências",
+          "Escolha justificada"
+        ],
+        "modulos": [
+          1
+        ],
+        "nivel": "Explorador",
+        "tempo": 25,
+        "dependencias": "Nenhuma; escolha livre entre trilhas.",
+        "ferramentas": "ChatGPT; Gemini; Claude",
+        "alternativa": "Use papel, editor local, leitura e revisão manual. Nenhuma missão depende de assinatura paga.",
+        "materiais": "Mesmo pedido, tabela de registro e fontes para conferir.",
+        "passos": [
+          "Defina público e objetivo fictícios.",
+          "Envie o mesmo pedido a duas ferramentas acessíveis ou use exemplos editoriais identificados.",
+          "Registre data, ferramenta e trechos relevantes.",
+          "Compare clareza, adequação, viabilidade e afirmações que exigem fonte.",
+          "Justifique o que aproveitaria e o que revisaria."
+        ],
+        "prompt": "Sugira quatro perguntas abertas para uma roda de 15 minutos sobre cooperação para crianças do 1º Ciclo da Infância. Não invente citações. Indique limitações e pontos que dependem de revisão humana.",
+        "produto": "Ficha comparativa com trechos, critérios, limites e justificativa humana.",
+        "criterios": "Mesmo pedido e contexto; cada avaliação cita um trecho; nenhuma ferramenta é declarada universalmente melhor.",
+        "exemplo": "Exemplo editorial: use somente um cenário fictício e identifique-o como ilustração. Não há resultado de ferramenta apresentado como experimento real.",
+        "reflexao": "Que diferença alterou sua decisão de uso?",
+        "desafio": "Repita a comparação em outra data e registre se o serviço ou resposta mudou.",
+        "proxima": "Escolha a próxima missão sugerida ao concluir ou navegue livremente para qualquer trilha.",
+        "revisao_oficina": "oficina.html#modulo-1",
+        "tipo": "Comparação",
+        "xp": 20,
+        "perguntas": [
+          "O que descobri?",
+          "O que consegui melhorar?",
+          "Onde posso utilizar este resultado?"
+        ],
+        "criterios_revisao": [
+          "Objetivo atendido",
+          "Fonte conferida",
+          "Linguagem adequada",
+          "Acessibilidade",
+          "Direitos de uso",
+          "Privacidade",
+          "Revisão humana"
+        ],
+        "papel": "principal"
+      },
+      {
+        "id": "t1-m2",
+        "titulo": "O efeito do contexto",
+        "trilha": 1,
+        "situacao": "Uma resposta genérica parece adequada, mas não informa público, tempo nem recursos disponíveis.",
+        "objetivo": "Investigar como mudanças de contexto alteram uma proposta.",
+        "competencias": [
+          "Comparação crítica",
+          "Leitura de evidências",
+          "Escolha justificada"
+        ],
+        "modulos": [
+          1,
+          2
+        ],
+        "nivel": "Explorador",
+        "tempo": 25,
+        "dependencias": "Nenhuma; escolha livre entre trilhas.",
+        "ferramentas": "Assistente de texto; alternativa manual",
+        "alternativa": "Use papel, editor local, leitura e revisão manual. Nenhuma missão depende de assinatura paga.",
+        "materiais": "Três versões de pedido e quadro de observação.",
+        "passos": [
+          "Escreva um pedido inicial curto.",
+          "Crie versões acrescentando público, objetivo, tempo e materiais.",
+          "Compare respostas mantendo o restante constante.",
+          "Marque alterações úteis, inadequadas e não explicadas.",
+          "Registre uma conclusão limitada ao experimento."
+        ],
+        "prompt": "Compare este pedido genérico com a versão que vou fornecer. Identifique diferenças concretas na resposta e não atribua causalidade além do que o teste permite.",
+        "produto": "Registro de três versões comparadas e análise das diferenças.",
+        "criterios": "Altera uma variável por vez e distingue mudança observada de suposição.",
+        "exemplo": "Exemplo editorial: use somente um cenário fictício e identifique-o como ilustração. Não há resultado de ferramenta apresentado como experimento real.",
+        "reflexao": "Qual informação contextual teve maior efeito?",
+        "desafio": "Repita a comparação sem internet usando os pedidos impressos e antecipe o que espera mudar.",
+        "proxima": "Escolha a próxima missão sugerida ao concluir ou navegue livremente para qualquer trilha.",
+        "revisao_oficina": "oficina.html#modulo-1",
+        "tipo": "Experimento",
+        "xp": 20,
+        "perguntas": [
+          "O que descobri?",
+          "O que consegui melhorar?",
+          "Onde posso utilizar este resultado?"
+        ],
+        "criterios_revisao": [
+          "Objetivo atendido",
+          "Fonte conferida",
+          "Linguagem adequada",
+          "Acessibilidade",
+          "Direitos de uso",
+          "Privacidade",
+          "Revisão humana"
+        ],
+        "papel": "opcional"
+      },
+      {
+        "id": "t1-m3",
+        "titulo": "Escolha da ferramenta",
+        "trilha": 1,
+        "situacao": "Uma equipe precisa pesquisar uma fonte, revisar linguagem e preparar um cartaz, mas tem acesso limitado.",
+        "objetivo": "Relacionar necessidades a capacidades, limitações e alternativas.",
+        "competencias": [
+          "Comparação crítica",
+          "Leitura de evidências",
+          "Escolha justificada"
+        ],
+        "modulos": [
+          1,
+          2,
+          7
+        ],
+        "nivel": "Explorador",
+        "tempo": 20,
+        "dependencias": "Nenhuma; escolha livre entre trilhas.",
+        "ferramentas": "Comparativo oficial do Guia",
+        "alternativa": "Use papel, editor local, leitura e revisão manual. Nenhuma missão depende de assinatura paga.",
+        "materiais": "Lista de tarefas fictícias e matriz de decisão.",
+        "passos": [
+          "Liste quatro tarefas pedagógicas fictícias.",
+          "Defina a capacidade necessária para cada tarefa.",
+          "Consulte os links e condições atuais das ferramentas candidatas.",
+          "Indique limite, risco e alternativa manual.",
+          "Justifique uma escolha sem fazer ranking universal."
+        ],
+        "prompt": "Para cada tarefa listada, descreva capacidades necessárias, limitações a conferir, cuidado de privacidade e alternativa manual. Não presuma recursos gratuitos.",
+        "produto": "Matriz de escolha por necessidade com justificativas e opção manual.",
+        "criterios": "Cada escolha considera acesso real, privacidade, fontes e alternativa sem assinatura.",
+        "exemplo": "Exemplo editorial: use somente um cenário fictício e identifique-o como ilustração. Não há resultado de ferramenta apresentado como experimento real.",
+        "reflexao": "Em qual tarefa a ferramenta escolhida não é necessária?",
+        "desafio": "Reavalie a matriz para um encontro sem conexão à internet.",
+        "proxima": "Escolha a próxima missão sugerida ao concluir ou navegue livremente para qualquer trilha.",
+        "revisao_oficina": "oficina.html#modulo-1",
+        "tipo": "Matriz",
+        "xp": 20,
+        "perguntas": [
+          "O que descobri?",
+          "O que consegui melhorar?",
+          "Onde posso utilizar este resultado?"
+        ],
+        "criterios_revisao": [
+          "Objetivo atendido",
+          "Fonte conferida",
+          "Linguagem adequada",
+          "Acessibilidade",
+          "Direitos de uso",
+          "Privacidade",
+          "Revisão humana"
+        ],
+        "papel": "opcional"
+      },
+      {
+        "id": "t1-m4",
+        "titulo": "Detetive de respostas",
+        "trilha": 1,
+        "situacao": "Um texto fictício apresenta dado sem fonte, citação não localizada e uma recomendação inadequada à idade.",
+        "objetivo": "Detectar erros, omissões e afirmações sem fundamento.",
+        "competencias": [
+          "Comparação crítica",
+          "Leitura de evidências",
+          "Escolha justificada"
+        ],
+        "modulos": [
+          1,
+          3,
+          8
+        ],
+        "nivel": "Investigador",
+        "tempo": 30,
+        "dependencias": "Nenhuma; escolha livre entre trilhas.",
+        "ferramentas": "Duas ferramentas ou leitura crítica",
+        "alternativa": "Use papel, editor local, leitura e revisão manual. Nenhuma missão depende de assinatura paga.",
+        "materiais": "Texto fictício, lápis ou editor e fontes oficiais.",
+        "passos": [
+          "Leia o caso identificado como fictício.",
+          "Classifique afirmações verificáveis, opinião e citação.",
+          "Tente localizar cada fonte citada.",
+          "Registre o que foi confirmado, não localizado ou permanece pendente.",
+          "Proponha correções sem criar uma nova referência."
+        ],
+        "prompt": "Analise o material fictício que vou colar. Separe fatos, interpretações e referências; não invente evidências nem declare uma fonte conferida sem acesso ao original.",
+        "produto": "Relatório de investigação com evidências, correções e pendências.",
+        "criterios": "Não transforma hipótese em fato; remove atribuições não verificadas e explica o procedimento.",
+        "exemplo": "Exemplo editorial: use somente um cenário fictício e identifique-o como ilustração. Não há resultado de ferramenta apresentado como experimento real.",
+        "reflexao": "O que parecia confiável antes da conferência?",
+        "desafio": "Crie uma lista de sinais de alerta para colegas, sem reproduzir a citação como verdadeira.",
+        "proxima": "Escolha a próxima missão sugerida ao concluir ou navegue livremente para qualquer trilha.",
+        "revisao_oficina": "oficina.html#modulo-1",
+        "tipo": "Relatório",
+        "xp": 60,
+        "perguntas": [
+          "O que descobri?",
+          "O que consegui melhorar?",
+          "Onde posso utilizar este resultado?"
+        ],
+        "criterios_revisao": [
+          "Objetivo atendido",
+          "Fonte conferida",
+          "Linguagem adequada",
+          "Acessibilidade",
+          "Direitos de uso",
+          "Privacidade",
+          "Revisão humana"
+        ],
+        "papel": "principal"
+      },
+      {
+        "id": "t2-m1",
+        "titulo": "Prompt reutilizável",
+        "trilha": 2,
+        "situacao": "O mesmo objetivo educativo será trabalhado com temas e públicos diferentes.",
+        "objetivo": "Construir um comando com campos substituíveis sem perder critérios de qualidade.",
+        "competencias": [
+          "Construção de comandos",
+          "Refinamento controlado",
+          "Organização por etapas"
+        ],
+        "modulos": [
+          2,
+          4,
+          5
+        ],
+        "nivel": "Criador",
+        "tempo": 30,
+        "dependencias": "Nenhuma; escolha livre entre trilhas.",
+        "ferramentas": "Assistente de texto ou editor local",
+        "alternativa": "Use papel, editor local, leitura e revisão manual. Nenhuma missão depende de assinatura paga.",
+        "materiais": "Modelo de campos e dois temas fictícios.",
+        "passos": [
+          "Defina a finalidade pedagógica.",
+          "Crie campos para público, objetivo, tempo, recurso e fontes.",
+          "Inclua limites de privacidade e doutrina.",
+          "Teste com dois exemplos fictícios.",
+          "Revise se a estrutura continua útil sem virar fórmula rígida."
+        ],
+        "prompt": "Crie um modelo reutilizável para planejar uma conversa educativa. Use campos entre colchetes para público, tema, objetivo, tempo e recursos. Inclua revisão de fonte, privacidade e adequação; não invente citações.",
+        "produto": "Modelo reutilizável com campos, instruções e exemplo preenchido.",
+        "criterios": "Campos claros; não guarda dados pessoais; inclui fonte, formato e revisão humana.",
+        "exemplo": "Exemplo editorial: use somente um cenário fictício e identifique-o como ilustração. Não há resultado de ferramenta apresentado como experimento real.",
+        "reflexao": "Quais campos precisam de escolha humana a cada uso?",
+        "desafio": "Teste o modelo com outro tema e anote o que não generalizou.",
+        "proxima": "Escolha a próxima missão sugerida ao concluir ou navegue livremente para qualquer trilha.",
+        "revisao_oficina": "oficina.html#modulo-2",
+        "tipo": "Prompt",
+        "xp": 40,
+        "perguntas": [
+          "O que descobri?",
+          "O que consegui melhorar?",
+          "Onde posso utilizar este resultado?"
+        ],
+        "criterios_revisao": [
+          "Objetivo atendido",
+          "Fonte conferida",
+          "Linguagem adequada",
+          "Acessibilidade",
+          "Direitos de uso",
+          "Privacidade",
+          "Revisão humana"
+        ],
+        "papel": "principal"
+      },
+      {
+        "id": "t2-m2",
+        "titulo": "Refinamento controlado",
+        "trilha": 2,
+        "situacao": "Um recurso está adequado, mas precisa trocar a participação escrita por oral ou visual.",
+        "objetivo": "Solicitar mudança localizada e verificar o que foi preservado.",
+        "competencias": [
+          "Construção de comandos",
+          "Refinamento controlado",
+          "Organização por etapas"
+        ],
+        "modulos": [
+          2,
+          5,
+          6
+        ],
+        "nivel": "Criador",
+        "tempo": 25,
+        "dependencias": "Nenhuma; escolha livre entre trilhas.",
+        "ferramentas": "Assistente de texto ou revisão manual",
+        "alternativa": "Use papel, editor local, leitura e revisão manual. Nenhuma missão depende de assinatura paga.",
+        "materiais": "Texto fictício inicial e quadro comparativo.",
+        "passos": [
+          "Prepare ou selecione um exemplo editorial.",
+          "Peça uma única mudança explícita.",
+          "Compare as duas versões lado a lado.",
+          "Verifique objetivo, público, tempo e fontes.",
+          "Reverta alterações indesejadas e registre a decisão."
+        ],
+        "prompt": "Revise o texto que vou fornecer alterando somente a forma de participação para incluir expressão oral ou visual. Preserve os outros elementos e liste qualquer mudança adicional.",
+        "produto": "Comparação antes/depois com mudança solicitada e aspectos preservados.",
+        "criterios": "A revisão atende à mudança sem alterar objetivo, público ou duração sem justificativa.",
+        "exemplo": "Exemplo editorial: use somente um cenário fictício e identifique-o como ilustração. Não há resultado de ferramenta apresentado como experimento real.",
+        "reflexao": "O que mudou além do solicitado?",
+        "desafio": "Peça uma segunda alteração específica e compare o risco de deriva.",
+        "proxima": "Escolha a próxima missão sugerida ao concluir ou navegue livremente para qualquer trilha.",
+        "revisao_oficina": "oficina.html#modulo-2",
+        "tipo": "Revisão",
+        "xp": 40,
+        "perguntas": [
+          "O que descobri?",
+          "O que consegui melhorar?",
+          "Onde posso utilizar este resultado?"
+        ],
+        "criterios_revisao": [
+          "Objetivo atendido",
+          "Fonte conferida",
+          "Linguagem adequada",
+          "Acessibilidade",
+          "Direitos de uso",
+          "Privacidade",
+          "Revisão humana"
+        ],
+        "papel": "opcional"
+      },
+      {
+        "id": "t2-m3",
+        "titulo": "Sequência de comandos",
+        "trilha": 2,
+        "situacao": "Uma tarefa ampla mistura pesquisa, planejamento e criação, dificultando conferir cada parte.",
+        "objetivo": "Dividir tarefa complexa em etapas com entradas e saídas verificáveis.",
+        "competencias": [
+          "Construção de comandos",
+          "Refinamento controlado",
+          "Organização por etapas"
+        ],
+        "modulos": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "nivel": "Criador",
+        "tempo": 35,
+        "dependencias": "Nenhuma; escolha livre entre trilhas.",
+        "ferramentas": "Assistente de texto ou fichas manuais",
+        "alternativa": "Use papel, editor local, leitura e revisão manual. Nenhuma missão depende de assinatura paga.",
+        "materiais": "Tema fictício, fontes públicas e registro por etapa.",
+        "passos": [
+          "Defina o produto final e suas partes.",
+          "Separe levantamento de fontes, planejamento e redação.",
+          "Escreva um comando para cada etapa com critérios de entrada.",
+          "Inclua verificação antes de reutilizar cada resultado.",
+          "Registre dependências e alternativa manual."
+        ],
+        "prompt": "Ajude a dividir esta tarefa em etapas independentes. Para cada etapa, indique entrada necessária, resultado esperado, verificação humana e condição para avançar. Não afirme ter pesquisado.",
+        "produto": "Sequência documentada de prompts com pontos de conferência.",
+        "criterios": "Cada etapa tem resultado identificável; fontes são conferidas antes de avançar; dados não são repetidos sem necessidade.",
+        "exemplo": "Exemplo editorial: use somente um cenário fictício e identifique-o como ilustração. Não há resultado de ferramenta apresentado como experimento real.",
+        "reflexao": "Em que etapa foi melhor parar e revisar?",
+        "desafio": "Redesenhe a sequência para funcionar inteiramente sem ferramenta generativa.",
+        "proxima": "Escolha a próxima missão sugerida ao concluir ou navegue livremente para qualquer trilha.",
+        "revisao_oficina": "oficina.html#modulo-2",
+        "tipo": "Fluxo",
+        "xp": 40,
+        "perguntas": [
+          "O que descobri?",
+          "O que consegui melhorar?",
+          "Onde posso utilizar este resultado?"
+        ],
+        "criterios_revisao": [
+          "Objetivo atendido",
+          "Fonte conferida",
+          "Linguagem adequada",
+          "Acessibilidade",
+          "Direitos de uso",
+          "Privacidade",
+          "Revisão humana"
+        ],
+        "papel": "opcional"
+      },
+      {
+        "id": "t2-m4",
+        "titulo": "Desafio das restrições",
+        "trilha": 2,
+        "situacao": "O recurso precisa caber em 20 minutos, usar papel e lápis e oferecer participação sem escrita.",
+        "objetivo": "Produzir material respeitando limites simultâneos de tempo, público e acessibilidade.",
+        "competencias": [
+          "Construção de comandos",
+          "Refinamento controlado",
+          "Organização por etapas"
+        ],
+        "modulos": [
+          2,
+          4,
+          5,
+          8
+        ],
+        "nivel": "Investigador",
+        "tempo": 35,
+        "dependencias": "Nenhuma; escolha livre entre trilhas.",
+        "ferramentas": "Assistente de texto ou planejamento manual",
+        "alternativa": "Use papel, editor local, leitura e revisão manual. Nenhuma missão depende de assinatura paga.",
+        "materiais": "Relógio, papel, lápis e critérios impressos.",
+        "passos": [
+          "Escolha um tema fictício e um público da FEAP.",
+          "Declare duração e materiais disponíveis.",
+          "Gere ou redija uma proposta inicial.",
+          "Confira cada restrição com evidência no produto.",
+          "Revise objetivo, acessibilidade, privacidade e fontes."
+        ],
+        "prompt": "Proponha um recurso de 20 minutos sobre [tema] para [público], com papel e lápis e opção oral ou por apontamento. Apresente tempos que somem 20 minutos e liste itens a revisar.",
+        "produto": "Recurso revisado, pedido final e registro de checagem das restrições.",
+        "criterios": "Tempo fecha; objetivo está presente; alternativa de participação é real; conteúdo e direitos foram revisados.",
+        "exemplo": "Exemplo editorial: use somente um cenário fictício e identifique-o como ilustração. Não há resultado de ferramenta apresentado como experimento real.",
+        "reflexao": "Qual restrição exigiu a maior mudança?",
+        "desafio": "Reduza o tempo pela metade e identifique o que precisa ser removido, não apenas acelerado.",
+        "proxima": "Escolha a próxima missão sugerida ao concluir ou navegue livremente para qualquer trilha.",
+        "revisao_oficina": "oficina.html#modulo-2",
+        "tipo": "Recurso",
+        "xp": 60,
+        "perguntas": [
+          "O que descobri?",
+          "O que consegui melhorar?",
+          "Onde posso utilizar este resultado?"
+        ],
+        "criterios_revisao": [
+          "Objetivo atendido",
+          "Fonte conferida",
+          "Linguagem adequada",
+          "Acessibilidade",
+          "Direitos de uso",
+          "Privacidade",
+          "Revisão humana"
+        ],
+        "papel": "principal"
+      },
+      {
+        "id": "t3-m1",
+        "titulo": "O mistério da citação",
+        "trilha": 3,
+        "situacao": "Um material fictício atribui uma frase a uma obra sem capítulo ou localização.",
+        "objetivo": "Localizar a obra original e documentar evidências sem completar lacunas.",
+        "competencias": [
+          "Localização de fontes",
+          "Análise de sínteses",
+          "Registro doutrinário responsável"
+        ],
+        "modulos": [
+          3,
+          8
+        ],
+        "nivel": "Investigador",
+        "tempo": 30,
+        "dependencias": "Nenhuma; escolha livre entre trilhas.",
+        "ferramentas": "Obras originais; catálogo confiável; anotação manual",
+        "alternativa": "Use papel, editor local, leitura e revisão manual. Nenhuma missão depende de assinatura paga.",
+        "materiais": "Afirmação fictícia, edição ou acesso legítimo à obra.",
+        "passos": [
+          "Marque o material como caso fictício.",
+          "Extraia autor, título e localização alegados.",
+          "Procure a passagem na obra original.",
+          "Registre trecho e contexto, se encontrados.",
+          "Classifique como confirmada, incorreta ou não localizada."
+        ],
+        "prompt": "Organize uma ficha para a afirmação fornecida. Não valide a referência por aparência; indique quais dados faltam e o que só pode ser concluído após abrir a obra.",
+        "produto": "Ficha de verificação doutrinária com situação e justificativa.",
+        "criterios": "Citação só permanece se encontrada; paráfrase ou síntese recebe rótulo adequado.",
+        "exemplo": "Exemplo editorial: use somente um cenário fictício e identifique-o como ilustração. Não há resultado de ferramenta apresentado como experimento real.",
+        "reflexao": "Que sinal levou você a desconfiar?",
+        "desafio": "Faça a ficha para uma afirmação sem citação e diferencie pesquisa de interpretação.",
+        "proxima": "Escolha a próxima missão sugerida ao concluir ou navegue livremente para qualquer trilha.",
+        "revisao_oficina": "oficina.html#modulo-3",
+        "tipo": "Pesquisa doutrinária",
+        "xp": 60,
+        "perguntas": [
+          "O que descobri?",
+          "O que consegui melhorar?",
+          "Onde posso utilizar este resultado?"
+        ],
+        "criterios_revisao": [
+          "Objetivo atendido",
+          "Fonte conferida",
+          "Linguagem adequada",
+          "Acessibilidade",
+          "Direitos de uso",
+          "Privacidade",
+          "Revisão humana"
+        ],
+        "papel": "principal"
+      },
+      {
+        "id": "t3-m2",
+        "titulo": "Duas sínteses, uma fonte",
+        "trilha": 3,
+        "situacao": "Duas sínteses editoriais da mesma passagem destacam ideias diferentes.",
+        "objetivo": "Comparar sínteses e identificar omissões e interpretações.",
+        "competencias": [
+          "Localização de fontes",
+          "Análise de sínteses",
+          "Registro doutrinário responsável"
+        ],
+        "modulos": [
+          3,
+          8
+        ],
+        "nivel": "Investigador",
+        "tempo": 35,
+        "dependencias": "Nenhuma; escolha livre entre trilhas.",
+        "ferramentas": "Assistente com fonte autorizada ou leitura manual",
+        "alternativa": "Use papel, editor local, leitura e revisão manual. Nenhuma missão depende de assinatura paga.",
+        "materiais": "Uma passagem permitida e duas sínteses identificadas como exemplos.",
+        "passos": [
+          "Selecione trecho de fonte que possa usar.",
+          "Prepare duas sínteses editoriais ou solicite versões identificadas como geradas.",
+          "Compare ideia central, omissões e extrapolações.",
+          "Confira cada observação na passagem original.",
+          "Registre limites e uma síntese própria claramente identificada."
+        ],
+        "prompt": "Compare as duas sínteses com o trecho fornecido. Cite evidências curtas do próprio trecho, se permitido; se ele estiver ausente, solicite-o. Separe omissão e interpretação.",
+        "produto": "Comparação fundamentada em trecho autorizado e distinção de categorias.",
+        "criterios": "As observações apontam palavras ou ideias da fonte; não confunde síntese com citação.",
+        "exemplo": "Exemplo editorial: use somente um cenário fictício e identifique-o como ilustração. Não há resultado de ferramenta apresentado como experimento real.",
+        "reflexao": "Qual síntese preserva melhor o contexto e por quê?",
+        "desafio": "Produza uma terceira síntese curta e marque o que ficou de fora.",
+        "proxima": "Escolha a próxima missão sugerida ao concluir ou navegue livremente para qualquer trilha.",
+        "revisao_oficina": "oficina.html#modulo-3",
+        "tipo": "Comparação doutrinária",
+        "xp": 60,
+        "perguntas": [
+          "O que descobri?",
+          "O que consegui melhorar?",
+          "Onde posso utilizar este resultado?"
+        ],
+        "criterios_revisao": [
+          "Objetivo atendido",
+          "Fonte conferida",
+          "Linguagem adequada",
+          "Acessibilidade",
+          "Direitos de uso",
+          "Privacidade",
+          "Revisão humana"
+        ],
+        "papel": "opcional"
+      },
+      {
+        "id": "t3-m3",
+        "titulo": "Estudo com documentos",
+        "trilha": 3,
+        "situacao": "Um conjunto pequeno de documentos autorizados precisa virar caderno de estudo consultável.",
+        "objetivo": "Organizar fontes e registrar perguntas com evidências localizáveis.",
+        "competencias": [
+          "Localização de fontes",
+          "Análise de sínteses",
+          "Registro doutrinário responsável"
+        ],
+        "modulos": [
+          3
+        ],
+        "nivel": "Investigador",
+        "tempo": 40,
+        "dependencias": "Nenhuma; escolha livre entre trilhas.",
+        "ferramentas": "NotebookLM ou fichamento manual",
+        "alternativa": "Use papel, editor local, leitura e revisão manual. Nenhuma missão depende de assinatura paga.",
+        "materiais": "Documentos autorizados, lista de fontes e fichas.",
+        "passos": [
+          "Selecione documentos cuja utilização é permitida.",
+          "Nomeie cada arquivo e registre edição ou origem.",
+          "Faça perguntas restritas ao conjunto.",
+          "Abra as evidências e compare com os arquivos.",
+          "Registre lacunas e perguntas futuras."
+        ],
+        "prompt": "Use somente os documentos identificados que vou anexar. Para cada resposta, indique qual fonte sustenta a ideia e diga quando o conjunto não permitir concluir.",
+        "produto": "Caderno temático com fontes nomeadas, notas e questões de estudo.",
+        "criterios": "Cada nota aponta a fonte; resposta sem evidência permanece pendente; há alternativa manual.",
+        "exemplo": "Exemplo editorial: use somente um cenário fictício e identifique-o como ilustração. Não há resultado de ferramenta apresentado como experimento real.",
+        "reflexao": "Qual pergunta não pôde ser respondida pelos documentos?",
+        "desafio": "Retire uma fonte e registre como o conjunto limitado muda as respostas.",
+        "proxima": "Escolha a próxima missão sugerida ao concluir ou navegue livremente para qualquer trilha.",
+        "revisao_oficina": "oficina.html#modulo-3",
+        "tipo": "Estudo de documentos",
+        "xp": 60,
+        "perguntas": [
+          "O que descobri?",
+          "O que consegui melhorar?",
+          "Onde posso utilizar este resultado?"
+        ],
+        "criterios_revisao": [
+          "Objetivo atendido",
+          "Fonte conferida",
+          "Linguagem adequada",
+          "Acessibilidade",
+          "Direitos de uso",
+          "Privacidade",
+          "Revisão humana"
+        ],
+        "papel": "opcional"
+      },
+      {
+        "id": "t3-m4",
+        "titulo": "Dossiê doutrinário",
+        "trilha": 3,
+        "situacao": "Um tema de estudo requer relacionar conceitos sem transformar síntese em citação.",
+        "objetivo": "Construir síntese temática com referências verificadas e perguntas para diálogo.",
+        "competencias": [
+          "Localização de fontes",
+          "Análise de sínteses",
+          "Registro doutrinário responsável"
+        ],
+        "modulos": [
+          3,
+          4,
+          8
+        ],
+        "nivel": "Integrador",
+        "tempo": 50,
+        "dependencias": "Nenhuma; escolha livre entre trilhas.",
+        "ferramentas": "Obras originais e organizador de notas",
+        "alternativa": "Use papel, editor local, leitura e revisão manual. Nenhuma missão depende de assinatura paga.",
+        "materiais": "Fontes autorizadas, fichas de leitura e editor.",
+        "passos": [
+          "Escolha tema delimitado.",
+          "Localize passagens em obras originais.",
+          "Registre cada referência e contexto.",
+          "Escreva síntese própria separada das citações.",
+          "Formule questões abertas e liste pendências."
+        ],
+        "prompt": "Organize minhas notas verificadas em um dossiê. Não acrescente referências externas; marque síntese autoral, citação literal e pontos que ainda precisam ser conferidos.",
+        "produto": "Dossiê com fontes localizadas, síntese autoral e questões abertas.",
+        "criterios": "Fontes distinguíveis; contexto preservado; nenhuma mensagem sintética atribuída a autor espiritual.",
+        "exemplo": "Exemplo editorial: use somente um cenário fictício e identifique-o como ilustração. Não há resultado de ferramenta apresentado como experimento real.",
+        "reflexao": "Onde sua interpretação começa além do texto consultado?",
+        "desafio": "Peça a outra pessoa para localizar as evidências sem ler sua síntese primeiro.",
+        "proxima": "Escolha a próxima missão sugerida ao concluir ou navegue livremente para qualquer trilha.",
+        "revisao_oficina": "oficina.html#modulo-3",
+        "tipo": "Dossiê",
+        "xp": 60,
+        "perguntas": [
+          "O que descobri?",
+          "O que consegui melhorar?",
+          "Onde posso utilizar este resultado?"
+        ],
+        "criterios_revisao": [
+          "Objetivo atendido",
+          "Fonte conferida",
+          "Linguagem adequada",
+          "Acessibilidade",
+          "Direitos de uso",
+          "Privacidade",
+          "Revisão humana"
+        ],
+        "papel": "principal"
+      },
+      {
+        "id": "t4-m1",
+        "titulo": "Um tema, três públicos",
+        "trilha": 4,
+        "situacao": "Um mesmo tema precisa ser abordado em etapas diferentes da organização da FEAP.",
+        "objetivo": "Adaptar linguagem, recursos e mediação sem inventar faixas institucionais.",
+        "competencias": [
+          "Adaptação pedagógica",
+          "Planejamento viável",
+          "Mediação participativa"
+        ],
+        "modulos": [
+          4,
+          5,
+          8
+        ],
+        "nivel": "Criador",
+        "tempo": 40,
+        "dependencias": "Nenhuma; escolha livre entre trilhas.",
+        "ferramentas": "Assistente de texto ou matriz manual",
+        "alternativa": "Use papel, editor local, leitura e revisão manual. Nenhuma missão depende de assinatura paga.",
+        "materiais": "Faixas da fonte institucional e objetivo fictício.",
+        "passos": [
+          "Escolha três etapas listadas pela FEAP.",
+          "Defina objetivo comum e contexto fictício.",
+          "Proponha linguagem, recurso e participação para cada etapa.",
+          "Confira tempos e formas de expressão.",
+          "Compare as diferenças e justifique decisões."
+        ],
+        "prompt": "Adapte o objetivo fornecido para as três faixas que vou informar. Use as denominações institucionais apresentadas, preserve o objetivo e não generalize características individuais.",
+        "produto": "Três propostas comparadas para etapas escolhidas nas faixas da FEAP.",
+        "criterios": "Faixas correspondem ao material institucional; objetivo permanece identificável; adaptações não estereotipam.",
+        "exemplo": "Exemplo editorial: use somente um cenário fictício e identifique-o como ilustração. Não há resultado de ferramenta apresentado como experimento real.",
+        "reflexao": "O que mudou além do vocabulário?",
+        "desafio": "Compare também formas de acessibilidade para uma mesma faixa.",
+        "proxima": "Escolha a próxima missão sugerida ao concluir ou navegue livremente para qualquer trilha.",
+        "revisao_oficina": "oficina.html#modulo-4",
+        "tipo": "Planejamento",
+        "xp": 40,
+        "perguntas": [
+          "O que descobri?",
+          "O que consegui melhorar?",
+          "Onde posso utilizar este resultado?"
+        ],
+        "criterios_revisao": [
+          "Objetivo atendido",
+          "Fonte conferida",
+          "Linguagem adequada",
+          "Acessibilidade",
+          "Direitos de uso",
+          "Privacidade",
+          "Revisão humana"
+        ],
+        "papel": "principal"
+      },
+      {
+        "id": "t4-m2",
+        "titulo": "Encontro com poucos recursos",
+        "trilha": 4,
+        "situacao": "O encontro acontecerá em espaço sem projetor e sem internet, com materiais simples.",
+        "objetivo": "Planejar experiência viável que não dependa de conexão ou equipamento.",
+        "competencias": [
+          "Adaptação pedagógica",
+          "Planejamento viável",
+          "Mediação participativa"
+        ],
+        "modulos": [
+          4,
+          7,
+          8
+        ],
+        "nivel": "Criador",
+        "tempo": 35,
+        "dependencias": "Nenhuma; escolha livre entre trilhas.",
+        "ferramentas": "Editor local ou papel",
+        "alternativa": "Use papel, editor local, leitura e revisão manual. Nenhuma missão depende de assinatura paga.",
+        "materiais": "Papel, lápis e descrição do espaço fictício.",
+        "passos": [
+          "Defina público, tema e objetivo.",
+          "Liste apenas materiais disponíveis.",
+          "Organize os momentos e seus tempos.",
+          "Inclua alternativa sem internet para cada recurso digital.",
+          "Revise acesso, participação e viabilidade."
+        ],
+        "prompt": "Planeje um encontro para [público] sobre [tema], sem internet ou projetor, usando somente [materiais]. Inclua participação oral e tempos que fechem [duração].",
+        "produto": "Roteiro testável com alternativa para falta de material.",
+        "criterios": "Todos os recursos estão disponíveis localmente; objetivo, participação e tempos são claros.",
+        "exemplo": "Exemplo editorial: use somente um cenário fictício e identifique-o como ilustração. Não há resultado de ferramenta apresentado como experimento real.",
+        "reflexao": "Que etapa dependeu de um recurso dispensável?",
+        "desafio": "Adapte o roteiro para um grupo maior mantendo participação.",
+        "proxima": "Escolha a próxima missão sugerida ao concluir ou navegue livremente para qualquer trilha.",
+        "revisao_oficina": "oficina.html#modulo-4",
+        "tipo": "Planejamento offline",
+        "xp": 40,
+        "perguntas": [
+          "O que descobri?",
+          "O que consegui melhorar?",
+          "Onde posso utilizar este resultado?"
+        ],
+        "criterios_revisao": [
+          "Objetivo atendido",
+          "Fonte conferida",
+          "Linguagem adequada",
+          "Acessibilidade",
+          "Direitos de uso",
+          "Privacidade",
+          "Revisão humana"
+        ],
+        "papel": "opcional"
+      },
+      {
+        "id": "t4-m3",
+        "titulo": "Roteiro com problemas",
+        "trilha": 4,
+        "situacao": "Um plano fictício soma tempos errados, não define objetivo e concentra falas no facilitador.",
+        "objetivo": "Diagnosticar e corrigir falhas de coerência pedagógica.",
+        "competencias": [
+          "Adaptação pedagógica",
+          "Planejamento viável",
+          "Mediação participativa"
+        ],
+        "modulos": [
+          4,
+          8
+        ],
+        "nivel": "Investigador",
+        "tempo": 35,
+        "dependencias": "Nenhuma; escolha livre entre trilhas.",
+        "ferramentas": "Assistente ou revisão por pares",
+        "alternativa": "Use papel, editor local, leitura e revisão manual. Nenhuma missão depende de assinatura paga.",
+        "materiais": "Roteiro fictício com erros intencionais, papel e calculadora.",
+        "passos": [
+          "Leia o caso como material fictício.",
+          "Marque problemas de tempo, objetivo, diálogo e recursos.",
+          "Proponha correções sem apagar as evidências originais.",
+          "Some novamente os tempos.",
+          "Explique cada decisão e o que ainda requer avaliação humana."
+        ],
+        "prompt": "Revise o plano fictício que vou fornecer. Primeiro liste problemas verificáveis; depois sugira correções e confira soma, participação e relação com o objetivo.",
+        "produto": "Plano revisado acompanhado de justificativas antes/depois.",
+        "criterios": "Soma correta; objetivo observável; participantes têm escolhas; cada correção possui motivo.",
+        "exemplo": "Exemplo editorial: use somente um cenário fictício e identifique-o como ilustração. Não há resultado de ferramenta apresentado como experimento real.",
+        "reflexao": "Que problema parecia pequeno, mas comprometia a experiência?",
+        "desafio": "Receba uma nova restrição de tempo e registre prioridades de corte.",
+        "proxima": "Escolha a próxima missão sugerida ao concluir ou navegue livremente para qualquer trilha.",
+        "revisao_oficina": "oficina.html#modulo-4",
+        "tipo": "Revisão de planejamento",
+        "xp": 60,
+        "perguntas": [
+          "O que descobri?",
+          "O que consegui melhorar?",
+          "Onde posso utilizar este resultado?"
+        ],
+        "criterios_revisao": [
+          "Objetivo atendido",
+          "Fonte conferida",
+          "Linguagem adequada",
+          "Acessibilidade",
+          "Direitos de uso",
+          "Privacidade",
+          "Revisão humana"
+        ],
+        "papel": "opcional"
+      },
+      {
+        "id": "t4-m4",
+        "titulo": "Mediação Dialógica",
+        "trilha": 4,
+        "situacao": "Uma exposição predominantemente verbal precisa abrir espaço para escuta e participação.",
+        "objetivo": "Reorganizar proposta segundo os seis momentos da Mediação Dialógica.",
+        "competencias": [
+          "Adaptação pedagógica",
+          "Planejamento viável",
+          "Mediação participativa"
+        ],
+        "modulos": [
+          4,
+          5,
+          8
+        ],
+        "nivel": "Integrador",
+        "tempo": 50,
+        "dependencias": "Nenhuma; escolha livre entre trilhas.",
+        "ferramentas": "Assistente de texto ou modelo pedagógico",
+        "alternativa": "Use papel, editor local, leitura e revisão manual. Nenhuma missão depende de assinatura paga.",
+        "materiais": "Modelo da FEAP, objetivo e recursos simples.",
+        "passos": [
+          "Consulte a fonte pedagógica do projeto.",
+          "Identifique finalidade de cada momento.",
+          "Reorganize a exposição em perguntas e escuta.",
+          "Distribua tempos, incluindo os dois momentos da síntese.",
+          "Revise coerência sem tratar IA como autoridade pedagógica."
+        ],
+        "prompt": "Ajude a transformar esta exposição em roteiro de Mediação Dialógica. Use os seis momentos do modelo fornecido e indique a finalidade de cada um; não invente etapas.",
+        "produto": "Roteiro participativo com os seis momentos e tempos viáveis.",
+        "criterios": "Os momentos mantêm finalidade; problematização antecede confecção; síntese prevê dois momentos.",
+        "exemplo": "Exemplo editorial: use somente um cenário fictício e identifique-o como ilustração. Não há resultado de ferramenta apresentado como experimento real.",
+        "reflexao": "Em que ponto o grupo influencia o percurso?",
+        "desafio": "Prepare uma alternativa para participação por apontamento sem retirar protagonismo.",
+        "proxima": "Escolha a próxima missão sugerida ao concluir ou navegue livremente para qualquer trilha.",
+        "revisao_oficina": "oficina.html#modulo-4",
+        "tipo": "Roteiro",
+        "xp": 60,
+        "perguntas": [
+          "O que descobri?",
+          "O que consegui melhorar?",
+          "Onde posso utilizar este resultado?"
+        ],
+        "criterios_revisao": [
+          "Objetivo atendido",
+          "Fonte conferida",
+          "Linguagem adequada",
+          "Acessibilidade",
+          "Direitos de uso",
+          "Privacidade",
+          "Revisão humana"
+        ],
+        "papel": "principal"
+      },
+      {
+        "id": "t5-m1",
+        "titulo": "História com propósito",
+        "trilha": 5,
+        "situacao": "Uma narrativa precisa abordar uma escolha de convivência sem moralizar nem exigir relato pessoal.",
+        "objetivo": "Criar história original com situação-problema e perguntas abertas.",
+        "competencias": [
+          "Criação de recursos",
+          "Comunicação educativa",
+          "Acessibilidade"
+        ],
+        "modulos": [
+          2,
+          5,
+          8
+        ],
+        "nivel": "Criador",
+        "tempo": 35,
+        "dependencias": "Nenhuma; escolha livre entre trilhas.",
+        "ferramentas": "Assistente de texto ou escrita manual",
+        "alternativa": "Use papel, editor local, leitura e revisão manual. Nenhuma missão depende de assinatura paga.",
+        "materiais": "Tema fictício, público e objetivo.",
+        "passos": [
+          "Defina objetivo e público.",
+          "Escolha dilema cotidiano fictício.",
+          "Escreva narrativa curta com escolhas plausíveis.",
+          "Revise linguagem, estereótipos e conclusão moralizante.",
+          "Crie perguntas abertas e alternativa oral."
+        ],
+        "prompt": "Crie uma história original e fictícia para [público] sobre [tema], com situação-problema, escolhas possíveis e perguntas abertas. Não use relatos reais nem citações.",
+        "produto": "História educativa revisada e guia breve de conversa.",
+        "criterios": "Personagens fictícios; conflito compreensível; final não humilha; perguntas permitem diferentes leituras.",
+        "exemplo": "Exemplo editorial: use somente um cenário fictício e identifique-o como ilustração. Não há resultado de ferramenta apresentado como experimento real.",
+        "reflexao": "Qual pergunta abre diálogo sem induzir uma resposta única?",
+        "desafio": "Reescreva o desfecho com outra escolha possível, mantendo o respeito.",
+        "proxima": "Escolha a próxima missão sugerida ao concluir ou navegue livremente para qualquer trilha.",
+        "revisao_oficina": "oficina.html#modulo-5",
+        "tipo": "História",
+        "xp": 40,
+        "perguntas": [
+          "O que descobri?",
+          "O que consegui melhorar?",
+          "Onde posso utilizar este resultado?"
+        ],
+        "criterios_revisao": [
+          "Objetivo atendido",
+          "Fonte conferida",
+          "Linguagem adequada",
+          "Acessibilidade",
+          "Direitos de uso",
+          "Privacidade",
+          "Revisão humana"
+        ],
+        "papel": "principal"
+      },
+      {
+        "id": "t5-m2",
+        "titulo": "Inventor de jogos",
+        "trilha": 5,
+        "situacao": "Um tema de cooperação pede jogo completo sem eliminar participantes nem depender de compra.",
+        "objetivo": "Desenvolver jogo cooperativo com regras e orientação ao facilitador.",
+        "competencias": [
+          "Criação de recursos",
+          "Comunicação educativa",
+          "Acessibilidade"
+        ],
+        "modulos": [
+          4,
+          5,
+          8
+        ],
+        "nivel": "Criador",
+        "tempo": 45,
+        "dependencias": "Nenhuma; escolha livre entre trilhas.",
+        "ferramentas": "Assistente de texto ou protótipo manual",
+        "alternativa": "Use papel, editor local, leitura e revisão manual. Nenhuma missão depende de assinatura paga.",
+        "materiais": "Papel, lápis, peças reutilizáveis opcionais.",
+        "passos": [
+          "Defina objetivo de aprendizagem e duração.",
+          "Crie desafio comum ao grupo.",
+          "Especifique preparação, turno, cooperação e encerramento.",
+          "Revise acessibilidade e elimine exclusão.",
+          "Simule uma rodada e ajuste regras ambíguas."
+        ],
+        "prompt": "Proponha um jogo cooperativo de [duração] para [público], com materiais simples. Ninguém é eliminado; descreva regras, participação alternativa e papel de mediação.",
+        "produto": "Jogo testável com objetivo, peças, regras, adaptações e instruções.",
+        "criterios": "Todos continuam participando; regras claras; peças simples; possibilidade acessível e sem competição por velocidade.",
+        "exemplo": "Exemplo editorial: use somente um cenário fictício e identifique-o como ilustração. Não há resultado de ferramenta apresentado como experimento real.",
+        "reflexao": "Que regra pode excluir alguém sem intenção?",
+        "desafio": "Teste uma variação por apontamento, fala ou desenho.",
+        "proxima": "Escolha a próxima missão sugerida ao concluir ou navegue livremente para qualquer trilha.",
+        "revisao_oficina": "oficina.html#modulo-5",
+        "tipo": "Jogo cooperativo",
+        "xp": 40,
+        "perguntas": [
+          "O que descobri?",
+          "O que consegui melhorar?",
+          "Onde posso utilizar este resultado?"
+        ],
+        "criterios_revisao": [
+          "Objetivo atendido",
+          "Fonte conferida",
+          "Linguagem adequada",
+          "Acessibilidade",
+          "Direitos de uso",
+          "Privacidade",
+          "Revisão humana"
+        ],
+        "papel": "opcional"
+      },
+      {
+        "id": "t5-m3",
+        "titulo": "Coleção de cards",
+        "trilha": 5,
+        "situacao": "Mensagens isoladas não formam uma coleção coerente e legível.",
+        "objetivo": "Criar conjunto de cards com unidade visual e conteúdo revisado.",
+        "competencias": [
+          "Criação de recursos",
+          "Comunicação educativa",
+          "Acessibilidade"
+        ],
+        "modulos": [
+          5,
+          6,
+          8
+        ],
+        "nivel": "Criador",
+        "tempo": 40,
+        "dependencias": "Nenhuma; escolha livre entre trilhas.",
+        "ferramentas": "Canva ou editor local; texto manual",
+        "alternativa": "Use papel, editor local, leitura e revisão manual. Nenhuma missão depende de assinatura paga.",
+        "materiais": "Editor de imagem opcional, conteúdo original e critérios de contraste.",
+        "passos": [
+          "Escolha tema e público.",
+          "Defina mensagem central e três variações complementares.",
+          "Monte hierarquia de título, texto e fonte.",
+          "Revise contraste, leitura em celular e impressão.",
+          "Escreva descrição textual equivalente."
+        ],
+        "prompt": "Crie textos para três cards educativos coerentes sobre [tema]. Não inclua marcas, citações inventadas nem informação dentro de imagem como única forma de comunicação.",
+        "produto": "Coleção de três cards com textos, hierarquia e descrição alternativa.",
+        "criterios": "Mensagens consistentes; contraste e legibilidade; créditos e elementos visuais verificados.",
+        "exemplo": "Exemplo editorial: use somente um cenário fictício e identifique-o como ilustração. Não há resultado de ferramenta apresentado como experimento real.",
+        "reflexao": "Qual informação deve estar no texto e não somente na imagem?",
+        "desafio": "Prepare versão em preto e branco sem depender de cor.",
+        "proxima": "Escolha a próxima missão sugerida ao concluir ou navegue livremente para qualquer trilha.",
+        "revisao_oficina": "oficina.html#modulo-5",
+        "tipo": "Design gráfico",
+        "xp": 40,
+        "perguntas": [
+          "O que descobri?",
+          "O que consegui melhorar?",
+          "Onde posso utilizar este resultado?"
+        ],
+        "criterios_revisao": [
+          "Objetivo atendido",
+          "Fonte conferida",
+          "Linguagem adequada",
+          "Acessibilidade",
+          "Direitos de uso",
+          "Privacidade",
+          "Revisão humana"
+        ],
+        "papel": "opcional"
+      },
+      {
+        "id": "t5-m4",
+        "titulo": "Material acessível",
+        "trilha": 5,
+        "situacao": "Um recurso existente só permite resposta escrita e precisa acolher outras formas de participação.",
+        "objetivo": "Adaptar formato mantendo objetivo e dignidade dos participantes.",
+        "competencias": [
+          "Criação de recursos",
+          "Comunicação educativa",
+          "Acessibilidade"
+        ],
+        "modulos": [
+          5,
+          8
+        ],
+        "nivel": "Integrador",
+        "tempo": 35,
+        "dependencias": "Nenhuma; escolha livre entre trilhas.",
+        "ferramentas": "Editor local ou material impresso",
+        "alternativa": "Use papel, editor local, leitura e revisão manual. Nenhuma missão depende de assinatura paga.",
+        "materiais": "Recurso fictício ou autorizado e alternativas de formato.",
+        "passos": [
+          "Identifique objetivo do recurso.",
+          "Localize barreiras de participação.",
+          "Crie modos equivalentes de resposta.",
+          "Revise linguagem, contraste, descrição e materiais.",
+          "Registre escolhas e limitações pendentes."
+        ],
+        "prompt": "Adapte o recurso fornecido para oferecer participação oral, visual ou por apontamento. Preserve o objetivo, não atribua necessidades a uma pessoa específica e indique revisão humana necessária.",
+        "produto": "Duas ou mais versões equivalentes com instruções para mediação.",
+        "criterios": "Objetivo preservado; opção oral, visual ou por apontamento; instruções não presumem capacidades.",
+        "exemplo": "Exemplo editorial: use somente um cenário fictício e identifique-o como ilustração. Não há resultado de ferramenta apresentado como experimento real.",
+        "reflexao": "A adaptação oferece escolha real ou apenas outra tarefa?",
+        "desafio": "Peça revisão de uma pessoa que conheça o público, sem compartilhar dados identificáveis.",
+        "proxima": "Escolha a próxima missão sugerida ao concluir ou navegue livremente para qualquer trilha.",
+        "revisao_oficina": "oficina.html#modulo-5",
+        "tipo": "Acessibilidade",
+        "xp": 60,
+        "perguntas": [
+          "O que descobri?",
+          "O que consegui melhorar?",
+          "Onde posso utilizar este resultado?"
+        ],
+        "criterios_revisao": [
+          "Objetivo atendido",
+          "Fonte conferida",
+          "Linguagem adequada",
+          "Acessibilidade",
+          "Direitos de uso",
+          "Privacidade",
+          "Revisão humana"
+        ],
+        "papel": "principal"
+      },
+      {
+        "id": "t6-m1",
+        "titulo": "Personagem consistente",
+        "trilha": 6,
+        "situacao": "A mesma personagem precisa aparecer em cenas diferentes sem alterações involuntárias de aparência.",
+        "objetivo": "Definir características essenciais e variações permitidas.",
+        "competencias": [
+          "Coerência visual",
+          "Narrativa sequencial",
+          "Comunicação gráfica"
+        ],
+        "modulos": [
+          2,
+          6,
+          8
+        ],
+        "nivel": "Criador",
+        "tempo": 30,
+        "dependencias": "Nenhuma; escolha livre entre trilhas.",
+        "ferramentas": "Ferramenta de imagem opcional; desenho manual",
+        "alternativa": "Use papel, editor local, leitura e revisão manual. Nenhuma missão depende de assinatura paga.",
+        "materiais": "Papel/editor, ficha e objetivo fictício.",
+        "passos": [
+          "Defina função narrativa da personagem.",
+          "Descreva traços visuais necessários sem estereótipos.",
+          "Marque o que deve permanecer e o que pode variar.",
+          "Crie uma descrição textual acessível.",
+          "Revise representação e uso de referências."
+        ],
+        "prompt": "Crie uma ficha textual de personagem fictício para [história]. Separe características constantes e variáveis; evite estereótipos e não imite pessoa real.",
+        "produto": "Ficha de personagem com descrição textual e critérios de consistência.",
+        "criterios": "Características observáveis; diversidade respeitosa; diferenças entre traços fixos e cenário.",
+        "exemplo": "Exemplo editorial: use somente um cenário fictício e identifique-o como ilustração. Não há resultado de ferramenta apresentado como experimento real.",
+        "reflexao": "Quais detalhes não são essenciais para a história?",
+        "desafio": "Adapte a ficha para descrição textual sem imagem gerada.",
+        "proxima": "Escolha a próxima missão sugerida ao concluir ou navegue livremente para qualquer trilha.",
+        "revisao_oficina": "oficina.html#modulo-6",
+        "tipo": "Ficha visual",
+        "xp": 40,
+        "perguntas": [
+          "O que descobri?",
+          "O que consegui melhorar?",
+          "Onde posso utilizar este resultado?"
+        ],
+        "criterios_revisao": [
+          "Objetivo atendido",
+          "Fonte conferida",
+          "Linguagem adequada",
+          "Acessibilidade",
+          "Direitos de uso",
+          "Privacidade",
+          "Revisão humana"
+        ],
+        "papel": "principal"
+      },
+      {
+        "id": "t6-m2",
+        "titulo": "História em quatro cenas",
+        "trilha": 6,
+        "situacao": "Uma sequência ilustrada perde coerência de cenário e personagem entre quadros.",
+        "objetivo": "Planejar quatro cenas com continuidade e ação compreensível.",
+        "competencias": [
+          "Coerência visual",
+          "Narrativa sequencial",
+          "Comunicação gráfica"
+        ],
+        "modulos": [
+          5,
+          6,
+          8
+        ],
+        "nivel": "Criador",
+        "tempo": 45,
+        "dependencias": "Nenhuma; escolha livre entre trilhas.",
+        "ferramentas": "Gerador de imagem opcional ou desenho",
+        "alternativa": "Use papel, editor local, leitura e revisão manual. Nenhuma missão depende de assinatura paga.",
+        "materiais": "Ficha de personagem, papel e roteiro curto.",
+        "passos": [
+          "Defina início, problema, escolha e consequência.",
+          "Escreva ação e enquadramento de cada cena.",
+          "Repita características constantes da ficha.",
+          "Crie descrição textual por quadro.",
+          "Revise continuidade e direitos antes de produzir imagens."
+        ],
+        "prompt": "Planeje quatro cenas com base nesta história fictícia. Preserve as características listadas, descreva ação e enquadramento e não acrescente texto ilegível à imagem.",
+        "produto": "Narrativa visual de quatro cenas com descrição e texto alternativo.",
+        "criterios": "Sequência compreensível sem imagem; continuidade anotada; imagens autorizadas ou fictícias.",
+        "exemplo": "Exemplo editorial: use somente um cenário fictício e identifique-o como ilustração. Não há resultado de ferramenta apresentado como experimento real.",
+        "reflexao": "A história continua inteligível sem cor e sem áudio?",
+        "desafio": "Faça storyboard em papel e compare com a descrição gerada.",
+        "proxima": "Escolha a próxima missão sugerida ao concluir ou navegue livremente para qualquer trilha.",
+        "revisao_oficina": "oficina.html#modulo-6",
+        "tipo": "Storyboard",
+        "xp": 40,
+        "perguntas": [
+          "O que descobri?",
+          "O que consegui melhorar?",
+          "Onde posso utilizar este resultado?"
+        ],
+        "criterios_revisao": [
+          "Objetivo atendido",
+          "Fonte conferida",
+          "Linguagem adequada",
+          "Acessibilidade",
+          "Direitos de uso",
+          "Privacidade",
+          "Revisão humana"
+        ],
+        "papel": "principal"
+      },
+      {
+        "id": "t6-m3",
+        "titulo": "Infográfico educativo",
+        "trilha": 6,
+        "situacao": "Um processo com várias etapas precisa ser compreendido sem excesso de texto.",
+        "objetivo": "Organizar informação em sequência visual legível e verificável.",
+        "competencias": [
+          "Coerência visual",
+          "Narrativa sequencial",
+          "Comunicação gráfica"
+        ],
+        "modulos": [
+          5,
+          6,
+          8
+        ],
+        "nivel": "Investigador",
+        "tempo": 40,
+        "dependencias": "Nenhuma; escolha livre entre trilhas.",
+        "ferramentas": "Canva ou editor local",
+        "alternativa": "Use papel, editor local, leitura e revisão manual. Nenhuma missão depende de assinatura paga.",
+        "materiais": "Conteúdo conferido e estrutura de etapas.",
+        "passos": [
+          "Escolha processo educativo verificável.",
+          "Reduza cada etapa a uma ideia.",
+          "Defina relações e sequência.",
+          "Inclua fonte e descrição textual equivalente.",
+          "Teste leitura em tamanho pequeno e escala de cinza."
+        ],
+        "prompt": "Organize as etapas fornecidas em um infográfico textual com títulos curtos, ordem explícita e fonte indicada. Não acrescente fatos.",
+        "produto": "Infográfico com fonte, hierarquia e descrição textual.",
+        "criterios": "Ordem inequívoca; fontes presentes quando necessárias; legibilidade em tela e impressão.",
+        "exemplo": "Exemplo editorial: use somente um cenário fictício e identifique-o como ilustração. Não há resultado de ferramenta apresentado como experimento real.",
+        "reflexao": "Qual informação foi simplificada demais?",
+        "desafio": "Converta o infográfico em lista linear acessível.",
+        "proxima": "Escolha a próxima missão sugerida ao concluir ou navegue livremente para qualquer trilha.",
+        "revisao_oficina": "oficina.html#modulo-6",
+        "tipo": "Infográfico",
+        "xp": 60,
+        "perguntas": [
+          "O que descobri?",
+          "O que consegui melhorar?",
+          "Onde posso utilizar este resultado?"
+        ],
+        "criterios_revisao": [
+          "Objetivo atendido",
+          "Fonte conferida",
+          "Linguagem adequada",
+          "Acessibilidade",
+          "Direitos de uso",
+          "Privacidade",
+          "Revisão humana"
+        ],
+        "papel": "opcional"
+      },
+      {
+        "id": "t6-m4",
+        "titulo": "Apresentação dialogada",
+        "trilha": 6,
+        "situacao": "Cinco slides podem virar exposição longa se não abrirem espaço de participação.",
+        "objetivo": "Combinar síntese visual e perguntas em apresentação curta.",
+        "competencias": [
+          "Coerência visual",
+          "Narrativa sequencial",
+          "Comunicação gráfica"
+        ],
+        "modulos": [
+          4,
+          5,
+          6,
+          8
+        ],
+        "nivel": "Integrador",
+        "tempo": 40,
+        "dependencias": "Nenhuma; escolha livre entre trilhas.",
+        "ferramentas": "Canva, editor de slides ou cartões",
+        "alternativa": "Use papel, editor local, leitura e revisão manual. Nenhuma missão depende de assinatura paga.",
+        "materiais": "Tema, fontes conferidas, objetivo e editor opcional.",
+        "passos": [
+          "Escolha ideia central e fonte.",
+          "Distribua conteúdo em cinco telas.",
+          "Inclua pergunta e ação dialógica.",
+          "Revise legibilidade, duração e referências.",
+          "Planeje alternativa impressa ou oral."
+        ],
+        "prompt": "Estruture cinco slides sobre [tema] para [público]. Uma ideia por slide, com pergunta para participação, fonte a conferir e alternativa sem projeção.",
+        "produto": "Roteiro de cinco slides com fala breve, pergunta e alternativa acessível.",
+        "criterios": "Cada tela tem uma ideia; há participação; fontes e alternativas são explícitas.",
+        "exemplo": "Exemplo editorial: use somente um cenário fictício e identifique-o como ilustração. Não há resultado de ferramenta apresentado como experimento real.",
+        "reflexao": "Em qual tela a conversa pode mudar o rumo?",
+        "desafio": "Converta o roteiro em cartões impressos sem projeção.",
+        "proxima": "Escolha a próxima missão sugerida ao concluir ou navegue livremente para qualquer trilha.",
+        "revisao_oficina": "oficina.html#modulo-6",
+        "tipo": "Apresentação",
+        "xp": 60,
+        "perguntas": [
+          "O que descobri?",
+          "O que consegui melhorar?",
+          "Onde posso utilizar este resultado?"
+        ],
+        "criterios_revisao": [
+          "Objetivo atendido",
+          "Fonte conferida",
+          "Linguagem adequada",
+          "Acessibilidade",
+          "Direitos de uso",
+          "Privacidade",
+          "Revisão humana"
+        ],
+        "papel": "opcional"
+      },
+      {
+        "id": "t7-m1",
+        "titulo": "História narrada",
+        "trilha": 7,
+        "situacao": "Uma narrativa pode virar áudio, mas a voz sintética não deve imitar alguém.",
+        "objetivo": "Integrar roteiro, voz autorizada e transcrição.",
+        "competencias": [
+          "Roteirização multimídia",
+          "Preparação para impressão",
+          "Alternativas acessíveis"
+        ],
+        "modulos": [
+          5,
+          7,
+          8
+        ],
+        "nivel": "Criador",
+        "tempo": 40,
+        "dependencias": "Nenhuma; escolha livre entre trilhas.",
+        "ferramentas": "ElevenLabs quando disponível; gravação própria",
+        "alternativa": "Use papel, editor local, leitura e revisão manual. Nenhuma missão depende de assinatura paga.",
+        "materiais": "Roteiro original e autorização para voz utilizada.",
+        "passos": [
+          "Aprove roteiro e duração.",
+          "Escolha leitura própria ou voz com autorização e licença verificadas.",
+          "Produza ou simule a narração.",
+          "Confira pronúncia, volume e duração.",
+          "Anexe transcrição e alternativa ao áudio."
+        ],
+        "prompt": "Narre somente o roteiro aprovado que fornecerei. Não imite pessoas reais nem acrescente conteúdo; indique necessidade de transcrição e revisão de licença.",
+        "produto": "Narração revisada ou roteiro pronto para leitura ao vivo, com transcrição.",
+        "criterios": "Texto aprovado antes de narrar; voz autorizada; duração e transcrição conferidas.",
+        "exemplo": "Exemplo editorial: use somente um cenário fictício e identifique-o como ilustração. Não há resultado de ferramenta apresentado como experimento real.",
+        "reflexao": "A gravação acrescentou algo que não foi aprovado?",
+        "desafio": "Faça leitura ao vivo com pausas e compare clareza, sem gerar áudio.",
+        "proxima": "Escolha a próxima missão sugerida ao concluir ou navegue livremente para qualquer trilha.",
+        "revisao_oficina": "oficina.html#modulo-7",
+        "tipo": "Áudio",
+        "xp": 40,
+        "perguntas": [
+          "O que descobri?",
+          "O que consegui melhorar?",
+          "Onde posso utilizar este resultado?"
+        ],
+        "criterios_revisao": [
+          "Objetivo atendido",
+          "Fonte conferida",
+          "Linguagem adequada",
+          "Acessibilidade",
+          "Direitos de uso",
+          "Privacidade",
+          "Revisão humana"
+        ],
+        "papel": "principal"
+      },
+      {
+        "id": "t7-m2",
+        "titulo": "Produção audiovisual",
+        "trilha": 7,
+        "situacao": "Uma ideia precisa virar sequência curta sem depender de vídeo generativo.",
+        "objetivo": "Planejar cenas e montar sequência acessível.",
+        "competencias": [
+          "Roteirização multimídia",
+          "Preparação para impressão",
+          "Alternativas acessíveis"
+        ],
+        "modulos": [
+          6,
+          7,
+          8
+        ],
+        "nivel": "Criador",
+        "tempo": 50,
+        "dependencias": "Nenhuma; escolha livre entre trilhas.",
+        "ferramentas": "Editor disponível; nenhuma assinatura necessária",
+        "alternativa": "Use papel, editor local, leitura e revisão manual. Nenhuma missão depende de assinatura paga.",
+        "materiais": "Roteiro, storyboard e recursos autorizados.",
+        "passos": [
+          "Defina objetivo, público e duração.",
+          "Desenhe storyboard com ações e tempos.",
+          "Use imagens e sons próprios ou autorizados, ou mantenha o storyboard.",
+          "Inclua legenda/transcrição quando houver fala.",
+          "Revise sequência, direitos e acessibilidade."
+        ],
+        "prompt": "Organize o roteiro fornecido em cenas com tempo, ação, áudio e texto de legenda. Não gere arquivos nem use imagem ou voz sem autorização.",
+        "produto": "Vídeo curto revisado ou storyboard completo pronto para produção.",
+        "criterios": "Cenas correspondem ao roteiro; direitos e legendas são considerados; alternativa sem vídeo disponível.",
+        "exemplo": "Exemplo editorial: use somente um cenário fictício e identifique-o como ilustração. Não há resultado de ferramenta apresentado como experimento real.",
+        "reflexao": "Que elemento exigiu revisão após ver a sequência?",
+        "desafio": "Faça versão de storyboard em papel para apresentação sem equipamento.",
+        "proxima": "Escolha a próxima missão sugerida ao concluir ou navegue livremente para qualquer trilha.",
+        "revisao_oficina": "oficina.html#modulo-7",
+        "tipo": "Vídeo ou storyboard",
+        "xp": 40,
+        "perguntas": [
+          "O que descobri?",
+          "O que consegui melhorar?",
+          "Onde posso utilizar este resultado?"
+        ],
+        "criterios_revisao": [
+          "Objetivo atendido",
+          "Fonte conferida",
+          "Linguagem adequada",
+          "Acessibilidade",
+          "Direitos de uso",
+          "Privacidade",
+          "Revisão humana"
+        ],
+        "papel": "opcional"
+      },
+      {
+        "id": "t7-m3",
+        "titulo": "Material pronto para impressão",
+        "trilha": 7,
+        "situacao": "Um documento parece legível na tela, mas pode cortar margens ou ficar ilegível no papel.",
+        "objetivo": "Preparar recurso A4 e conferir dimensões e legibilidade.",
+        "competencias": [
+          "Roteirização multimídia",
+          "Preparação para impressão",
+          "Alternativas acessíveis"
+        ],
+        "modulos": [
+          5,
+          7,
+          8
+        ],
+        "nivel": "Criador",
+        "tempo": 35,
+        "dependencias": "Nenhuma; escolha livre entre trilhas.",
+        "ferramentas": "Editor local e exportação PDF",
+        "alternativa": "Use papel, editor local, leitura e revisão manual. Nenhuma missão depende de assinatura paga.",
+        "materiais": "Editor, papel opcional e conteúdo autorizado.",
+        "passos": [
+          "Defina finalidade e público.",
+          "Organize conteúdo em página A4.",
+          "Confira margens, fonte e contraste.",
+          "Revise licenças e créditos.",
+          "Teste impressão ou inspecione prévia e registre pendências."
+        ],
+        "prompt": "Organize este conteúdo para uma folha A4. Preserve o texto, indique hierarquia e espaços; não afirme que criou ou testou um PDF.",
+        "produto": "PDF ou documento diagramado com checklist de impressão.",
+        "criterios": "Margens, tamanho real, contraste, créditos e alternativa acessível foram conferidos.",
+        "exemplo": "Exemplo editorial: use somente um cenário fictício e identifique-o como ilustração. Não há resultado de ferramenta apresentado como experimento real.",
+        "reflexao": "O que mudou ao imprimir em preto e branco?",
+        "desafio": "Adapte o material para impressão econômica sem remover informações essenciais.",
+        "proxima": "Escolha a próxima missão sugerida ao concluir ou navegue livremente para qualquer trilha.",
+        "revisao_oficina": "oficina.html#modulo-7",
+        "tipo": "Impressão",
+        "xp": 40,
+        "perguntas": [
+          "O que descobri?",
+          "O que consegui melhorar?",
+          "Onde posso utilizar este resultado?"
+        ],
+        "criterios_revisao": [
+          "Objetivo atendido",
+          "Fonte conferida",
+          "Linguagem adequada",
+          "Acessibilidade",
+          "Direitos de uso",
+          "Privacidade",
+          "Revisão humana"
+        ],
+        "papel": "principal"
+      },
+      {
+        "id": "t7-m4",
+        "titulo": "Integração multimídia",
+        "trilha": 7,
+        "situacao": "Texto, imagem e áudio precisam comunicar a mesma proposta educativa.",
+        "objetivo": "Integrar formatos com alternativa equivalente e revisão cruzada.",
+        "competencias": [
+          "Roteirização multimídia",
+          "Preparação para impressão",
+          "Alternativas acessíveis"
+        ],
+        "modulos": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "nivel": "Integrador",
+        "tempo": 55,
+        "dependencias": "Nenhuma; escolha livre entre trilhas.",
+        "ferramentas": "Editor local; ferramentas opcionais",
+        "alternativa": "Use papel, editor local, leitura e revisão manual. Nenhuma missão depende de assinatura paga.",
+        "materiais": "Texto aprovado, imagem autorizada e áudio ou alternativa.",
+        "passos": [
+          "Defina finalidade e produto mínimo.",
+          "Prepare texto e elemento visual.",
+          "Adicione áudio ou alternativa de leitura.",
+          "Confira consistência e acessibilidade nos formatos.",
+          "Registre fontes, licenças e limitações."
+        ],
+        "prompt": "Monte uma lista de revisão para integrar texto, imagem e áudio do material fornecido. Não crie conteúdo novo nem suponha licenças.",
+        "produto": "Recurso integrado com transcrição, descrição ou alternativa manual.",
+        "criterios": "Conteúdo coerente entre mídias; cada formato acessível; direitos conferidos.",
+        "exemplo": "Exemplo editorial: use somente um cenário fictício e identifique-o como ilustração. Não há resultado de ferramenta apresentado como experimento real.",
+        "reflexao": "Qual formato acrescenta valor e qual apenas repete?",
+        "desafio": "Remova um formato e avalie se o objetivo permanece atendido.",
+        "proxima": "Escolha a próxima missão sugerida ao concluir ou navegue livremente para qualquer trilha.",
+        "revisao_oficina": "oficina.html#modulo-7",
+        "tipo": "Multimídia",
+        "xp": 60,
+        "perguntas": [
+          "O que descobri?",
+          "O que consegui melhorar?",
+          "Onde posso utilizar este resultado?"
+        ],
+        "criterios_revisao": [
+          "Objetivo atendido",
+          "Fonte conferida",
+          "Linguagem adequada",
+          "Acessibilidade",
+          "Direitos de uso",
+          "Privacidade",
+          "Revisão humana"
+        ],
+        "papel": "opcional"
+      },
+      {
+        "id": "t8-m1",
+        "titulo": "Auditoria doutrinária",
+        "trilha": 8,
+        "situacao": "Um material fictício apresenta atribuição incorreta e localização incompleta.",
+        "objetivo": "Corrigir atribuição usando evidências da obra original.",
+        "competencias": [
+          "Auditoria de conteúdo",
+          "Proteção de pessoas",
+          "Revisão humana fundamentada"
+        ],
+        "modulos": [
+          3,
+          8
+        ],
+        "nivel": "Investigador",
+        "tempo": 35,
+        "dependencias": "Nenhuma; escolha livre entre trilhas.",
+        "ferramentas": "Obra original e ficha manual",
+        "alternativa": "Use papel, editor local, leitura e revisão manual. Nenhuma missão depende de assinatura paga.",
+        "materiais": "Caso fictício e fonte legítima.",
+        "passos": [
+          "Identifique o caso como fictício.",
+          "Liste afirmações e atribuições.",
+          "Confira cada uma na obra original.",
+          "Corrija rótulos ou retire trechos sem suporte.",
+          "Registre evidências e pendências."
+        ],
+        "prompt": "Revise o caso fornecido. Não invente referência substituta; diferencie citação, síntese e conteúdo editorial e marque o que depende de conferência.",
+        "produto": "Revisão fundamentada, correções e pendências explícitas.",
+        "criterios": "Não atribui conteúdo à IA ou a autor espiritual; citações não localizadas são removidas ou marcadas.",
+        "exemplo": "Exemplo editorial: use somente um cenário fictício e identifique-o como ilustração. Não há resultado de ferramenta apresentado como experimento real.",
+        "reflexao": "Qual frase precisou ser retirada em vez de corrigida?",
+        "desafio": "Revise uma síntese sem citação e rotule claramente a autoria editorial.",
+        "proxima": "Escolha a próxima missão sugerida ao concluir ou navegue livremente para qualquer trilha.",
+        "revisao_oficina": "oficina.html#modulo-8",
+        "tipo": "Auditoria",
+        "xp": 60,
+        "perguntas": [
+          "O que descobri?",
+          "O que consegui melhorar?",
+          "Onde posso utilizar este resultado?"
+        ],
+        "criterios_revisao": [
+          "Objetivo atendido",
+          "Fonte conferida",
+          "Linguagem adequada",
+          "Acessibilidade",
+          "Direitos de uso",
+          "Privacidade",
+          "Revisão humana"
+        ],
+        "papel": "opcional"
+      },
+      {
+        "id": "t8-m2",
+        "titulo": "Proteção de informações",
+        "trilha": 8,
+        "situacao": "Um exemplo fictício inclui identificadores desnecessários de participantes.",
+        "objetivo": "Reconhecer e remover informação que permite identificação.",
+        "competencias": [
+          "Auditoria de conteúdo",
+          "Proteção de pessoas",
+          "Revisão humana fundamentada"
+        ],
+        "modulos": [
+          8
+        ],
+        "nivel": "Investigador",
+        "tempo": 25,
+        "dependencias": "Nenhuma; escolha livre entre trilhas.",
+        "ferramentas": "Editor local ou revisão manual",
+        "alternativa": "Use papel, editor local, leitura e revisão manual. Nenhuma missão depende de assinatura paga.",
+        "materiais": "Caso explicitamente fictício e critérios de privacidade.",
+        "passos": [
+          "Leia o cenário fictício.",
+          "Marque nomes, imagens, voz, saúde e detalhes contextuais.",
+          "Retire ou generalize elementos desnecessários.",
+          "Avalie se ainda é possível reidentificar.",
+          "Registre limites e revisão humana."
+        ],
+        "prompt": "Analise o texto fornecido apenas como caso fictício. Identifique dados ou combinações identificáveis, proponha minimização e não declare anonimização garantida.",
+        "produto": "Versão protegida e justificativa das alterações.",
+        "criterios": "Remove identificadores diretos e indiretos; evita alegar anonimização sem avaliar reidentificação.",
+        "exemplo": "Exemplo editorial: use somente um cenário fictício e identifique-o como ilustração. Não há resultado de ferramenta apresentado como experimento real.",
+        "reflexao": "Que detalhe indireto ainda poderia identificar alguém?",
+        "desafio": "Reescreva o caso como situação totalmente fictícia e sem detalhes raros.",
+        "proxima": "Escolha a próxima missão sugerida ao concluir ou navegue livremente para qualquer trilha.",
+        "revisao_oficina": "oficina.html#modulo-8",
+        "tipo": "Privacidade",
+        "xp": 60,
+        "perguntas": [
+          "O que descobri?",
+          "O que consegui melhorar?",
+          "Onde posso utilizar este resultado?"
+        ],
+        "criterios_revisao": [
+          "Objetivo atendido",
+          "Fonte conferida",
+          "Linguagem adequada",
+          "Acessibilidade",
+          "Direitos de uso",
+          "Privacidade",
+          "Revisão humana"
+        ],
+        "papel": "principal"
+      },
+      {
+        "id": "t8-m3",
+        "titulo": "Revisão pedagógica",
+        "trilha": 8,
+        "situacao": "Um material tem linguagem complexa, baixa acessibilidade e pouca participação.",
+        "objetivo": "Revisar linguagem, acessibilidade e protagonismo sem alterar o objetivo sem justificativa.",
+        "competencias": [
+          "Auditoria de conteúdo",
+          "Proteção de pessoas",
+          "Revisão humana fundamentada"
+        ],
+        "modulos": [
+          4,
+          5,
+          8
+        ],
+        "nivel": "Investigador",
+        "tempo": 35,
+        "dependencias": "Nenhuma; escolha livre entre trilhas.",
+        "ferramentas": "Editor de texto ou revisão por pares",
+        "alternativa": "Use papel, editor local, leitura e revisão manual. Nenhuma missão depende de assinatura paga.",
+        "materiais": "Material fictício, faixa e objetivo.",
+        "passos": [
+          "Defina público e objetivo.",
+          "Marque linguagem complexa e barreiras.",
+          "Revise texto e opções de participação.",
+          "Confira contraste, descrição e formato.",
+          "Compare antes/depois e registre decisão humana."
+        ],
+        "prompt": "Revise o material fictício para clareza e participação. Preserve o objetivo informado, evite julgamentos sobre pessoas e liste mudanças e pontos pendentes.",
+        "produto": "Material revisado com registro das mudanças e critérios.",
+        "criterios": "A linguagem é adequada; há alternativa de participação; não se decide condição espiritual por IA.",
+        "exemplo": "Exemplo editorial: use somente um cenário fictício e identifique-o como ilustração. Não há resultado de ferramenta apresentado como experimento real.",
+        "reflexao": "A mudança preservou a finalidade educativa?",
+        "desafio": "Peça leitura de outra pessoa e anote diferenças de compreensão.",
+        "proxima": "Escolha a próxima missão sugerida ao concluir ou navegue livremente para qualquer trilha.",
+        "revisao_oficina": "oficina.html#modulo-8",
+        "tipo": "Revisão pedagógica",
+        "xp": 60,
+        "perguntas": [
+          "O que descobri?",
+          "O que consegui melhorar?",
+          "Onde posso utilizar este resultado?"
+        ],
+        "criterios_revisao": [
+          "Objetivo atendido",
+          "Fonte conferida",
+          "Linguagem adequada",
+          "Acessibilidade",
+          "Direitos de uso",
+          "Privacidade",
+          "Revisão humana"
+        ],
+        "papel": "opcional"
+      },
+      {
+        "id": "t8-m4",
+        "titulo": "Revisão final",
+        "trilha": 8,
+        "situacao": "Um conjunto fictício de materiais precisa de conferência antes de ser compartilhado.",
+        "objetivo": "Integrar revisão de fontes, direitos, privacidade e acessibilidade.",
+        "competencias": [
+          "Auditoria de conteúdo",
+          "Proteção de pessoas",
+          "Revisão humana fundamentada"
+        ],
+        "modulos": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "nivel": "Integrador",
+        "tempo": 45,
+        "dependencias": "Nenhuma; escolha livre entre trilhas.",
+        "ferramentas": "Checklist local e fontes oficiais",
+        "alternativa": "Use papel, editor local, leitura e revisão manual. Nenhuma missão depende de assinatura paga.",
+        "materiais": "Pacote fictício de texto e imagens.",
+        "passos": [
+          "Confira fontes e atribuições.",
+          "Verifique privacidade e direitos de uso.",
+          "Revise adequação, acessibilidade e clareza.",
+          "Registre estados e justificativas para não aplicável.",
+          "Decida: usar, revisar ou não compartilhar, com motivo."
+        ],
+        "prompt": "Ajude a organizar uma auditoria do material fictício fornecido. Para cada critério, registre evidência, estado e pendência. Não declare validade jurídica ou doutrinária automática.",
+        "produto": "Relatório final com decisões, evidências e pendências.",
+        "criterios": "Cada critério recebe estado justificado; “concluído” não é certificação automática.",
+        "exemplo": "Exemplo editorial: use somente um cenário fictício e identifique-o como ilustração. Não há resultado de ferramenta apresentado como experimento real.",
+        "reflexao": "Qual pendência impede o compartilhamento agora?",
+        "desafio": "Transforme o relatório em rotina breve para um material de uma página.",
+        "proxima": "Escolha a próxima missão sugerida ao concluir ou navegue livremente para qualquer trilha.",
+        "revisao_oficina": "oficina.html#modulo-8",
+        "tipo": "Auditoria final",
+        "xp": 60,
+        "perguntas": [
+          "O que descobri?",
+          "O que consegui melhorar?",
+          "Onde posso utilizar este resultado?"
+        ],
+        "criterios_revisao": [
+          "Objetivo atendido",
+          "Fonte conferida",
+          "Linguagem adequada",
+          "Acessibilidade",
+          "Direitos de uso",
+          "Privacidade",
+          "Revisão humana"
+        ],
+        "papel": "principal"
+      }
+    ],
+    "selos": [
+      {
+        "id": "selo-1",
+        "titulo": "Investigador de IA",
+        "trilha": "trilha-1",
+        "criterio": "Registrar como concluídas as duas missões principais desta trilha. É uma conquista de percurso declarado, não certificação de competência."
+      },
+      {
+        "id": "selo-2",
+        "titulo": "Criador de Prompts",
+        "trilha": "trilha-2",
+        "criterio": "Registrar como concluídas as duas missões principais desta trilha. É uma conquista de percurso declarado, não certificação de competência."
+      },
+      {
+        "id": "selo-3",
+        "titulo": "Investigador Doutrinário",
+        "trilha": "trilha-3",
+        "criterio": "Registrar como concluídas as duas missões principais desta trilha. É uma conquista de percurso declarado, não certificação de competência."
+      },
+      {
+        "id": "selo-4",
+        "titulo": "Planejador Dialógico",
+        "trilha": "trilha-4",
+        "criterio": "Registrar como concluídas as duas missões principais desta trilha. É uma conquista de percurso declarado, não certificação de competência."
+      },
+      {
+        "id": "selo-5",
+        "titulo": "Criador de Recursos",
+        "trilha": "trilha-5",
+        "criterio": "Registrar como concluídas as duas missões principais desta trilha. É uma conquista de percurso declarado, não certificação de competência."
+      },
+      {
+        "id": "selo-6",
+        "titulo": "Narrador Visual",
+        "trilha": "trilha-6",
+        "criterio": "Registrar como concluídas as duas missões principais desta trilha. É uma conquista de percurso declarado, não certificação de competência."
+      },
+      {
+        "id": "selo-7",
+        "titulo": "Produtor Multimídia",
+        "trilha": "trilha-7",
+        "criterio": "Registrar como concluídas as duas missões principais desta trilha. É uma conquista de percurso declarado, não certificação de competência."
+      },
+      {
+        "id": "selo-8",
+        "titulo": "Responsabilidade e Revisão",
+        "trilha": "trilha-8",
+        "criterio": "Registrar como concluídas as duas missões principais desta trilha. É uma conquista de percurso declarado, não certificação de competência."
+      },
+      {
+        "id": "selo-integrador",
+        "titulo": "Integrador Pedagógico",
+        "trilha": "projeto-integrador",
+        "criterio": "Registrar a conclusão do Projeto Integrador e a revisão final; não representa certificação institucional."
+      }
+    ],
+    "percursos": [
+      {
+        "id": "historia-ilustrada",
+        "titulo": "História ilustrada e narrada",
+        "missoes": [
+          "t5-m1",
+          "t6-m1",
+          "t6-m2",
+          "t7-m1",
+          "t7-m4",
+          "t8-m4"
+        ]
+      },
+      {
+        "id": "pesquisa-doutrinaria",
+        "titulo": "Pesquisa doutrinária",
+        "missoes": [
+          "t3-m1",
+          "t3-m2",
+          "t3-m3",
+          "t3-m4",
+          "t8-m1"
+        ]
+      },
+      {
+        "id": "encontro-pedagogico",
+        "titulo": "Encontro pedagógico",
+        "missoes": [
+          "t4-m1",
+          "t4-m4",
+          "t5-m1",
+          "t6-m4",
+          "t7-m3",
+          "t8-m4"
+        ]
+      },
+      {
+        "id": "revisao-responsavel",
+        "titulo": "Revisão responsável",
+        "missoes": [
+          "t1-m4",
+          "t3-m1",
+          "t8-m1",
+          "t8-m2",
+          "t8-m3",
+          "t8-m4"
+        ]
+      }
+    ],
+    "desafios": [
+      {
+        "id": "tempo",
+        "titulo": "O encontro foi reduzido de 60 para 30 minutos.",
+        "situacao": "O encontro foi reduzido de 60 para 30 minutos.",
+        "condicao": "O encontro foi reduzido de 60 para 30 minutos.",
+        "resultado": "Repriorize o objetivo e indique o que retirar, sem apenas acelerar etapas.",
+        "criterios": "Explique a decisão, confira o objetivo e registre impactos em acessibilidade, fontes, privacidade e tempo."
+      },
+      {
+        "id": "sem-internet",
+        "titulo": "A atividade será realizada sem conexão.",
+        "situacao": "A atividade será realizada sem conexão.",
+        "condicao": "A atividade será realizada sem conexão.",
+        "resultado": "Substitua dependências online por alternativas locais ou manuais.",
+        "criterios": "Explique a decisão, confira o objetivo e registre impactos em acessibilidade, fontes, privacidade e tempo."
+      },
+      {
+        "id": "cota",
+        "titulo": "A ferramenta atingiu a cota gratuita.",
+        "situacao": "A ferramenta atingiu a cota gratuita.",
+        "condicao": "A ferramenta atingiu a cota gratuita.",
+        "resultado": "Continue com revisão, leitura, papel ou ferramenta já acessível; não contrate plano.",
+        "criterios": "Explique a decisão, confira o objetivo e registre impactos em acessibilidade, fontes, privacidade e tempo."
+      },
+      {
+        "id": "referencia",
+        "titulo": "A referência citada não foi localizada.",
+        "situacao": "A referência citada não foi localizada.",
+        "condicao": "A referência citada não foi localizada.",
+        "resultado": "Retire a atribuição ou registre como pendente; não invente substituição.",
+        "criterios": "Explique a decisão, confira o objetivo e registre impactos em acessibilidade, fontes, privacidade e tempo."
+      },
+      {
+        "id": "preto-branco",
+        "titulo": "O material será impresso em preto e branco.",
+        "situacao": "O material será impresso em preto e branco.",
+        "condicao": "O material será impresso em preto e branco.",
+        "resultado": "Revise hierarquia, contraste e significado que não pode depender de cor.",
+        "criterios": "Explique a decisão, confira o objetivo e registre impactos em acessibilidade, fontes, privacidade e tempo."
+      },
+      {
+        "id": "legendas",
+        "titulo": "O vídeo precisa ser compreendido sem áudio.",
+        "situacao": "O vídeo precisa ser compreendido sem áudio.",
+        "condicao": "O vídeo precisa ser compreendido sem áudio.",
+        "resultado": "Inclua legenda/transcrição e confira sincronização e legibilidade.",
+        "criterios": "Explique a decisão, confira o objetivo e registre impactos em acessibilidade, fontes, privacidade e tempo."
+      },
+      {
+        "id": "continuidade",
+        "titulo": "O personagem mudou de aparência entre cenas.",
+        "situacao": "O personagem mudou de aparência entre cenas.",
+        "condicao": "O personagem mudou de aparência entre cenas.",
+        "resultado": "Use a ficha de personagem e revise diferenças necessárias e acidentais.",
+        "criterios": "Explique a decisão, confira o objetivo e registre impactos em acessibilidade, fontes, privacidade e tempo."
+      },
+      {
+        "id": "participacao",
+        "titulo": "A tarefa precisa permitir participação oral.",
+        "situacao": "A tarefa precisa permitir participação oral.",
+        "condicao": "A tarefa precisa permitir participação oral.",
+        "resultado": "Ofereça expressão oral ou apontamento mantendo objetivo e autonomia.",
+        "criterios": "Explique a decisão, confira o objetivo e registre impactos em acessibilidade, fontes, privacidade e tempo."
+      },
+      {
+        "id": "complexidade",
+        "titulo": "O texto ficou complexo para o público indicado.",
+        "situacao": "O texto ficou complexo para o público indicado.",
+        "condicao": "O texto ficou complexo para o público indicado.",
+        "resultado": "Simplifique frases e termos; mantenha sentido e fonte.",
+        "criterios": "Explique a decisão, confira o objetivo e registre impactos em acessibilidade, fontes, privacidade e tempo."
+      },
+      {
+        "id": "outra-faixa",
+        "titulo": "O material será utilizado por outra etapa institucional.",
+        "situacao": "O material será utilizado por outra etapa institucional.",
+        "condicao": "O material será utilizado por outra etapa institucional.",
+        "resultado": "Replaneje linguagem, recursos e mediação usando a faixa correspondente da FEAP.",
+        "criterios": "Explique a decisão, confira o objetivo e registre impactos em acessibilidade, fontes, privacidade e tempo."
+      }
+    ],
+    "projeto_integrador": {
+      "id": "projeto-integrador",
+      "titulo": "Meu encontro de evangelização com apoio da IA",
+      "objetivo": "Reunir competências de diferentes trilhas em um portfólio pedagógico completo.",
+      "tempo": "3 a 6 horas distribuídas em vários dias",
+      "modalidades": [
+        {
+          "id": "essencial",
+          "titulo": "Encontro essencial",
+          "entregas": [
+            "Tema e objetivo",
+            "Referências verificadas",
+            "Roteiro com seis momentos",
+            "Um recurso pedagógico",
+            "Revisão final"
+          ]
+        },
+        {
+          "id": "ilustrado",
+          "titulo": "Encontro ilustrado",
+          "entregas": [
+            "Roteiro",
+            "Referências",
+            "História ou dinâmica",
+            "Recursos visuais",
+            "Material para impressão",
+            "Revisão final"
+          ]
+        },
+        {
+          "id": "multimidia",
+          "titulo": "Encontro multimídia",
+          "entregas": [
+            "Roteiro",
+            "Referências",
+            "Recursos pedagógicos",
+            "Recursos visuais",
+            "Áudio, vídeo ou alternativa manual",
+            "Transcrição ou legenda quando pertinente",
+            "Revisão final"
+          ]
+        }
+      ],
+      "passos": [
+        "Escolher tema e público",
+        "Investigar referências doutrinárias",
+        "Planejar a Mediação Dialógica",
+        "Criar um recurso pedagógico",
+        "Produzir apoio visual quando pertinente",
+        "Preparar material imprimível quando pertinente",
+        "Integrar multimídia quando pertinente",
+        "Revisar fontes, direitos, privacidade e acessibilidade",
+        "Registrar decisões",
+        "Organizar o portfólio"
+      ],
+      "xp": 100,
+      "selo": "selo-integrador"
+    }
   }
 }

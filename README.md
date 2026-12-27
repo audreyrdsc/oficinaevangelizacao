@@ -1,6 +1,6 @@
 # Oficina de IA aplicada à Evangelização Espírita — FEAP 2027
 
-Guia estático em português do Brasil. Oito módulos presenciais somam 165 minutos e o intervalo soma 15: **180 minutos**. O laboratório extraclasse possui 54 exercícios e um projeto integrador. Não há autenticação, integração com API, chave de acesso ou transmissão do progresso.
+Guia estático em português do Brasil. Oito módulos presenciais somam 165 minutos e o intervalo soma 15: **180 minutos**. O Laboratório extraclasse possui oito trilhas, 16 missões principais, 16 opcionais e um Projeto Integrador. O progresso e o portfólio ficam no navegador; não há autenticação, integração com API ou transmissão dos registros.
 
 ## Organização
 
@@ -19,7 +19,8 @@ assets/imagens/plataformas/    símbolos das ferramentas, fontes e licenças
 assets/video/                  vídeos locais de demonstração
 materiais/referencias/         modelo pedagógico, PDF de apoio e página de consulta
 materiais/pdf/                 três materiais gerados
-conteudos/programa.py           fonte editorial compartilhada
+conteudos/programa.py           fonte editorial compartilhada da Oficina e do conteúdo legado
+conteudos/laboratorio.py        missões, trilhas, selos, percursos e Projeto Integrador
 conteudos/guia_orientacao.py    orientações exclusivas do Guia
 conteudos/programa.json         exportação legível da fonte editorial
 conteudos/projeto_integrador.py opções e prompt do construtor de planejamento
@@ -61,28 +62,27 @@ Os acessos às ferramentas usam logotipos clicáveis, com nome abaixo nas tabela
 
 ## Construir o projeto final
 
-No Laboratório de Práticas, abra **Projeto integrador → Monte seu encontro com suas escolhas**. Há quatro grupos expansíveis com 21 campos: tema e turma; fontes e condições; atividades e recursos; modelo e entrega. Seis complementos opcionais abrangem quadrinhos, infográfico, slides, áudio, música e vídeo. Os valores iniciais são exemplos editáveis. Alterações de campos, opções e checklists reescrevem a prévia imediatamente. Campos obrigatórios vazios ou números fora dos limites bloqueiam a cópia e indicam o que revisar.
+O Laboratório oferece oito trilhas com 16 missões principais e 16 opcionais, além de desafios e Projeto Integrador com três modalidades. As missões principais são curtas e organizadas em três etapas: entenda, experimente, revise e conclua. Ferramentas, prompts, exemplos e critérios detalhados ficam sob demanda. O progresso da etapa e as conclusões são registrados localmente; o painel mostra o percurso declarado e não certifica domínio. Os oito cards ao fim dos módulos da Oficina levam à trilha relacionada. O histórico antigo é mantido separado e não é convertido em conclusões novas.
 
-Os checklists registram o que o participante declara ter concluído ou conferido e mantêm as demais etapas como pendências; não certificam o planejamento. As escolhas do construtor ficam somente na página atual: não são transmitidas nem salvas no navegador. Apenas os IDs dos 54 exercícios continuam persistidos como progresso. Copie seu prompt antes de recarregar ou fechar a página.
-
-Ao terminar, use **Copiar prompt**, abra sua IA e anexe `modelo.pdf` se tiver selecionado essa opção. O guia não anexa arquivos nem envia o comando automaticamente. A alternativa sem anexo usa a estrutura descrita no prompt e declara que não comparou o documento original. Revise o texto produzido e peça a versão final em PDF A4. Se a ferramenta não gerar arquivo, o prompt solicita HTML completo para salvar e usar Imprimir → Salvar como PDF. Confirme que o arquivo existe e contém o mesmo planejamento revisado; não basta uma descrição ou um link fictício.
+**Minha Jornada** e o **Meu Portfólio** usam armazenamento local do navegador. É possível editar ou excluir registros, exportar e importar JSON validado, e imprimir o portfólio. A importação mescla registros e ignora IDs em conflito após confirmação. Em `file://`, o navegador pode bloquear o armazenamento; nesse caso os dados ficam somente na sessão. Exporte uma cópia regularmente. Nenhum arquivo indicado como localização do produto é aberto ou copiado pelo site.
 
 ## Atualizar o conteúdo
 
-Edite `conteudos/programa.py`; o conteúdo temático do Guia está em `conteudos/guia_orientacao.py`. As opções, os valores iniciais e o texto do construtor estão em `conteudos/projeto_integrador.py`. O card sanfona do módulo 01 usa `conteudos/historico_ia.py`, compartilhado com os PDFs. Para interações ou visual, edite os arquivos de `assets`. Não edite os HTMLs gerados como fonte principal, pois serão sobrescritos na próxima geração. A geração usa somente a biblioteca padrão do Python:
+Edite `conteudos/programa.py`; missões, trilhas, selos, percursos e Projeto Integrador do Laboratório estão em `conteudos/laboratorio.py`; o conteúdo temático do Guia está em `conteudos/guia_orientacao.py`. As opções, os valores iniciais e o texto do construtor estão em `conteudos/projeto_integrador.py`. O card sanfona do módulo 01 usa `conteudos/historico_ia.py`, compartilhado com os PDFs. Para interações ou visual, edite os arquivos de `assets`. Não edite os HTMLs gerados como fonte principal, pois serão sobrescritos na próxima geração. A geração usa somente a biblioteca padrão do Python:
 
 Os cards da página inicial e o rodapé compartilhado são gerados em `scripts/gerar_site.py`; seus estilos estão em `assets/css/estilos.css`. O rodapé acompanha a largura do conteúdo e contém o título centralizado, a declaração de cessão e os links Referências e fontes, Informações do projeto e Sugestões de melhoria (`mailto:audreyrdsc@gmail.com`).
 
 ```powershell
 py -3.13 scripts/gerar_site.py
 py -3.13 scripts/gerar_site.py --guia
+py -3.13 scripts/gerar_site.py --laboratorio
 py -3.13 scripts/validar.py
 py -3.13 scripts/validar_logos.py
 node --check assets/js/interatividade.js
 node scripts/testar_interacoes.cjs
 ```
 
-Sem argumento, o gerador atualiza `conteudos/programa.json` e todas as páginas. Use `--guia` para atualizar somente `guia-pratico.html`, `biblioteca-prompts.html` e `galeria-exemplos.html`; a estrutura temática permanece após uma geração completa. O PDF do guia é uma edição anterior e não é atualizado por `--guia`. Revise os resultados antes de gerar PDFs. Os testes de DOM simulado verificam lógica; **não equivalem** a teste visual, navegador real, área de transferência do sistema ou leitor de tela. Consulte `validacao` e `REGISTRO_ALTERACOES.md` para os resultados efetivamente executados.
+Sem argumento, o gerador atualiza `conteudos/programa.json` e todas as páginas. Use `--laboratorio` para atualizar `exercicios-praticos.html`, `conteudos/programa.json`, o resumo do Laboratório em `index.html` e os oito cards de continuidade em `oficina.html`; o conteúdo dos módulos não é regenerado por essa opção. As missões têm fonte própria em `conteudos/laboratorio.py`. Use `--guia` para atualizar as páginas do Guia, Biblioteca e Galeria. O PDF do guia é uma edição anterior e não é atualizado por `--guia`. Revise os resultados antes de gerar PDFs. Os testes de DOM simulado verificam lógica; **não equivalem** a teste visual, navegador real, área de transferência do sistema ou leitor de tela. Consulte `validacao` e `REGISTRO_ALTERACOES.md` para os resultados efetivamente executados.
 
 Para atualizar acessos ou descrições dos ícones, edite `conteudos/plataformas.json` e regenere os HTMLs. Preserve os SVGs e os registros de origem; não altere o desenho das marcas. Os links de fontes, preços e documentação continuam identificados por texto para distinguir consulta de informações e acesso à ferramenta.
 

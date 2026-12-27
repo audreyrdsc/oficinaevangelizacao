@@ -313,3 +313,99 @@ body[data-pagina="biblioteca-prompts.html"] .guia-filtros{display:grid;grid-temp
 #guia-orientacao .m8-encerramento small{display:block;text-align:center;color:#fff;margin-top:10px}
 @media(max-width:1100px){#guia-orientacao .guia-fluxo ol{grid-template-columns:minmax(0,1fr);gap:20px}#guia-orientacao .guia-fluxo li{min-height:62px;font-size:1rem}#guia-orientacao .guia-fluxo li:not(:last-child)::after{content:'↓';left:50%;right:auto;bottom:-19px;top:auto;transform:translateX(-50%)}}
 @media print{#guia-orientacao .guia-hero{background:#fff;color:var(--ink);box-shadow:none;border:1px solid #8793aa}#guia-orientacao .guia-hero h1,#guia-orientacao .guia-hero p{color:var(--ink)}#guia-orientacao .guia-fluxo li{background:#fff;color:var(--ink);break-inside:avoid}#guia-orientacao .m8-encerramento{background:#fff;color:var(--ink);border:1px solid #8793aa}#guia-orientacao .m8-encerramento h3,#guia-orientacao .m8-encerramento small{color:var(--ink)}}
+body[data-pagina="exercicios-praticos.html"] .jornada-painel{border-top:4px solid var(--brand)}
+body[data-pagina="exercicios-praticos.html"] .jornada-indicadores article{display:grid;gap:4px;min-height:110px;align-content:center}
+body[data-pagina="exercicios-praticos.html"] .jornada-indicadores strong{font-size:1.8rem;color:var(--brand)}
+body[data-pagina="exercicios-praticos.html"] .jornada-indicadores span{color:var(--muted);font-weight:650}
+body[data-pagina="exercicios-praticos.html"] .jornada-escolhas a{min-height:64px;text-align:center}
+body[data-pagina="exercicios-praticos.html"] .trilha-jornada{scroll-margin-top:1rem}
+body[data-pagina="exercicios-praticos.html"] .trilha-cabecalho{padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:#f7f8fc}
+body[data-pagina="exercicios-praticos.html"] .trilha-cabecalho h2{margin:.2em 0}
+body[data-pagina="exercicios-praticos.html"] .pergunta-trilha{font-weight:650;color:var(--muted)}
+body[data-pagina="exercicios-praticos.html"] .missoes-grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:14px;margin-top:16px;align-items:start}
+body[data-pagina="exercicios-praticos.html"] .missao{min-width:0;margin:0;padding:0;background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 8px 24px #26355b0a}
+body[data-pagina="exercicios-praticos.html"] .missao-detalhes{margin:0;padding:0;border:0;background:transparent}
+body[data-pagina="exercicios-praticos.html"] .missao-detalhes>summary{display:grid;gap:5px;padding:17px 18px}
+body[data-pagina="exercicios-praticos.html"] .missao-titulo{font-size:1.06rem}
+body[data-pagina="exercicios-praticos.html"] .missao-meta{font-size:.82rem;color:var(--muted);font-weight:600}
+body[data-pagina="exercicios-praticos.html"] .missao-passos,body[data-pagina="exercicios-praticos.html"] .missao-prompt{margin:12px 0}
+body[data-pagina="exercicios-praticos.html"] .missao-revisao{display:grid;gap:9px;margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:12px}
+body[data-pagina="exercicios-praticos.html"] .criterio-revisao{display:grid;grid-template-columns:minmax(130px,1fr) minmax(150px,1fr);align-items:center;gap:10px}
+body[data-pagina="exercicios-praticos.html"] .missao-conclusao{display:inline-flex;align-items:center;gap:8px}
+body[data-pagina="exercicios-praticos.html"] .missao-conclusao input{width:auto}
+body[data-pagina="exercicios-praticos.html"] .missao-continuidade{margin:12px 18px 18px;padding:14px;border-radius:12px;background:#edf7f1;border:1px solid #cce7d6}
+body[data-pagina="exercicios-praticos.html"] .selos-grade article{border-top:3px solid #c5cbd9}
+body[data-pagina="exercicios-praticos.html"] .selo>span{font-size:2rem;color:#7a6218}
+body[data-pagina="exercicios-praticos.html"] .selo.obtido{border-top-color:#17804b;background:#f0f8f3}
+body[data-pagina="exercicios-praticos.html"] .selo strong{display:inline-block;margin-top:8px;color:var(--green)}
+body[data-pagina="exercicios-praticos.html"] #portfolio-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}
+body[data-pagina="exercicios-praticos.html"] #portfolio-form label,body[data-pagina="exercicios-praticos.html"] #portfolio-form>button{min-width:0}
+body[data-pagina="exercicios-praticos.html"] #portfolio-form label:nth-of-type(4),body[data-pagina="exercicios-praticos.html"] #portfolio-form label:nth-of-type(6),body[data-pagina="exercicios-praticos.html"] #portfolio-form label:nth-of-type(7),body[data-pagina="exercicios-praticos.html"] #portfolio-form label:nth-of-type(8),body[data-pagina="exercicios-praticos.html"] #portfolio-form label:nth-of-type(10){grid-column:1/-1}
+body[data-pagina="exercicios-praticos.html"] #portfolio-importar{position:absolute;width:1px;height:1px;opacity:0;clip-path:inset(50%)}
+body[data-pagina="exercicios-praticos.html"] .historico-legado{margin-top:24px}
+body[data-pagina="exercicios-praticos.html"] .missao-feedback:empty{display:none}
+body[data-pagina="exercicios-praticos.html"] .missao{overflow:hidden;border-color:#d5deee;box-shadow:0 4px 16px rgba(38,53,91,.07)}
+body[data-pagina="exercicios-praticos.html"] .missao-detalhes>summary{align-items:start;padding:18px 20px;background:#f7f8fc;border-radius:14px;line-height:1.35}
+body[data-pagina="exercicios-praticos.html"] .missao-detalhes[open]>summary{border-bottom:1px solid #dce3f0;border-radius:14px 14px 0 0}
+body[data-pagina="exercicios-praticos.html"] .missao-titulo{font-size:1.12rem;font-weight:750;color:var(--brand);overflow-wrap:anywhere}
+body[data-pagina="exercicios-praticos.html"] .missao-meta{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+body[data-pagina="exercicios-praticos.html"] .missao-meta>span{display:inline-flex;align-items:center;min-height:27px;padding:3px 9px;border:1px solid #c8d8eb;border-radius:999px;background:#eef4fb;color:#244c79;font-size:.78rem;line-height:1.2;font-weight:700}
+body[data-pagina="exercicios-praticos.html"] .missao-conteudo{display:grid;gap:14px;padding:18px 20px 20px;line-height:1.58;overflow-wrap:anywhere}
+body[data-pagina="exercicios-praticos.html"] .missao-conteudo p{margin:0}
+body[data-pagina="exercicios-praticos.html"] .missao-abertura{display:grid;gap:10px;padding:14px 16px;border:1px solid #d8e1f0;border-left:4px solid var(--brand);border-radius:10px;background:#f7f8fc}
+body[data-pagina="exercicios-praticos.html"] .missao-abertura strong{display:block;margin-bottom:3px;color:var(--brand)}
+body[data-pagina="exercicios-praticos.html"] .missao-competencias h4,body[data-pagina="exercicios-praticos.html"] .missao-entrega h4{margin:0 0 8px;color:var(--brand);font-size:1rem}
+body[data-pagina="exercicios-praticos.html"] .missao-competencias ul{display:flex;flex-wrap:wrap;gap:7px;margin:0;padding:0;list-style:none}
+body[data-pagina="exercicios-praticos.html"] .missao-competencias li{padding:5px 10px;border:1px solid #cfe5d7;border-radius:999px;background:#f0f8f3;color:#245a3a;font-size:.84rem;font-weight:650}
+body[data-pagina="exercicios-praticos.html"] .missao-dados{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;margin:0;padding:0 14px;border:1px solid #e0e6f0;border-radius:10px;background:#fff}
+body[data-pagina="exercicios-praticos.html"] .missao-dado{min-width:0;padding:10px 2px;border-bottom:1px solid #e7ebf2}
+body[data-pagina="exercicios-praticos.html"] .missao-dado:last-child{border-bottom:0}
+body[data-pagina="exercicios-praticos.html"] .missao-dado dt{margin-bottom:3px;color:#485a78;font-size:.78rem;font-weight:750;letter-spacing:.025em}
+body[data-pagina="exercicios-praticos.html"] .missao-dado dd{margin:0;font-size:.91rem;line-height:1.45}
+body[data-pagina="exercicios-praticos.html"] .missao-bloco{margin:0;padding:0;border:1px solid #d9e1ef;border-radius:10px;background:#fff;overflow:hidden}
+body[data-pagina="exercicios-praticos.html"] .missao-bloco>summary{padding:11px 13px;background:#f5f7fb;color:var(--brand);font-weight:700;line-height:1.35}
+body[data-pagina="exercicios-praticos.html"] .missao-bloco[open]>summary{border-bottom:1px solid #e0e6f0}
+body[data-pagina="exercicios-praticos.html"] .missao-bloco>*:not(summary){margin-left:14px;margin-right:14px}
+body[data-pagina="exercicios-praticos.html"] .missao-bloco>ol,body[data-pagina="exercicios-praticos.html"] .missao-bloco>ul{padding-left:24px;margin-top:12px;margin-bottom:14px}
+body[data-pagina="exercicios-praticos.html"] .missao-bloco li{padding-left:2px;margin:0 0 7px;line-height:1.5}
+body[data-pagina="exercicios-praticos.html"] .missao-bloco .comando{margin-top:12px;margin-bottom:14px;padding:12px;border-radius:9px;background:#f8f9fc}
+body[data-pagina="exercicios-praticos.html"] .missao-bloco .comando h4{margin:0 0 8px;font-size:.92rem}
+body[data-pagina="exercicios-praticos.html"] .missao-bloco .comando .prompt{max-height:28rem;overflow:auto;font-size:.88rem;line-height:1.5}
+body[data-pagina="exercicios-praticos.html"] .missao-bloco .comando button{margin-top:8px}
+body[data-pagina="exercicios-praticos.html"] .missao-entrega{padding:14px 16px;border:1px solid #d7e5ed;border-radius:10px;background:#f1f7fa}
+body[data-pagina="exercicios-praticos.html"] .missao-entrega p+p{margin-top:9px;padding-top:9px;border-top:1px solid #d7e5ed}
+body[data-pagina="exercicios-praticos.html"] .missao-revisao{gap:11px;margin:0;padding:14px 16px;background:#fbfcfe}
+body[data-pagina="exercicios-praticos.html"] .missao-revisao legend{padding:0 6px;color:var(--brand);font-weight:750}
+body[data-pagina="exercicios-praticos.html"] .missao-revisao>p{color:var(--muted);font-size:.88rem}
+body[data-pagina="exercicios-praticos.html"] .criterio-revisao{grid-template-columns:minmax(0,1fr) minmax(145px,.9fr);gap:12px;padding:8px 0;border-bottom:1px solid #e6ebf2}
+body[data-pagina="exercicios-praticos.html"] .missao-revisao>label:not(.criterio-revisao){display:grid;gap:5px}
+body[data-pagina="exercicios-praticos.html"] .missao-revisao button{justify-self:start;margin-top:2px}
+body[data-pagina="exercicios-praticos.html"] .missao-proxima{padding:10px 12px;border-radius:8px;background:#f5f7fb}
+body[data-pagina="exercicios-praticos.html"] .missao-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+body[data-pagina="exercicios-praticos.html"] .missao-conclusao{min-height:44px;padding:8px 11px;border:1px solid #d5deee;border-radius:9px;background:#fff}
+body[data-pagina="exercicios-praticos.html"] .missao-continuidade{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0;padding:14px;border-radius:10px}
+body[data-pagina="exercicios-praticos.html"] .missao-continuidade strong,body[data-pagina="exercicios-praticos.html"] .missao-continuidade p{flex-basis:100%}
+body[data-pagina="exercicios-praticos.html"] .missao-continuidade a{font-weight:700}
+@media(max-width:620px){body[data-pagina="exercicios-praticos.html"] .missao-detalhes>summary{padding:15px 16px}body[data-pagina="exercicios-praticos.html"] .missao-conteudo{gap:12px;padding:14px 15px 16px}body[data-pagina="exercicios-praticos.html"] .missao-dados{grid-template-columns:minmax(0,1fr);padding:0 11px}body[data-pagina="exercicios-praticos.html"] .missao-dado:last-child{border-bottom:0}body[data-pagina="exercicios-praticos.html"] .criterio-revisao{grid-template-columns:minmax(0,1fr)}body[data-pagina="exercicios-praticos.html"] .missao-acoes{align-items:stretch}body[data-pagina="exercicios-praticos.html"] .missao-acoes>*{width:100%}body[data-pagina="exercicios-praticos.html"] .missao-acoes button{text-align:center}}
+@media(max-width:620px){body[data-pagina="exercicios-praticos.html"] .missoes-grade{grid-template-columns:minmax(0,1fr)}body[data-pagina="exercicios-praticos.html"] #portfolio-form{grid-template-columns:minmax(0,1fr)}body[data-pagina="exercicios-praticos.html"] #portfolio-form label{grid-column:auto}body[data-pagina="exercicios-praticos.html"] .criterio-revisao{grid-template-columns:minmax(0,1fr)}}
+@media print{body[data-pagina="exercicios-praticos.html"] .missao,body[data-pagina="exercicios-praticos.html"] .selo,body[data-pagina="exercicios-praticos.html"] .trilha-jornada,body[data-pagina="exercicios-praticos.html"] #meu-portfolio,body[data-pagina="exercicios-praticos.html"] #projeto-integrador{break-inside:avoid;box-shadow:none}body[data-pagina="exercicios-praticos.html"] .missao-detalhes,body[data-pagina="exercicios-praticos.html"] .missao-detalhes>*{display:block!important}body[data-pagina="exercicios-praticos.html"] .missao-continuidade[hidden]{display:none!important}}
+@media(max-width:760px){
+ body[data-pagina="exercicios-praticos.html"] .missao-etapas-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ body[data-pagina="exercicios-praticos.html"] .missao-etapas-nav button{min-height:42px;padding:7px 5px;font-size:.78rem;line-height:1.2}
+ body[data-pagina="exercicios-praticos.html"] .missoes-opcionais{margin-top:14px}
+}
+body[data-pagina="exercicios-praticos.html"] .missao-etapas-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}
+body[data-pagina="exercicios-praticos.html"] .missao-etapas-nav button{min-height:40px;padding:8px 12px;border:1px solid #cbd7ea;border-radius:10px;background:#f5f7fb;color:var(--brand);font-weight:700;cursor:pointer}
+body[data-pagina="exercicios-praticos.html"] .missao-etapas-nav button[aria-current="step"]{background:var(--brand);border-color:var(--brand);color:#fff}
+body[data-pagina="exercicios-praticos.html"] .missao-etapas-nav button:focus-visible{outline:3px solid #e4b84c;outline-offset:3px}
+body[data-pagina="exercicios-praticos.html"] .missao-etapa-contador{margin:0;color:var(--muted);font-size:.86rem;font-weight:650}
+body[data-pagina="exercicios-praticos.html"] .missao-etapa{display:grid;gap:13px;min-width:0}
+body[data-pagina="exercicios-praticos.html"] .missao-etapa[hidden]{display:none!important}
+body[data-pagina="exercicios-praticos.html"] .missao-etapa>h3{margin:0;color:var(--brand);font-size:1.12rem}
+body[data-pagina="exercicios-praticos.html"] .missao-etapa>h3:focus{outline:2px solid #d4a72c;outline-offset:5px;border-radius:3px}
+body[data-pagina="exercicios-praticos.html"] .missoes-opcionais{margin:18px 0 0;padding:12px 14px;border:1px solid #d6dfed;border-radius:13px;background:#f8f9fc}
+body[data-pagina="exercicios-praticos.html"] .missoes-opcionais>summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;color:var(--brand);font-weight:750;cursor:pointer}
+body[data-pagina="exercicios-praticos.html"] .missoes-opcionais>summary span{flex:none;padding:4px 9px;border-radius:999px;background:#eaf3ed;color:#285c3c;font-size:.78rem}
+body[data-pagina="exercicios-praticos.html"] .missoes-opcionais>p{margin:6px 0 12px;color:var(--muted)}
+body[data-pagina="exercicios-praticos.html"] .missoes-opcionais .missoes-grade{margin-top:10px}
+@media print{body[data-pagina="exercicios-praticos.html"] .missao-etapas-nav,body[data-pagina="exercicios-praticos.html"] .missao-etapa-contador{display:none!important}body[data-pagina="exercicios-praticos.html"] .missao-etapa[hidden]{display:grid!important}body[data-pagina="exercicios-praticos.html"] .missoes-opcionais:not([open])>*:not(summary){display:block!important}}
